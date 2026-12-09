@@ -121,6 +121,13 @@ function applyLanguage(lang) {
 let savedLang = 'en';
 try { savedLang = localStorage.getItem('launchCtrlLang') || 'en'; } catch (_) {}
 applyLanguage(savedLang);
+// Use the fallback handler only if the independent language controller failed to load.
+if (typeof window.launchCtrlSetLanguage !== 'function') {
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('.lang[data-lang]');
+    if (button) applyLanguage(button.dataset.lang);
+  });
+}
 
 const configForm = $('#configForm');
 if (configForm) {
