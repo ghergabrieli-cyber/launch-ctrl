@@ -112,3 +112,10 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
 .lc-language-select option{background:#12171c;color:#f5f7f7}
 @media(max-width:395px){.lc-language-select{min-width:117px;max-width:140px;padding:.4rem;font-size:.73rem}}
 .dyno-transfer-notice{margin:0 0 1.5rem;padding:.9rem 1rem;border-left:3px solid var(--electric);background:rgba(215,255,47,.055);color:#e4e9e9;font-size:.8rem;font-weight:800;letter-spacing:.02em;line-height:1.55}
+
+/* Direct access to THE DYNO; keep commerce CTA above secondary capability copy */
+.dyno-shortcut{display:inline-flex;align-items:center;width:fit-content;max-width:100%;
+  margin:0 0 1rem;padding:.53rem 0;color:var(--electric);text-decoration:none;
+  font-size:.75rem;font-weight:950;letter-spacing:.11em;border-bottom:1px solid rgba(215,255,47,.45)}
+.dyno-shortcut:hover,.dyno-shortcut:focus-visible{color:#fff;border-color:#fff}
+@media(max-width:760px){.hero-actions{margin-top:1.2rem;margin-bottom:.6rem}.dyno-shortcut{font-size:.68rem;letter-spacing:.055em;margin-bottom:1.3rem}}
