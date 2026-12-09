@@ -99,6 +99,15 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 // The single language controller lives in literal-i18n.js, which loads first.
 // All tab clicks, static literals and data-i18n elements use the SAME path.
 // Do not install a second competing button click handler here.
+// Called by the standalone locale controller, after this file has initialized.
+window.launchCtrlTranslateStructured = function(lang) {
+  const active = copy[lang] ? lang : 'en';
+  $('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    el.textContent = copy[active]?.[key] || copy.en[key] || el.textContent;
+  });
+};
+
 function applyLanguage(lang) {
   if (typeof window.launchCtrlSetLanguage === 'function') {
     return window.launchCtrlSetLanguage(lang);
