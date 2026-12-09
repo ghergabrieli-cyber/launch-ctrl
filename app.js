@@ -102,7 +102,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 // Called by the standalone locale controller, after this file has initialized.
 window.launchCtrlTranslateStructured = function(lang) {
   const active = copy[lang] ? lang : 'en';
-  $('[data-i18n]').forEach(el => {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     el.textContent = copy[active]?.[key] || copy.en[key] || el.textContent;
   });
