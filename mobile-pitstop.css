@@ -149,3 +149,36 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
   .header-top,.site-header-v2,.site-header{max-width:calc(100vw - 1rem)}
   .page-hero,.page-main,.section,.hero{box-sizing:border-box}
 }
+
+/* Mobile overflow containment at the component level (not a zoom lock). */
+@media(max-width:760px){
+  .header-top{min-width:0;width:100%;box-sizing:border-box}
+  .header-top .brand{min-width:0;flex:0 1 auto}
+  .header-top .lang-switcher{flex:0 0 auto;min-width:0;max-width:calc(100% - 48px)}
+  .header-top .lang-switcher .lang{min-width:0}
+  .section-heading,.section-heading>div,.section-heading h2{min-inline-size:0;max-inline-size:100%}
+  .page-hero h1,.case-hero h1,.section h2,.build-card h3,
+  .portfolio-tile strong,.mini-build strong,.case-next strong{
+    max-inline-size:100%;overflow-wrap:anywhere;word-break:normal
+  }
+  .case-shell,.case-hero,.case-grid,.case-grid article,.case-panel,
+  .case-header-tools,.case-next,.garage-page-grid,.garage-preview-grid,
+  .portfolio-tile,.mini-build{min-inline-size:0;max-inline-size:100%}
+  .case-hero{min-height:360px;padding:1.15rem;overflow:hidden}
+  .case-hero h1{font-size:clamp(2.4rem,11vw,4.2rem);line-height:.95}
+  .case-hero p{font-size:.97rem;line-height:1.6}
+  .case-next{display:flex;flex-wrap:wrap;gap:.8rem}
+  .case-next strong{font-size:clamp(1.7rem,8vw,3rem)}
+  .portfolio-tile,.mini-build{overflow:hidden}
+  .portfolio-tile strong{font-size:clamp(2.1rem,10vw,3.8rem);line-height:.95}
+  .mini-build strong{font-size:clamp(1.9rem,8.5vw,3rem)}
+  .rebuild-range,.rebuild-range>*,.mock-browser{min-inline-size:0;max-inline-size:100%}
+  .rebuild-stage .mock-browser p{overflow-wrap:anywhere}
+  .pit-service-grid article,.cross-spec-grid article,.impact-grid article{min-inline-size:0}
+}
+@media(max-width:360px){
+ .header-top{padding:.5rem .35rem;gap:.25rem}
+ .lang-switcher{gap:0}
+ .lang{padding:.15rem;font-size:.57rem}
+ .case-header-tools{flex-wrap:wrap}
+}
