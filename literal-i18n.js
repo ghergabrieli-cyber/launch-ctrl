@@ -154,8 +154,7 @@
   remember();
   const saved = localStorage.getItem('launchCtrlLang') || document.documentElement.lang || 'en';
   applyLiteral(saved);
-  document.querySelectorAll('.lang').forEach(btn => btn.addEventListener('click', () => {
-    setTimeout(() => applyLiteral(btn.dataset.lang || 'en'), 0);
-  }));
+  // app.js calls applyLiteral synchronously inside applyLanguage; do not attach
+  // competing delayed click handlers, which could render the wrong locale.
   window.launchCtrlApplyLiteral = applyLiteral;
 })();
