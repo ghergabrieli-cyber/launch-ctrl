@@ -138,3 +138,14 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
   .language-capabilities strong{overflow-wrap:anywhere;line-height:1.04}
   .input-action,.form-grid,.build-grid,.toggle-grid{min-width:0}
 }
+
+/* Mobile finishing: preserve clear access to final CTAs and eliminate layout stretching. */
+@media(max-width:760px){
+  .lc-audio-toggle{left:auto;right:.7rem;bottom:.65rem;opacity:.87}
+  .lc-audio-toggle:focus-visible,.lc-audio-toggle:hover{opacity:1}
+  .site-footer{padding-bottom:5.5rem}
+  .site-tabs{max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+  .site-tabs a{white-space:nowrap}
+  .header-top,.site-header-v2,.site-header{max-width:calc(100vw - 1rem)}
+  .page-hero,.page-main,.section,.hero{box-sizing:border-box}
+}
