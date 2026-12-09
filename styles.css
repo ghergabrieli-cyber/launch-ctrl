@@ -346,3 +346,12 @@ a{color:inherit}button,input,select,textarea{font:inherit}button,a{-webkit-tap-h
   .case-header-tools .lang-switcher{order:2}
   .case-header-tools .case-code{font-size:.58rem}
 }
+
+/* BUILD 008 / VELVET CHARMS — distinctive artisanal / beauty direction */
+.velvet{color:#e6a8bb;background:linear-gradient(125deg,#21111e,#08090c 68%)}
+.portfolio-tile.velvet::before{background:linear-gradient(180deg,rgba(8,5,9,.10),rgba(8,5,9,.35) 44%,rgba(8,5,9,.96) 100%),linear-gradient(110deg,rgba(59,19,40,.3),transparent 80%)}
+.portfolio-tile.velvet .build-thumb{object-position:center 55%;opacity:.84}
+.portfolio-tile.velvet:hover .build-thumb{opacity:.94}
+.velvet-case{background:linear-gradient(125deg,#260f20,#08090d)}
+.velvet-case::before{background:linear-gradient(90deg,rgba(13,5,12,.94),rgba(13,5,12,.45) 54%,rgba(13,5,12,.16)),linear-gradient(0deg,rgba(13,5,12,.85),transparent 76%)!important}
+.velvet-case .case-visual{object-position:center 50%}
