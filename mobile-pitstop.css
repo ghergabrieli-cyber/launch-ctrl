@@ -81,3 +81,18 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
   .site-tabs a{font-size:.61rem;padding:.7rem .75rem}
 }
 @media(prefers-reduced-motion:reduce){.site-tabs:focus-within{scroll-behavior:auto}}
+
+/* Accessible original electronic soundtrack control, OFF by default */
+.lc-audio-toggle{
+  position:fixed;left:1rem;bottom:1.15rem;z-index:90;
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.65rem .85rem;border:1px solid #53606a;border-radius:4px;
+  background:rgba(7,10,13,.93);color:#e1e6e9;
+  backdrop-filter:blur(12px);box-shadow:0 6px 25px rgba(0,0,0,.4);
+  font-size:.62rem;font-weight:900;letter-spacing:.13em;cursor:pointer
+}
+.lc-audio-toggle:hover,.lc-audio-toggle:focus-visible{border-color:var(--electric);outline-offset:3px}
+.lc-audio-led{width:7px;height:7px;border-radius:50%;background:#68707a;box-shadow:0 0 0 1px #161e25}
+.lc-audio-toggle.is-playing{color:var(--electric);border-color:#688028}
+.lc-audio-toggle.is-playing .lc-audio-led{background:var(--electric);box-shadow:0 0 9px rgba(215,255,47,.65)}
+@media(max-width:760px){.lc-audio-toggle{left:.65rem;bottom:.75rem;padding:.53rem .65rem;font-size:.57rem;min-height:36px}}
