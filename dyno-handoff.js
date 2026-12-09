@@ -44,17 +44,9 @@
   banner.className='dyno-transfer-notice';
   banner.textContent='DYNO SPEC LOADED — your selected pages, languages and upgrades are included below. Review or edit them before sending.';
   form.prepend(banner);
-  form.addEventListener('submit',()=>{
-    // Only clear after successful delivery; app.js controls network handling.
+  // app.js resets the form only after the server accepts the lead.
+  // Use that event instead of matching an English status message.
+  form.addEventListener('reset',()=>{
+    try{sessionStorage.removeItem(storageKey)}catch(e){}
   });
-  const status=byId('leadStatus');
-  if(status){
-    const obs=new MutationObserver(()=>{
-      if(status.textContent.includes('Build request received.')){
-        try{sessionStorage.removeItem(storageKey)}catch(e){}
-        obs.disconnect();
-      }
-    });
-    obs.observe(status,{childList:true,characterData:true,subtree:true});
-  }
 })();
