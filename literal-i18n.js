@@ -466,10 +466,37 @@
     }
   }
 
+  // One reliable language control path: keep literal copy, structured copy,
+  // selected tab, document language and stored preference in sync.
+  function setLanguage(lang) {
+    const active = lang === 'en' || T[lang] ? lang : 'en';
+    document.documentElement.lang = active;
+    applyLiteral(active);
+    // copy is declared by app.js as a global lexical constant, when available.
+    // Avoid a hard dependency: tab selection and literal copy work even if app.js fails.
+    if (typeof copy !== 'undefined' && copy && copy.en) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        el.textContent = (copy[active] && copy[active][key]) || copy.en[key] || el.textContent;
+      });
+    }
+    document.querySelectorAll('.lang[data-lang]').forEach(btn => {
+      const current = btn.dataset.lang === active;
+      btn.classList.toggle('is-active', current);
+      btn.setAttribute('aria-pressed', String(current));
+    });
+    try { localStorage.setItem('launchCtrlLang', active); } catch (_) {}
+    return active;
+  }
   remember();
-  const saved = localStorage.getItem('launchCtrlLang') || document.documentElement.lang || 'en';
-  applyLiteral(saved);
-  // app.js calls applyLiteral synchronously inside applyLanguage; do not attach
-  // competing delayed click handlers, which could render the wrong locale.
+  let saved = 'en';
+  try { saved = localStorage.getItem('launchCtrlLang') || 'en'; } catch (_) {}
+  setLanguage(saved);
+  // Event delegation also survives responsive header redraws.
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('.lang[data-lang]');
+    if (btn) setLanguage(btn.dataset.lang);
+  });
   window.launchCtrlApplyLiteral = applyLiteral;
+  window.launchCtrlSetLanguage = setLanguage;
 })();
