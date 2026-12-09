@@ -401,6 +401,14 @@
     "Privacy":"Конфиденциальность"
   });
 
+
+  /* Instrumentation and simple service names: translate explanatory labels, retain brand/product names. */
+  Object.assign(T.ro,{"MOTION":"MIȘCARE","STATIC-FIRST":"ARHITECTURĂ RAPIDĂ","FULL SEND":"PUTERE MAXIMĂ","SEO FOUNDATIONS":"BAZE SEO"});
+  Object.assign(T.fr,{"MOTION":"ANIMATIONS","STATIC-FIRST":"STRUCTURE LÉGÈRE","OPTIMIZED":"OPTIMISÉ","FULL SEND":"PLEINE PUISSANCE","START YOUR BUILD":"LANCEZ VOTRE PROJET","SEO FOUNDATIONS":"FONDAMENTAUX SEO"});
+  Object.assign(T.de,{"MOTION":"ANIMATION","STATIC-FIRST":"SCHLANKE ARCHITEKTUR","OPTIMIZED":"OPTIMIERT","FULL SEND":"VOLLE LEISTUNG","START YOUR BUILD":"PROJEKT STARTEN","SEO FOUNDATIONS":"SEO-GRUNDLAGEN"});
+  Object.assign(T.it,{"MOTION":"ANIMAZIONI","STATIC-FIRST":"STRUTTURA LEGGERA","OPTIMIZED":"OTTIMIZZATO","FULL SEND":"MASSIMA POTENZA","START YOUR BUILD":"AVVIA IL TUO PROGETTO","SEO FOUNDATIONS":"FONDAMENTI SEO"});
+  Object.assign(T.ru,{"MOTION":"АНИМАЦИЯ","STATIC-FIRST":"ЛЕГКАЯ АРХИТЕКТУРА","OPTIMIZED":"ОПТИМИЗИРОВАНО","FULL SEND":"ПОЛНАЯ МОЩНОСТЬ","START YOUR BUILD":"НАЧАТЬ ПРОЕКТ","SEO FOUNDATIONS":"ОСНОВЫ SEO"});
+
   const sourceText = [];
   const sourceAttr = [];
   const seenText = new WeakSet();
