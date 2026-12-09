@@ -108,7 +108,9 @@ function applyLanguage(lang) {
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
-  localStorage.setItem('launchCtrlLang', lang);
+  try { localStorage.setItem('launchCtrlLang', active); } catch (_) {}
+  if (typeof window.launchCtrlApplyLiteral === 'function') window.launchCtrlApplyLiteral(active);
+  document.querySelectorAll('.lc-language-select').forEach(el => { el.value = active; });
 }
 
 $$('.lang').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
