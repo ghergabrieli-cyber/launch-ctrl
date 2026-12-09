@@ -57,6 +57,69 @@
     }
   };
 
+
+  /* Cross-border editorial copy and recurring footer labels. Keep names of studio products in EN. */
+  Object.assign(T.ro,{
+    "LANGUAGE ARCHITECTURE":"ARHITECTURĂ MULTILINGVĂ",
+    "Routes, menus and content structure designed for more than one language.":"Rute, meniuri și structură de conținut concepute de la început pentru mai multe limbi.",
+    "LOCALIZED UX":"EXPERIENȚĂ ADAPTATĂ PIEȚEI",
+    "Not every market needs the exact same text length, order or CTA language.":"Fiecare piață are propriile convenții, lungimi de text și formulări pentru îndemnurile la acțiune.",
+    "METADATA":"METADATE",
+    "Titles, descriptions and search-facing copy prepared per language.":"Titluri, descrieri și texte pentru motoarele de căutare adaptate fiecărei limbi.",
+    "NATIVE QA":"VERIFICARE LINGVISTICĂ",
+    "Final commercial copy is reviewed where required before publication across the six-language workflow.":"Textele comerciale finale sunt verificate lingvistic înainte de publicare, acolo unde este necesar.",
+    "BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONAL REACH":"BUILD #000 · PERFORMANȚĂ / LANSARE / PIEȚE INTERNAȚIONALE",
+    "SIX-LANGUAGE STUDIO · EN / RO / FR / DE / IT / RU · Native QA is part of final commercial-copy quality control.":"STUDIO ÎN ȘASE LIMBI · EN / RO / FR / DE / IT / RU · Verificarea lingvistică face parte din controlul calității textelor comerciale."
+  });
+  Object.assign(T.fr,{
+    "LANGUAGE ARCHITECTURE":"ARCHITECTURE MULTILINGUE",
+    "Routes, menus and content structure designed for more than one language.":"Parcours, menus et structure de contenu conçus pour fonctionner dans plusieurs langues.",
+    "LOCALIZED UX":"EXPÉRIENCE LOCALISÉE",
+    "Not every market needs the exact same text length, order or CTA language.":"Chaque marché a ses conventions, ses longueurs de texte et ses appels à l’action.",
+    "METADATA":"MÉTADONNÉES",
+    "Titles, descriptions and search-facing copy prepared per language.":"Titres, descriptions et contenus destinés aux moteurs de recherche adaptés à chaque langue.",
+    "NATIVE QA":"RÉVISION LINGUISTIQUE",
+    "Final commercial copy is reviewed where required before publication across the six-language workflow.":"Les contenus commerciaux sont révisés avant publication lorsque nécessaire, dans les six langues.",
+    "BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONAL REACH":"BUILD #000 · PERFORMANCE / LANCEMENT / PORTÉE INTERNATIONALE",
+    "SIX-LANGUAGE STUDIO · EN / RO / FR / DE / IT / RU · Native QA is part of final commercial-copy quality control.":"STUDIO EN SIX LANGUES · EN / RO / FR / DE / IT / RU · La révision linguistique contribue à la qualité des contenus commerciaux."
+  });
+  Object.assign(T.de,{
+    "LANGUAGE ARCHITECTURE":"MEHRSPRACHIGE ARCHITEKTUR",
+    "Routes, menus and content structure designed for more than one language.":"Seitenwege, Menüs und Inhaltsstrukturen werden von Anfang an mehrsprachig geplant.",
+    "LOCALIZED UX":"LOKALISIERTE NUTZERERFAHRUNG",
+    "Not every market needs the exact same text length, order or CTA language.":"Jeder Markt hat eigene Konventionen für Textlänge, Reihenfolge und Handlungsaufforderungen.",
+    "METADATA":"METADATEN",
+    "Titles, descriptions and search-facing copy prepared per language.":"Titel, Beschreibungen und Suchmaschineninhalte werden für jede Sprache angepasst.",
+    "NATIVE QA":"SPRACHLICHE QUALITÄTSPRÜFUNG",
+    "Final commercial copy is reviewed where required before publication across the six-language workflow.":"Kommerzielle Texte werden bei Bedarf vor der Veröffentlichung sprachlich geprüft – in allen sechs Sprachen.",
+    "BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONAL REACH":"BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONALE REICHWEITE",
+    "SIX-LANGUAGE STUDIO · EN / RO / FR / DE / IT / RU · Native QA is part of final commercial-copy quality control.":"STUDIO IN SECHS SPRACHEN · EN / RO / FR / DE / IT / RU · Sprachprüfung gehört zur Qualitätssicherung."
+  });
+  Object.assign(T.it,{
+    "LANGUAGE ARCHITECTURE":"ARCHITETTURA MULTILINGUE",
+    "Routes, menus and content structure designed for more than one language.":"Percorsi, menu e strutture dei contenuti progettati per funzionare in più lingue.",
+    "LOCALIZED UX":"ESPERIENZA LOCALIZZATA",
+    "Not every market needs the exact same text length, order or CTA language.":"Ogni mercato ha convenzioni, lunghezze dei testi e inviti all’azione propri.",
+    "METADATA":"METADATI",
+    "Titles, descriptions and search-facing copy prepared per language.":"Titoli, descrizioni e testi destinati ai motori di ricerca adattati a ogni lingua.",
+    "NATIVE QA":"REVISIONE LINGUISTICA",
+    "Final commercial copy is reviewed where required before publication across the six-language workflow.":"I testi commerciali vengono revisionati prima della pubblicazione quando necessario, in tutte e sei le lingue.",
+    "BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONAL REACH":"BUILD #000 · PRESTAZIONI / LANCIO / PORTATA INTERNAZIONALE",
+    "SIX-LANGUAGE STUDIO · EN / RO / FR / DE / IT / RU · Native QA is part of final commercial-copy quality control.":"STUDIO IN SEI LINGUE · EN / RO / FR / DE / IT / RU · La revisione linguistica fa parte del controllo qualità."
+  });
+  Object.assign(T.ru,{
+    "LANGUAGE ARCHITECTURE":"МНОГОЯЗЫЧНАЯ АРХИТЕКТУРА",
+    "Routes, menus and content structure designed for more than one language.":"Маршруты, меню и структура контента изначально проектируются для нескольких языков.",
+    "LOCALIZED UX":"ЛОКАЛИЗОВАННЫЙ ИНТЕРФЕЙС",
+    "Not every market needs the exact same text length, order or CTA language.":"На каждом рынке свои нормы длины текста, порядка подачи и формулировок призывов к действию.",
+    "METADATA":"МЕТАДАННЫЕ",
+    "Titles, descriptions and search-facing copy prepared per language.":"Заголовки, описания и поисковые тексты адаптируются под каждый язык.",
+    "NATIVE QA":"ЯЗЫКОВАЯ ПРОВЕРКА",
+    "Final commercial copy is reviewed where required before publication across the six-language workflow.":"Коммерческие тексты при необходимости проходят языковую проверку перед публикацией на всех шести языках.",
+    "BUILD #000 · PERFORMANCE / LAUNCH / INTERNATIONAL REACH":"BUILD #000 · ПРОИЗВОДИТЕЛЬНОСТЬ / ЗАПУСК / МЕЖДУНАРОДНЫЙ ОХВАТ",
+    "SIX-LANGUAGE STUDIO · EN / RO / FR / DE / IT / RU · Native QA is part of final commercial-copy quality control.":"СТУДИЯ НА ШЕСТИ ЯЗЫКАХ · EN / RO / FR / DE / IT / RU · Языковая проверка входит в контроль качества."
+  });
+
   const sourceText = [];
   const sourceAttr = [];
   const seenText = new WeakSet();
