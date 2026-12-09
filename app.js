@@ -96,27 +96,31 @@ copy.ru = {
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
+// The single language controller lives in literal-i18n.js, which loads first.
+// All tab clicks, static literals and data-i18n elements use the SAME path.
+// Do not install a second competing button click handler here.
 function applyLanguage(lang) {
-  const active = copy[lang] ? lang : "en";
+  if (typeof window.launchCtrlSetLanguage === 'function') {
+    return window.launchCtrlSetLanguage(lang);
+  }
+  // Controlled fallback for pages where literal-i18n.js cannot load.
+  const active = copy[lang] ? lang : 'en';
   document.documentElement.lang = active;
   $$('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
     el.textContent = copy[active]?.[key] || copy.en[key] || el.textContent;
   });
   $$('.lang').forEach(btn => {
-    const isActive = btn.dataset.lang === lang;
+    const isActive = btn.dataset.lang === active;
     btn.classList.toggle('is-active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
   try { localStorage.setItem('launchCtrlLang', active); } catch (_) {}
-  if (typeof window.launchCtrlApplyLiteral === 'function') window.launchCtrlApplyLiteral(active);
-  document.querySelectorAll('.lc-language-select').forEach(el => { el.value = active; });
+  return active;
 }
-
-$$('.lang').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
-
-const savedLang = localStorage.getItem('launchCtrlLang');
-if (savedLang) applyLanguage(savedLang);
+let savedLang = 'en';
+try { savedLang = localStorage.getItem('launchCtrlLang') || 'en'; } catch (_) {}
+applyLanguage(savedLang);
 
 const configForm = $('#configForm');
 if (configForm) {
