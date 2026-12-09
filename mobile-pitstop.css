@@ -119,3 +119,22 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
   font-size:.75rem;font-weight:950;letter-spacing:.11em;border-bottom:1px solid rgba(215,255,47,.45)}
 .dyno-shortcut:hover,.dyno-shortcut:focus-visible{color:#fff;border-color:#fff}
 @media(max-width:760px){.hero-actions{margin-top:1.2rem;margin-bottom:.6rem}.dyno-shortcut{font-size:.68rem;letter-spacing:.055em;margin-bottom:1.3rem}}
+
+/* Narrow screen overflow defense; never disable native browser pinch zoom */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  main,.page-main,.page-main>*,.section,.hero,.hero-copy,
+  .configurator,.config-controls,.spec-sheet,.rebuild-page,
+  .rebuild-demo,.rebuild-stage,.rebuild-before,.rebuild-after,
+  .run-track,.garage-page-grid,.garage-preview-grid,.pit-page,.pit-service-grid,
+  .cross-spec-grid,.language-capabilities,.multi-copy,.contact-page,.lead-form,
+  .section-heading,.section-heading>div{min-width:0;max-width:100%}
+  img,svg,video{max-width:100%;height:auto}
+  .rebuild-demo-head{min-width:0}
+  .rebuild-demo-head>div{min-width:0;max-width:100%}
+  .rebuild-divider{max-width:none}
+  .mock-browser b,.page-hero h1,.section h2,.case-hero h1{overflow-wrap:break-word}
+  .site-header-v2 .site-tabs{max-width:100%;min-width:0}
+  .language-capabilities strong{overflow-wrap:anywhere;line-height:1.04}
+  .input-action,.form-grid,.build-grid,.toggle-grid{min-width:0}
+}
