@@ -1,0 +1,98 @@
+/* LAUNCH CTRL // CINEMATIC TRACK EDITION
+ * Enhancement layer. The underlying site remains functional without this file.
+ * Portfolio photographs are existing original LAUNCH CTRL assets.
+ */
+:root{--stage-edge:rgba(215,255,47,.42)}
+body[data-page] .page-hero{
+  --stage-image:url("./assets/hero.webp");
+  --stage-position:67% center;
+  --stage-accent:#d7ff2f;
+  isolation:isolate;position:relative;
+  min-height:clamp(360px,43vw,640px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(4rem,8vw,9rem) clamp(1.3rem,4vw,4.2rem) clamp(2.4rem,4.5vw,4rem);
+  margin-top:1.75rem;
+  border:1px solid #343b44;
+  overflow:hidden;
+  background:#080b0f;
+  clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));
+}
+body[data-page] .page-hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background-image:
+    linear-gradient(90deg,rgba(4,6,9,.97) 0%,rgba(4,6,9,.89) 31%,rgba(4,6,9,.25) 84%),
+    linear-gradient(0deg,#06080b 0%,transparent 68%),
+    var(--stage-image);
+  background-size:cover;background-position:center,center,var(--stage-position);
+  filter:saturate(.89) contrast(1.13);
+  transform:scale(1.025);transform-origin:center;
+  transition:transform .65s ease;
+}
+body[data-page] .page-hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--stage-accent),transparent 30%) 0 0/100% 3px no-repeat,
+    linear-gradient(90deg,transparent 58%,rgba(245,248,255,.025) 60%,transparent 61%),
+    repeating-linear-gradient(0deg,transparent 0 6px,rgba(255,255,255,.012) 7px 8px);
+}
+body[data-page] .page-hero:hover::before{transform:scale(1.045)}
+body[data-page] .page-hero>.page-code{position:relative;display:inline-flex;align-self:flex-start;border:1px solid rgba(215,255,47,.35);background:rgba(7,10,9,.8);padding:.53rem .8rem;margin-bottom:1.2rem;backdrop-filter:blur(8px)}
+body[data-page] .page-hero h1{position:relative;max-width:min(920px,91%);font-size:clamp(3.2rem,7.5vw,8.2rem);line-height:.86;text-shadow:0 6px 30px rgba(0,0,0,.8)}
+body[data-page] .page-hero>p{position:relative;max-width:640px;color:#c5cbd1;text-shadow:0 1px 5px #000;line-height:1.5}
+body[data-page] .page-hero .stage-telemetry{
+  position:absolute;right:1.6rem;top:1.8rem;max-width:45%;
+  display:flex;align-items:center;gap:.55rem;color:#c9d0d5;
+  font:800 .63rem/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.15em;
+}
+body[data-page] .page-hero .stage-telemetry::before{
+  content:"";width:48px;height:1px;background:var(--stage-accent);box-shadow:0 0 12px var(--stage-accent)
+}
+body[data-page="builds"] .page-hero{--stage-image:url("./assets/hero.webp");--stage-position:65% 58%;--stage-accent:#d7ff2f}
+body[data-page="garage"] .page-hero{--stage-image:url("./assets/pocket-goat.webp");--stage-position:60% 48%;--stage-accent:#d3a66a}
+body[data-page="cross"] .page-hero{--stage-image:url("./assets/zetesis-sophias.webp");--stage-position:70% 50%;--stage-accent:#5bd9d1}
+body[data-page="rebuild"] .page-hero{--stage-image:url("./assets/reason-axis.webp");--stage-position:62% 50%;--stage-accent:#ff6444}
+body[data-page="pit"] .page-hero{--stage-image:url("./assets/hero.webp");--stage-position:50% 43%;--stage-accent:#d7ff2f}
+body[data-page="contact"] .page-hero{--stage-image:url("./assets/hero.webp");--stage-position:66% 56%;--stage-accent:#ffa956}
+body[data-page="contact"] .page-hero::before{filter:sepia(.26) saturate(.98) contrast(1.13)}
+body[data-page="cross"] .page-hero::before{filter:hue-rotate(11deg) saturate(.9) contrast(1.14)}
+body[data-page="pit"] .page-hero::before{filter:sepia(.16) brightness(.8) contrast(1.2)}
+/* Selected builds: clickable editorial strips with actual project artwork */
+.home-control .control-grid a{isolation:isolate;overflow:hidden;position:relative;min-height:220px}
+.home-control .control-grid a::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:var(--route-art, url("./assets/hero.webp")) center/cover no-repeat;
+  opacity:.26;filter:grayscale(.25) saturate(.7);
+  transition:opacity .28s ease,transform .28s ease
+}
+.home-control .control-grid a::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(95deg,rgba(5,7,10,.88),rgba(5,7,10,.45)),linear-gradient(0deg,#06090d,transparent 80%)
+}
+.home-control .control-grid a:hover::before,.home-control .control-grid a:focus-visible::before{opacity:.55;transform:scale(1.04)}
+.home-control .control-grid a:nth-child(1){--route-art:url("./assets/hero.webp")}
+.home-control .control-grid a:nth-child(2){--route-art:url("./assets/pocket-goat.webp")}
+.home-control .control-grid a:nth-child(3){--route-art:url("./assets/zetesis-sophias.webp")}
+.home-control .control-grid a:nth-child(4){--route-art:url("./assets/reason-axis.webp")}
+.home-control .control-grid a:nth-child(5){--route-art:url("./assets/hero.webp")}
+.home-control .control-grid a:nth-child(6){--route-art:url("./assets/hero.webp")}
+/* Keep type and form controls readable; preserve browsing and reduced-motion behavior */
+@media(max-width:780px){
+  body[data-page] .page-hero{
+    margin-top:.8rem;min-height:390px;padding:4.7rem 1.1rem 2rem;
+    clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))
+  }
+  body[data-page] .page-hero::before{
+    background-image:
+      linear-gradient(0deg,rgba(3,5,8,.97) 0%,rgba(3,5,8,.74) 48%,rgba(3,5,8,.35) 100%),
+      var(--stage-image);
+    background-position:center,var(--stage-position)
+  }
+  body[data-page] .page-hero h1{font-size:clamp(2.6rem,12.4vw,5.5rem);max-width:100%;overflow-wrap:break-word}
+  body[data-page] .page-hero>p{font-size:clamp(.97rem,3.8vw,1.15rem)}
+  body[data-page] .page-hero .stage-telemetry{right:1rem;top:1rem;font-size:.55rem;max-width:60%}
+  body[data-page] .page-hero .stage-telemetry::before{width:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page] .page-hero::before,.home-control .control-grid a::before{transition:none!important;transform:none!important}
+}
