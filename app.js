@@ -178,6 +178,17 @@ if (diagnosisForm) {
   });
 }
 
+
+/* Human-readable form feedback in the selected interface language. */
+const leadFeedback = {
+ en:{sending:'Sending your request…',success:'Your project request has been received. We will be in touch about the next step.',error:'The request could not be sent. Please try again.'},
+ ro:{sending:'Trimitem solicitarea…',success:'Am primit solicitarea pentru proiectul tău. Revenim cu detaliile pasului următor.',error:'Solicitarea nu a putut fi trimisă. Te rugăm să încerci din nou.'},
+ fr:{sending:'Envoi de votre demande…',success:'Votre demande a bien été reçue. Nous vous contacterons pour la prochaine étape.',error:'Impossible d’envoyer votre demande. Veuillez réessayer.'},
+ de:{sending:'Ihre Anfrage wird gesendet…',success:'Ihre Projektanfrage ist eingegangen. Wir melden uns zu den nächsten Schritten.',error:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.'},
+ it:{sending:'Invio della richiesta…',success:'Abbiamo ricevuto la tua richiesta. Ti contatteremo per il prossimo passo.',error:'Impossibile inviare la richiesta. Riprova.'},
+ ru:{sending:'Отправляем заявку…',success:'Ваша заявка получена. Мы свяжемся с вами по поводу дальнейших шагов.',error:'Не удалось отправить заявку. Попробуйте еще раз.'}
+};
+
 const leadForm = $('#leadForm');
 if (leadForm) {
   const params = new URLSearchParams(window.location.search);
@@ -190,16 +201,16 @@ if (leadForm) {
     e.preventDefault();
     const status = $('#leadStatus');
     const button = e.currentTarget.querySelector('button[type="submit"]');
-    status.textContent = 'Sending…'; button.disabled = true;
+    status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).sending; button.disabled = true;
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
       const res = await fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || 'Could not send the project brief.');
-      status.textContent = 'Build request received. We’ll get back to you with the next step.';
+      status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).success;
       e.currentTarget.reset();
     } catch (err) {
-      status.textContent = err.message || 'Could not send. Please try again.';
+      status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).error;
     } finally { button.disabled = false; }
   });
 }
