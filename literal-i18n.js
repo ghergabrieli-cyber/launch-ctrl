@@ -474,11 +474,10 @@
     applyLiteral(active);
     // copy is declared by app.js as a global lexical constant, when available.
     // Avoid a hard dependency: tab selection and literal copy work even if app.js fails.
-    if (typeof copy !== 'undefined' && copy && copy.en) {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        el.textContent = (copy[active] && copy[active][key]) || copy.en[key] || el.textContent;
-      });
+    // app.js registers this callback AFTER its dictionary is initialized.
+    // Never access its lexical const directly here (temporal-dead-zone risk).
+    if (typeof window.launchCtrlTranslateStructured === 'function') {
+      window.launchCtrlTranslateStructured(active);
     }
     document.querySelectorAll('.lang[data-lang]').forEach(btn => {
       const current = btn.dataset.lang === active;
