@@ -96,3 +96,19 @@ body[data-page="builds"] .page-hero::before,body[data-page="pit"] .page-hero::be
 .lc-audio-toggle.is-playing{color:var(--electric);border-color:#688028}
 .lc-audio-toggle.is-playing .lc-audio-led{background:var(--electric);box-shadow:0 0 9px rgba(215,255,47,.65)}
 @media(max-width:760px){.lc-audio-toggle{left:.65rem;bottom:.75rem;padding:.53rem .65rem;font-size:.57rem;min-height:36px}}
+
+/* Native language names — compact accessible menu, no confusing abbreviations */
+.lang-switcher.lc-language-enhanced{position:relative;display:flex;align-items:center}
+.lang-switcher.lc-language-enhanced .lang{display:none!important}
+.lc-language-select{
+  display:block;width:auto;min-width:132px;max-width:170px;
+  min-height:40px;padding:.52rem 1.65rem .52rem .7rem;
+  font-size:.78rem;font-weight:850;letter-spacing:.015em;
+  color:#e7edf0;background:#0b0f12;
+  border:1px solid #49515b;border-radius:3px;
+  cursor:pointer;appearance:auto
+}
+.lc-language-select:focus-visible{outline:2px solid var(--electric);outline-offset:3px}
+.lc-language-select option{background:#12171c;color:#f5f7f7}
+@media(max-width:395px){.lc-language-select{min-width:117px;max-width:140px;padding:.4rem;font-size:.73rem}}
+.dyno-transfer-notice{margin:0 0 1.5rem;padding:.9rem 1rem;border-left:3px solid var(--electric);background:rgba(215,255,47,.055);color:#e4e9e9;font-size:.8rem;font-weight:800;letter-spacing:.02em;line-height:1.55}
