@@ -447,6 +447,14 @@
   for (const [en,ro,fr,de,it,ru] of [["E-COMMERCE","MAGAZIN ONLINE","COMMERCE EN LIGNE","ONLINEHANDEL","COMMERCIO ONLINE","ИНТЕРНЕТ-МАГАЗИН"],["COPYWRITING","REDACTARE TEXTE","RÉDACTION","TEXTERSTELLUNG","REDAZIONE TESTI","НАПИСАНИЕ ТЕКСТОВ"],["ANALYTICS","ANALITICĂ","ANALYSE","ANALYSE","ANALISI","АНАЛИТИКА"],["We adapt terminology, tone and calls to action to each market.","Adaptăm terminologia, tonul și îndemnurile la acțiune pentru fiecare piață.","Nous adaptons la terminologie, le ton et les appels à l’action à chaque marché.","Wir passen Terminologie, Ton und Handlungsaufforderungen an jeden Markt an.","Adattiamo terminologia, tono e inviti all’azione a ogni mercato.","Мы адаптируем терминологию, тон и призывы к действию для каждого рынка."],["04 // REBUILD / REDLINE","04 // RECONSTRUCȚIE / LIMITĂ","04 // REFONTE / LIMITE","04 // RELAUNCH / GRENZBEREICH","04 // RESTYLING / LIMITE","04 // РЕДИЗАЙН / ПРЕДЕЛ"],["06 / CONTACT","06 / CONTACT","06 / CONTACT","06 / KONTAKT","06 / CONTATTI","06 / КОНТАКТЫ"],["EMAIL","E-MAIL","E-MAIL","E-MAIL","E-MAIL","ЭЛЕКТРОННАЯ ПОЧТА"],["QUICKSTART","START RAPID","DÉMARRAGE RAPIDE","SCHNELLSTART","AVVIO RAPIDO","БЫСТРЫЙ СТАРТ"],["FULL BUILD","SITE COMPLET","SITE COMPLET","KOMPLETTE WEBSITE","SITO COMPLETO","ПОЛНОЦЕННЫЙ САЙТ"],["SHOP BUILD","MAGAZIN ONLINE","BOUTIQUE EN LIGNE","ONLINESHOP","NEGOZIO ONLINE","ИНТЕРНЕТ-МАГАЗИН"],["FULL SPEC","SOLUȚIE COMPLEXĂ","SOLUTION SUR MESURE","INDIVIDUALLÖSUNG","SOLUZIONE SU MISURA","ИНДИВИДУАЛЬНОЕ РЕШЕНИЕ"],["Quickstart","Start rapid","Démarrage rapide","Schnellstart","Avvio rapido","Быстрый старт"],["Full Build","Site complet","Site complet","Komplette Website","Sito completo","Полноценный сайт"],["Cross-Border","Internațional","International","International","Internazionale","Международный проект"],["Rebuild","Reconstrucție","Refonte","Relaunch","Restyling","Редизайн"],["Shop Build","Magazin online","Boutique en ligne","Onlineshop","Negozio online","Интернет-магазин"],["Full Spec","Soluție complexă","Solution sur mesure","Individuallösung","Soluzione su misura","Индивидуальное решение"],["Pit Crew","Mentenanță","Maintenance","Betreuung","Assistenza","Поддержка"],["FAQ","ÎNTREBĂRI FRECVENTE","QUESTIONS FRÉQUENTES","HÄUFIGE FRAGEN","DOMANDE FREQUENTI","ЧАСТЫЕ ВОПРОСЫ"]]) {
     T.ro[en]=ro; T.fr[en]=fr; T.de[en]=de; T.it[en]=it; T.ru[en]=ru;
   }
+  // Brand language stays racing-inspired; commercial headings describe digital services.
+  const editorialHeadlines = {"en":["CHOOSE YOUR SOLUTION.","DIFFERENT BUSINESSES. DISTINCT DIGITAL EXPERIENCES."],"ro":["ALEGE SOLUȚIA POTRIVITĂ.","AFACERI DIFERITE. SOLUȚII DIGITALE DISTINCTE."],"fr":["CHOISISSEZ VOTRE SOLUTION.","DES ENTREPRISES DIFFÉRENTES. DES EXPÉRIENCES DIGITALES UNIQUES."],"de":["WÄHLE DEINE LÖSUNG.","UNTERSCHIEDLICHE UNTERNEHMEN. INDIVIDUELLE DIGITALE LÖSUNGEN."],"it":["SCEGLI LA SOLUZIONE GIUSTA.","AZIENDE DIVERSE. ESPERIENZE DIGITALI DISTINTE."],"ru":["ВЫБЕРИТЕ СВОЕ РЕШЕНИЕ.","РАЗНЫЕ КОМПАНИИ. УНИКАЛЬНЫЕ ЦИФРОВЫЕ РЕШЕНИЯ."]};
+  T.en = {};
+  for(const [lang, labels] of Object.entries(editorialHeadlines)) {
+    T[lang]['CHOOSE THE MACHINE.']=labels[0];
+    T[lang]['DIFFERENT BUSINESS. DIFFERENT MACHINE.']=labels[1];
+    T[lang]['Different business. Different machine.']=labels[1];
+  }
   const sourceText = [];
   const sourceAttr = [];
   const seenText = new WeakSet();
@@ -468,7 +476,7 @@
   function applyLiteral(lang) {
     const dict = T[lang] || {};
     for (const [node, src] of sourceText) {
-      const next = lang === 'en' ? src.raw.trim() : (dict[src.trimmed] || dict[src.raw.trim()] || src.raw.trim());
+      const next = dict[src.trimmed] || dict[src.raw.trim()] || src.raw.trim();
       const lead = src.raw.match(/^\s*/)?.[0] || '';
       const tail = src.raw.match(/\s*$/)?.[0] || '';
       node.nodeValue = lead + next + tail;
