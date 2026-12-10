@@ -51,6 +51,8 @@
   if(!form)return;
   const careQuery=new URLSearchParams(location.search);
   const care=careQuery.get('care');
+  // An explicitly requested service must not inherit stale DYNO selections.
+  if(careQuery.has('need') && careQuery.get('need')!=='Pit Crew')return;
   if(careQuery.get('need')==='Pit Crew' && ['Essential','Growth','Performance'].includes(care)){
     const labels={en:'Requested PIT CREW monthly plan',ro:'Plan lunar PIT CREW solicitat',fr:'Forfait mensuel PIT CREW demandé',de:'Gewünschtes monatliches PIT CREW-Paket',it:'Piano mensile PIT CREW richiesto',ru:'Запрошенный ежемесячный план PIT CREW'};
     if(form.elements.need)form.elements.need.value='Pit Crew';
