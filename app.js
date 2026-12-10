@@ -100,6 +100,10 @@ Object.assign(copy.de, {"nav.services":"Leistungen","nav.garage":"Die Garage","n
 Object.assign(copy.it, {"nav.services":"Servizi","nav.garage":"Il garage","nav.rescue":"Restyling","nav.pit":"Assistenza","hero.start":"AVVIA IL TUO PROGETTO","hero.sub":"Siti web · E-commerce · Multilingue · Soluzioni digitali"});
 Object.assign(copy.ru, {"nav.services":"Услуги","nav.garage":"Гараж","nav.cross":"Другие рынки","nav.rescue":"Редизайн","nav.pit":"Поддержка","nav.contact":"Контакты","hero.start":"НАЧАТЬ ПРОЕКТ","hero.garage":"ПОСМОТРЕТЬ ПРОЕКТЫ","hero.sub":"Сайты · Интернет-магазины · Несколько языков · Цифровые решения","run.title":"От идеи до запуска сайта.","run.build.body":"Создаем работающий сайт, а не просто статичный макет.","run.test.body":"Проверяем мобильную версию, содержимое, формы, навигацию и доступность.","run.launch.title":"ЗАПУСК","run.launch.body":"Публикуем готовый сайт и помогаем с настройкой домена.","services.quickstart":"Компактный сайт или целевая страница для запуска малого бизнеса.","services.full":"Индивидуальный сайт с учетом ваших услуг, аудитории и рабочих процессов.","services.rebuild":"Анализ, обновление дизайна и улучшение работы существующего сайта.","services.shop":"Интернет-магазин с удобным каталогом, оплатой и возможностью роста.","services.fullspec":"Сложные индивидуальные решения, интеграции и автоматизация.","setup.note":"Предварительная оценка стоимости, не окончательная цена. Предложение готовится после обсуждения проекта.","rescue.body":"Бесплатная первичная оценка сайта: мобильная версия, дизайн, тексты, удобство и скорость.","rebuildDemo.afterBody":"Узнаваемый стиль · понятная структура · удобство на мобильных устройствах · путь к заявке.","included.responsive":"Удобная работа на телефонах, планшетах и компьютерах.","included.performance":"Легкая структура, оптимизированные изображения и продуманные анимации.","included.seo":"Заголовки, описания и структура страниц подготовлены для поисковых систем.","included.accessibility":"Учитываем навигацию с клавиатуры, контрастность и доступность интерфейса.","included.deployment":"Подготовка сайта к публикации и настройке размещения.","impact.kicker":"ЦЕЛИ ПРОЕКТА / ПОЛЬЗА ДЛЯ БИЗНЕСА","impact.trust.body":"Помогаем укреплять доверие с помощью структуры, текстов и целостного дизайна.","contact.body":"Расскажите о своем бизнесе — мы подготовим понятное предложение.","faq.title":"Что важно знать перед началом проекта."});
 
+// Consistent public process and service headings in each locale.
+const localeHeadings = {"ro":{"run.brief.title":"BRIEF DE PROIECT","run.build.title":"DEZVOLTARE","run.test.title":"TESTARE","run.launch.title":"LANSARE","run.pit.title":"MENTENANȚĂ","setup.kicker":"CONFIGUREAZĂ PROIECTUL","services.kicker":"SERVICII / PROIECTE"},"fr":{"run.brief.title":"CAHIER DES CHARGES","run.direction.title":"ORIENTATION","run.build.title":"DÉVELOPPEMENT","run.test.title":"TESTS","run.launch.title":"LANCEMENT","run.pit.title":"MAINTENANCE","services.kicker":"SERVICES / PROJETS","setup.kicker":"CONFIGUREZ VOTRE PROJET"},"de":{"run.build.title":"ENTWICKLUNG","run.test.title":"PRÜFUNG","run.launch.title":"VERÖFFENTLICHUNG","run.pit.title":"BETREUUNG","services.kicker":"LEISTUNGEN / PROJEKTE","setup.kicker":"PROJEKT KONFIGURIEREN"},"it":{"run.brief.title":"REQUISITI","run.build.title":"SVILUPPO","run.test.title":"VERIFICA","run.launch.title":"LANCIO","run.pit.title":"ASSISTENZA","services.kicker":"SERVIZI / PROGETTI","setup.kicker":"CONFIGURA IL PROGETTO"},"ru":{"run.build.title":"РАЗРАБОТКА","run.pit.title":"ПОДДЕРЖКА","run.kicker":"ЭТАПЫ / ПРОЦЕСС","services.kicker":"УСЛУГИ / ПРОЕКТЫ","setup.kicker":"НАСТРОЙТЕ ПРОЕКТ","impact.kicker":"ЦЕЛИ ПРОЕКТА / ПОЛЬЗА ДЛЯ БИЗНЕСА","rescue.cta":"ПОЛУЧИТЬ СМЕТУ РЕДИЗАЙНА","dyno.complexity":"СЛОЖНОСТЬ ПРОЕКТА"}};
+for (const [locale, headings] of Object.entries(localeHeadings)) Object.assign(copy[locale], headings);
+
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
@@ -107,11 +111,13 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 // All tab clicks, static literals and data-i18n elements use the SAME path.
 // Do not install a second competing button click handler here.
 // Called by the standalone locale controller, after this file has initialized.
+const structuredOriginal = new WeakMap();
 window.launchCtrlTranslateStructured = function(lang) {
   const active = copy[lang] ? lang : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.dataset.i18n;
-    el.textContent = copy[active]?.[key] || copy.en[key] || el.textContent;
+    if (!structuredOriginal.has(el)) structuredOriginal.set(el, el.textContent);
+    el.textContent = copy[active]?.[key] || copy.en[key] || structuredOriginal.get(el);
   });
 };
 
