@@ -443,6 +443,10 @@
   Object.assign(T.it, {"BUILDS":"SERVIZI","THE GARAGE":"IL GARAGE","CROSS-BORDER":"INTERNAZIONALE","REBUILD":"RESTYLING","PIT CREW":"ASSISTENZA","Selected studio builds across completely different industries.":"Progetti digitali per settori diversi, ciascuno con una propria identità.","Explore websites and digital products designed around the identity and needs of each venture.":"Scopri siti e prodotti digitali progettati per le esigenze di ogni attività.","CHOOSE YOUR ROUTE":"SCEGLI IL PERCORSO","LIVE SYSTEM":"SISTEMA ATTIVO","CORE":"STRUTTURA","MODE":"MODALITÀ","01 / BUILDS":"01 / SERVIZI","02 / THE GARAGE":"02 / IL GARAGE","03 / CROSS-BORDER":"03 / INTERNAZIONALE","04 / REBUILD":"04 / RESTYLING","05 / PIT CREW":"05 / ASSISTENZA","WE DON'T SELL TEMPLATES. WE BUILD FOR THE BUSINESS.":"NIENTE MODELLI GENERICI. PROGETTIAMO PER LA TUA ATTIVITÀ."});
   Object.assign(T.ru, {"BUILDS":"УСЛУГИ","THE GARAGE":"ГАРАЖ","CROSS-BORDER":"МЕЖДУНАРОДНО","REBUILD":"РЕДИЗАЙН","PIT CREW":"ПОДДЕРЖКА","Selected studio builds across completely different industries.":"Цифровые проекты для разных отраслей — каждый со своим характером.","Explore websites and digital products designed around the identity and needs of each venture.":"Сайты и цифровые продукты, созданные под задачи и характер каждого проекта.","CHOOSE YOUR ROUTE":"ВЫБЕРИТЕ НАПРАВЛЕНИЕ","LIVE SYSTEM":"СИСТЕМА В РАБОТЕ","CORE":"ОСНОВА","MODE":"РЕЖИМ","01 / BUILDS":"01 / УСЛУГИ","02 / THE GARAGE":"02 / ГАРАЖ","03 / CROSS-BORDER":"03 / МЕЖДУНАРОДНО","04 / REBUILD":"04 / РЕДИЗАЙН","05 / PIT CREW":"05 / ПОДДЕРЖКА","WE DON'T SELL TEMPLATES. WE BUILD FOR THE BUSINESS.":"НИКАКИХ ТИПОВЫХ ШАБЛОНОВ. СОЗДАЕМ САЙТЫ ПОД ВАШ БИЗНЕС."});
 
+  // Complete missing public headings and controls; project names remain unchanged.
+  for (const [en,ro,fr,de,it,ru] of [["E-COMMERCE","MAGAZIN ONLINE","COMMERCE EN LIGNE","ONLINEHANDEL","COMMERCIO ONLINE","ИНТЕРНЕТ-МАГАЗИН"],["COPYWRITING","REDACTARE TEXTE","RÉDACTION","TEXTERSTELLUNG","REDAZIONE TESTI","НАПИСАНИЕ ТЕКСТОВ"],["ANALYTICS","ANALITICĂ","ANALYSE","ANALYSE","ANALISI","АНАЛИТИКА"],["We adapt terminology, tone and calls to action to each market.","Adaptăm terminologia, tonul și îndemnurile la acțiune pentru fiecare piață.","Nous adaptons la terminologie, le ton et les appels à l’action à chaque marché.","Wir passen Terminologie, Ton und Handlungsaufforderungen an jeden Markt an.","Adattiamo terminologia, tono e inviti all’azione a ogni mercato.","Мы адаптируем терминологию, тон и призывы к действию для каждого рынка."],["04 // REBUILD / REDLINE","04 // RECONSTRUCȚIE / LIMITĂ","04 // REFONTE / LIMITE","04 // RELAUNCH / GRENZBEREICH","04 // RESTYLING / LIMITE","04 // РЕДИЗАЙН / ПРЕДЕЛ"],["06 / CONTACT","06 / CONTACT","06 / CONTACT","06 / KONTAKT","06 / CONTATTI","06 / КОНТАКТЫ"],["EMAIL","E-MAIL","E-MAIL","E-MAIL","E-MAIL","ЭЛЕКТРОННАЯ ПОЧТА"],["QUICKSTART","START RAPID","DÉMARRAGE RAPIDE","SCHNELLSTART","AVVIO RAPIDO","БЫСТРЫЙ СТАРТ"],["FULL BUILD","SITE COMPLET","SITE COMPLET","KOMPLETTE WEBSITE","SITO COMPLETO","ПОЛНОЦЕННЫЙ САЙТ"],["SHOP BUILD","MAGAZIN ONLINE","BOUTIQUE EN LIGNE","ONLINESHOP","NEGOZIO ONLINE","ИНТЕРНЕТ-МАГАЗИН"],["FULL SPEC","SOLUȚIE COMPLEXĂ","SOLUTION SUR MESURE","INDIVIDUALLÖSUNG","SOLUZIONE SU MISURA","ИНДИВИДУАЛЬНОЕ РЕШЕНИЕ"],["Quickstart","Start rapid","Démarrage rapide","Schnellstart","Avvio rapido","Быстрый старт"],["Full Build","Site complet","Site complet","Komplette Website","Sito completo","Полноценный сайт"],["Cross-Border","Internațional","International","International","Internazionale","Международный проект"],["Rebuild","Reconstrucție","Refonte","Relaunch","Restyling","Редизайн"],["Shop Build","Magazin online","Boutique en ligne","Onlineshop","Negozio online","Интернет-магазин"],["Full Spec","Soluție complexă","Solution sur mesure","Individuallösung","Soluzione su misura","Индивидуальное решение"],["Pit Crew","Mentenanță","Maintenance","Betreuung","Assistenza","Поддержка"],["FAQ","ÎNTREBĂRI FRECVENTE","QUESTIONS FRÉQUENTES","HÄUFIGE FRAGEN","DOMANDE FREQUENTI","ЧАСТЫЕ ВОПРОСЫ"]]) {
+    T.ro[en]=ro; T.fr[en]=fr; T.de[en]=de; T.it[en]=it; T.ru[en]=ru;
+  }
   const sourceText = [];
   const sourceAttr = [];
   const seenText = new WeakSet();
@@ -453,9 +457,9 @@
     let n;
     while ((n = walker.nextNode())) {
       const p = n.parentElement;
-      if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('[data-i18n]')) continue;
+      if (!p || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName) || p.closest('[data-i18n], #year, #leadStatus, #specBooking, #specCommerce, #specCare, #estimateValue, #rebuildPercent')) continue;
       const raw = n.nodeValue;
-      const trimmed = raw.trim();
+      const trimmed = raw.trim().replace(/\s+/g, ' ');
       if (trimmed && !seenText.has(n)) { sourceText.push([n, {raw, trimmed}]); seenText.add(n); }
     }
     document.querySelectorAll('[placeholder]').forEach(el => { if (!seenAttr.has(el)) { sourceAttr.push([el, el.getAttribute('placeholder')]); seenAttr.add(el); } });
@@ -464,7 +468,7 @@
   function applyLiteral(lang) {
     const dict = T[lang] || {};
     for (const [node, src] of sourceText) {
-      const next = lang === 'en' ? src.trimmed : (dict[src.trimmed] || src.trimmed);
+      const next = lang === 'en' ? src.raw.trim() : (dict[src.trimmed] || dict[src.raw.trim()] || src.raw.trim());
       const lead = src.raw.match(/^\s*/)?.[0] || '';
       const tail = src.raw.match(/\s*$/)?.[0] || '';
       node.nodeValue = lead + next + tail;
@@ -495,6 +499,8 @@
     try { localStorage.setItem('launchCtrlLang', active); } catch (_) {}
     return active;
   }
+  // Preserve submitted values when localizing option labels.
+  document.querySelectorAll('option:not([value])').forEach(el => { el.value = el.textContent.trim(); });
   remember();
   let saved = 'en';
   try { saved = localStorage.getItem('launchCtrlLang') || 'en'; } catch (_) {}
