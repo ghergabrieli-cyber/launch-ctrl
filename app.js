@@ -293,3 +293,8 @@ if (rebuildSlider) {
 
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+/* Keep the selected tab visible without moving the document vertically. */
+(()=>{const tabs=document.querySelector('.site-tabs');if(tabs){const show=()=>{const active=tabs.querySelector('[aria-current="page"]');if(!active)return;const a=active.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left||a.right>b.right)tabs.scrollLeft+=a.left-b.left-(b.width-a.width)/2;};requestAnimationFrame(show);new MutationObserver(()=>requestAnimationFrame(show)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+if(document.body.dataset.page==='home'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStorage.getItem('lcIgnitionSeen')){sessionStorage.setItem('lcIgnitionSeen','1');document.body.classList.add('lc-ignition');}}catch(_){}}
+})();

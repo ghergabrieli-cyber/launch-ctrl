@@ -12,9 +12,13 @@
   btn.setAttribute('aria-label', 'Enable original LAUNCH CTRL electronic soundtrack');
   btn.setAttribute('aria-pressed', 'false');
   btn.innerHTML = '<span class="lc-audio-led" aria-hidden="true"></span><span class="lc-audio-label">SOUND OFF</span>';
-  document.body.appendChild(btn);
+  (document.querySelector('.site-header-v2 .header-top')||document.querySelector('.site-footer')||document.body).appendChild(btn);
+  const audioLabels={en:['Sound off','Sound on','Enable soundtrack','Mute soundtrack'],ro:['Sunet oprit','Sunet activ','Activează sunetul','Oprește sunetul'],fr:['Son coupé','Son actif','Activer le son','Couper le son'],de:['Ton aus','Ton an','Ton einschalten','Ton ausschalten'],it:['Audio disattivato','Audio attivo','Attiva audio','Disattiva audio'],ru:['Звук выключен','Звук включён','Включить звук','Выключить звук']};
+  function renderAudio(){const t=audioLabels[document.documentElement.lang]||audioLabels.en;btn.querySelector('.lc-audio-label').textContent=t[on?1:0];btn.setAttribute('aria-label',t[on?3:2]);btn.title=t[on?3:2];}
+  new MutationObserver(renderAudio).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
-  let ctx = null, master = null, interval = null, step = 0, on = false;
+  let ctx = null, master = null, interval = null, step = 0, on = false, starting=false;
+  renderAudio();
   const bass = [55,55,65.41,55,73.42,55,82.41,49,55,55,65.41,55,82.41,73.42,65.41,49];
   const lead = [220,null,261.63,null,293.66,null,329.63,null,220,null,349.23,null,329.63,null,261.63,null];
   const tempo = 116; // original minimal synthwave pulse, 16-step cycle
@@ -48,20 +52,22 @@
     btn.classList.remove('is-playing');
     btn.querySelector('.lc-audio-label').textContent='SOUND OFF';
     btn.setAttribute('aria-pressed','false');
-    btn.setAttribute('aria-label','Enable original LAUNCH CTRL electronic soundtrack');
+    renderAudio();
     if(ctx){const old=ctx;ctx=null;master=null;try{await old.close()}catch(_){}}
   }
   async function start() {
+    if(starting||on)return;starting=true;
     try {
       if(!ctx){ctx = new AudioContext();master=ctx.createGain();master.gain.value=.18;master.connect(ctx.destination)}
       await ctx.resume();
+      if(document.hidden){await stop();return;}
       on = true;step=0;
       btn.classList.add('is-playing');
       btn.querySelector('.lc-audio-label').textContent='SOUND ON';
       btn.setAttribute('aria-pressed','true');
-      btn.setAttribute('aria-label','Mute original LAUNCH CTRL electronic soundtrack');
+      renderAudio();
       tick();interval=setInterval(tick,sec*1000);
-    } catch(e) {stop()}
+    } catch(e) {stop()} finally {starting=false;}
   }
   btn.addEventListener('click',()=>on?stop():start());
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
