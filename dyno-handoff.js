@@ -42,7 +42,10 @@
   }
   const banner=document.createElement('p');
   banner.className='dyno-transfer-notice';
-  banner.textContent='DYNO SPEC LOADED — your selected pages, languages and upgrades are included below. Review or edit them before sending.';
+  const notice = {"en":"DYNO SPEC LOADED — your selected pages, languages and upgrades are included below. Review or edit them before sending.","ro":"CONFIGURAȚIE DYNO ÎNCĂRCATĂ — paginile, limbile și opțiunile selectate sunt incluse mai jos. Verifică sau modifică detaliile înainte de trimitere.","fr":"CONFIGURATION DYNO CHARGÉE — les pages, langues et options sélectionnées figurent ci-dessous. Vérifiez ou modifiez les détails avant l’envoi.","de":"DYNO-KONFIGURATION GELADEN — die ausgewählten Seiten, Sprachen und Funktionen sind unten eingetragen. Prüfe oder bearbeite sie vor dem Absenden.","it":"CONFIGURAZIONE DYNO CARICATA — le pagine, le lingue e le funzionalità selezionate sono riportate qui sotto. Verifica o modifica i dettagli prima dell’invio.","ru":"КОНФИГУРАЦИЯ DYNO ЗАГРУЖЕНА — выбранные страницы, языки и функции указаны ниже. Проверьте или измените данные перед отправкой."};
+  const renderNotice=()=>{banner.textContent=notice[document.documentElement.lang]||notice.en;};
+  renderNotice();
+  new MutationObserver(renderNotice).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   form.prepend(banner);
   // app.js resets the form only after the server accepts the lead.
   // Use that event instead of matching an English status message.
