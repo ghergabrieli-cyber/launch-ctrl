@@ -104,6 +104,10 @@ Object.assign(copy.ru, {"nav.services":"Услуги","nav.garage":"Гараж",
 const localeHeadings = {"ro":{"run.brief.title":"BRIEF DE PROIECT","run.build.title":"DEZVOLTARE","run.test.title":"TESTARE","run.launch.title":"LANSARE","run.pit.title":"MENTENANȚĂ","setup.kicker":"CONFIGUREAZĂ PROIECTUL","services.kicker":"SERVICII / PROIECTE"},"fr":{"run.brief.title":"CAHIER DES CHARGES","run.direction.title":"ORIENTATION","run.build.title":"DÉVELOPPEMENT","run.test.title":"TESTS","run.launch.title":"LANCEMENT","run.pit.title":"MAINTENANCE","services.kicker":"SERVICES / PROJETS","setup.kicker":"CONFIGUREZ VOTRE PROJET"},"de":{"run.build.title":"ENTWICKLUNG","run.test.title":"PRÜFUNG","run.launch.title":"VERÖFFENTLICHUNG","run.pit.title":"BETREUUNG","services.kicker":"LEISTUNGEN / PROJEKTE","setup.kicker":"PROJEKT KONFIGURIEREN"},"it":{"run.brief.title":"REQUISITI","run.build.title":"SVILUPPO","run.test.title":"VERIFICA","run.launch.title":"LANCIO","run.pit.title":"ASSISTENZA","services.kicker":"SERVIZI / PROGETTI","setup.kicker":"CONFIGURA IL PROGETTO"},"ru":{"run.build.title":"РАЗРАБОТКА","run.pit.title":"ПОДДЕРЖКА","run.kicker":"ЭТАПЫ / ПРОЦЕСС","services.kicker":"УСЛУГИ / ПРОЕКТЫ","setup.kicker":"НАСТРОЙТЕ ПРОЕКТ","impact.kicker":"ЦЕЛИ ПРОЕКТА / ПОЛЬЗА ДЛЯ БИЗНЕСА","rescue.cta":"ПОЛУЧИТЬ СМЕТУ РЕДИЗАЙНА","dyno.complexity":"СЛОЖНОСТЬ ПРОЕКТА"}};
 for (const [locale, headings] of Object.entries(localeHeadings)) Object.assign(copy[locale], headings);
 
+// Brand names are not translated as generic services.
+for(const [locale,dict] of Object.entries(copy)){
+  Object.assign(dict,locale==='ru'?{"nav.services":"БИЛДС","nav.garage":"ГАРАЖ","nav.cross":"КРОСС-БОРДЕР","nav.rescue":"РЕБИЛД","nav.pit":"ПИТ-КРЮ","run.pit.title":"ПИТ-КРЮ"}:{"nav.services":"BUILDS","nav.garage":"THE GARAGE","nav.cross":"CROSS-BORDER","nav.rescue":"REBUILD","nav.pit":"PIT CREW","run.pit.title":"PIT CREW"});
+}
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
