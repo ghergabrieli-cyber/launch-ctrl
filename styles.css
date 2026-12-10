@@ -355,3 +355,6 @@ a{color:inherit}button,input,select,textarea{font:inherit}button,a{-webkit-tap-h
 .velvet-case{background:linear-gradient(125deg,#260f20,#08090d)}
 .velvet-case::before{background:linear-gradient(90deg,rgba(13,5,12,.94),rgba(13,5,12,.45) 54%,rgba(13,5,12,.16)),linear-gradient(0deg,rgba(13,5,12,.85),transparent 76%)!important}
 .velvet-case .case-visual{object-position:center 50%}
+
+/* Reading contrast */
+:root{--muted:#aab2bc}.page-main .paddock-article p:not(.kicker){color:#c1c8ce}

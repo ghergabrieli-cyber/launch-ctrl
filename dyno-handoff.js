@@ -16,6 +16,9 @@
   const recommend=()=>byId('integrations')?.checked?'Full Spec':byId('commerce')?.checked?'Shop Build':Number(byId('langs')?.value)>1?'Cross-Border':Number(byId('pages')?.value)<=3&&!byId('booking')?.checked?'Quickstart':'Full Build';
   let chosen=null;
   if(config){
+    const preset=new URLSearchParams(location.search).get('package');
+    if(packages.includes(preset)){const initial={'Quickstart':[3,1],'Full Build':[6,1],'Cross-Border':[6,2],'Shop Build':[6,1],'Full Spec':[10,1]}[preset];byId('pages').value=initial[0];byId('langs').value=initial[1];if(preset==='Shop Build')byId('commerce').checked=true;if(preset==='Full Spec')byId('integrations').checked=true;config.dispatchEvent(new Event('input',{bubbles:true}));byId('pages').dispatchEvent(new Event('input',{bubbles:true}));chosen=preset;}
+
     const panel=document.createElement('section');
     panel.className='dy2';panel.setAttribute('aria-label','THE DYNO 2.0');
     panel.innerHTML='<header><span class="dy2-kicker"></span><h2 class="dy2-title"></h2><p class="dy2-note"></p></header><div class="dy2-layout"><div class="dy2-preview"><div class="dy2-browser"><i></i><i></i><i></i><span>LAUNCH CTRL</span></div><div class="dy2-screen"><div class="dy2-nav"></div><div class="dy2-hero"><strong>LAUNCH CTRL</strong><span></span><i></i></div><div class="dy2-blocks"></div></div></div><div class="dy2-choice"><p class="dy2-recommend"></p><strong class="dy2-recname"></strong><p class="dy2-summary"></p><label class="dy2-fast"><input type="checkbox" id="dy2Fast"><span></span></label><small class="dy2-terms"></small></div></div><h3 class="dy2-compare"></h3><div class="dy2-packages"></div>';
@@ -53,6 +56,7 @@
   const care=careQuery.get('care');
   // An explicitly requested service must not inherit stale DYNO selections.
   if(careQuery.has('need') && careQuery.get('need')!=='Pit Crew')return;
+  if(careQuery.get('need')==='Pit Crew'&&!care)return;
   if(careQuery.get('need')==='Pit Crew' && ['Essential','Growth','Performance'].includes(care)){
     const labels={en:'Requested PIT CREW monthly plan',ro:'Plan lunar PIT CREW solicitat',fr:'Forfait mensuel PIT CREW demandé',de:'Gewünschtes monatliches PIT CREW-Paket',it:'Piano mensile PIT CREW richiesto',ru:'Запрошенный ежемесячный план PIT CREW'};
     if(form.elements.need)form.elements.need.value='Pit Crew';
