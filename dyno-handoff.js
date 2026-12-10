@@ -49,6 +49,14 @@
   }
   const form=byId('leadForm');
   if(!form)return;
+  const careQuery=new URLSearchParams(location.search);
+  const care=careQuery.get('care');
+  if(careQuery.get('need')==='Pit Crew' && ['Essential','Growth','Performance'].includes(care)){
+    const labels={en:'Requested PIT CREW monthly plan',ro:'Plan lunar PIT CREW solicitat',fr:'Forfait mensuel PIT CREW demandé',de:'Gewünschtes monatliches PIT CREW-Paket',it:'Piano mensile PIT CREW richiesto',ru:'Запрошенный ежемесячный план PIT CREW'};
+    if(form.elements.need)form.elements.need.value='Pit Crew';
+    if(form.elements.notes&&!form.elements.notes.value)form.elements.notes.value=(labels[document.documentElement.lang]||labels.en)+': '+care;
+    return;
+  }
   let draft;
   try{draft=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
   if(!draft||!Number.isFinite(draft.pages))return;
