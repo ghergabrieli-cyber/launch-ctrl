@@ -455,6 +455,15 @@
     T[lang]['DIFFERENT BUSINESS. DIFFERENT MACHINE.']=labels[1];
     T[lang]['Different business. Different machine.']=labels[1];
   }
+  const brandNames={"BUILDS":"БИЛДС","THE GARAGE":"ГАРАЖ","GARAGE":"ГАРАЖ","THE DYNO":"ДИНО","THE DYNO 2.0":"ДИНО 2.0","CROSS-BORDER":"КРОСС-БОРДЕР","REBUILD":"РЕБИЛД","PIT CREW":"ПИТ-КРЮ","FAST LANE":"ФАСТ-ЛЕЙН","THE PADDOCK":"ПАДДОК"};
+  for(const [lang,dict] of Object.entries(T)){
+    for(const [name,ru] of Object.entries(brandNames)){
+      dict[name]=lang==='ru'?ru:(name==='GARAGE'?'THE GARAGE':name);
+      for(const key of Object.keys(dict)){
+        if(/^\d+\s*\/\s*$/.test(key.slice(0,key.length-name.length))&&key.endsWith(name)) dict[key]=key.slice(0,key.length-name.length)+(lang==='ru'?ru:name);
+      }
+    }
+  }
   const sourceText = [];
   const sourceAttr = [];
   const seenText = new WeakSet();
