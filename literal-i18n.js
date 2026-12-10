@@ -514,9 +514,10 @@
   // One reliable language control path: keep literal copy, structured copy,
   // selected tab, document language and stored preference in sync.
   function setLanguage(lang) {
-    const active = lang === 'en' || T[lang] ? lang : 'en';
+    const fixed = document.documentElement.dataset.staticLocale;
+    const active = fixed || (lang === 'en' || T[lang] ? lang : 'en');
     document.documentElement.lang = active;
-    applyLiteral(active);
+    if (!fixed) applyLiteral(active);
     // copy is declared by app.js as a global lexical constant, when available.
     // Avoid a hard dependency: tab selection and literal copy work even if app.js fails.
     // app.js registers this callback AFTER its dictionary is initialized.
@@ -524,6 +525,15 @@
     if (typeof window.launchCtrlTranslateStructured === 'function') {
       window.launchCtrlTranslateStructured(active);
     }
+    if (!fixed) document.querySelectorAll('a[href]:not(.lang)').forEach(a => {
+      const original=a.dataset.lcOriginalHref || a.getAttribute('href');
+      if(!original || !/^\.{1,2}\//.test(original)) return;
+      const u=new URL(original,location.href);
+      const page=u.pathname.replace(/\.html$/,'').replace(/\/index$/,'/');
+      if(page!=='/' && page!=='/cross-border') return;
+      a.dataset.lcOriginalHref=original;
+      a.href=(active==='en'?'':'/'+active)+page+u.search+u.hash;
+    });
     document.querySelectorAll('.lang[data-lang]').forEach(btn => {
       const current = btn.dataset.lang === active;
       btn.classList.toggle('is-active', current);
@@ -541,7 +551,7 @@
   // Event delegation also survives responsive header redraws.
   document.addEventListener('click', event => {
     const btn = event.target.closest('.lang[data-lang]');
-    if (btn) setLanguage(btn.dataset.lang);
+    if (btn && btn.tagName !== 'A') setLanguage(btn.dataset.lang);
   });
   window.launchCtrlApplyLiteral = applyLiteral;
   window.launchCtrlSetLanguage = setLanguage;
