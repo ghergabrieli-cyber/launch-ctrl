@@ -261,15 +261,17 @@ if (leadForm) {
   leadForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const status = $('#leadStatus');
-    const button = e.currentTarget.querySelector('button[type="submit"]');
+    const submittedForm = e.currentTarget;
+    const button = submittedForm.querySelector('button[type="submit"]');
+    if(button.disabled)return;
     status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).sending; button.disabled = true;
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const data = Object.fromEntries(new FormData(submittedForm).entries());
     try {
       const res = await fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || 'Could not send the project brief.');
       status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).success;
-      e.currentTarget.reset();
+      submittedForm.reset();
     } catch (err) {
       status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).error;
     } finally { button.disabled = false; }

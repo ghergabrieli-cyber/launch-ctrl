@@ -48,7 +48,7 @@
       };
       try{sessionStorage.setItem(storageKey,JSON.stringify(spec))}catch(e){}
     });
-    buildQuote.setAttribute('aria-label','Request a quote with your selected DYNO specifications');
+    buildQuote.href='./contact.html?source=dyno';
   }
   const form=byId('leadForm');
   if(!form)return;
@@ -63,9 +63,10 @@
     if(form.elements.notes&&!form.elements.notes.value)form.elements.notes.value=(labels[document.documentElement.lang]||labels.en)+': '+care;
     return;
   }
+  if(careQuery.get('source')!=='dyno')return;
   let draft;
   try{draft=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
-  if(!draft||!Number.isFinite(draft.pages))return;
+  if(!draft||!Number.isFinite(draft.pages)||!Array.isArray(draft.features)||!packages.includes(draft.need))return;
   // Do not override URL-provided selections or the visitor's edits.
   const qs=new URLSearchParams(location.search);
   if(!qs.has('need')&&form.elements.need)form.elements.need.value=draft.need;
@@ -88,5 +89,6 @@
   // Use that event instead of matching an English status message.
   form.addEventListener('reset',()=>{
     try{sessionStorage.removeItem(storageKey)}catch(e){}
+    banner.remove();
   });
 })();
