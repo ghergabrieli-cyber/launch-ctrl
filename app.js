@@ -308,3 +308,14 @@ if(!('IntersectionObserver' in window))return;
 const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('lc-card-arrival');observer.unobserve(entry.target);}}},{threshold:.12});
 document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-article,.cross-spec-grid article,.pit-service-grid article,.run-step').forEach(el=>observer.observe(el));
 })();
+
+/* Replay an optional visible ignition sequence, never override reduced motion. */
+(()=>{const hero=document.querySelector('body[data-page="home"] .hero-machine');if(!hero)return;
+const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.append(button);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const text={en:['Replay ignition','Animations disabled by device'],ro:['Repornește animația','Animații dezactivate pe dispozitiv'],fr:['Relancer l’animation','Animations désactivées sur l’appareil'],de:['Animation wiederholen','Animationen am Gerät deaktiviert'],it:['Riproduci animazione','Animazioni disattivate sul dispositivo'],ru:['Повторить анимацию','Анимации отключены на устройстве']};
+const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;};label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const replay=()=>{if(motion.matches)return;hero.classList.remove('lc-replay-running');void hero.offsetWidth;hero.classList.add('lc-replay-running');};
+button.addEventListener('click',replay);hero.addEventListener('animationend',e=>{if(e.animationName==='lc-visible-ignition')hero.classList.remove('lc-replay-running')});
+if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){obs.disconnect();replay()}},{threshold:.35});obs.observe(hero);}
+})();

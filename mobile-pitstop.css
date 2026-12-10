@@ -235,3 +235,9 @@ body[data-page] .page-hero>p{color:#c5cbd1}
  @keyframes lc-scan{from{background-position:100% 0}to{background-position:0 0}}
 }
 @media(prefers-reduced-motion:reduce){.lc-motion-ready *{animation:none!important}}
+
+.lc-replay{position:absolute;z-index:10;bottom:1rem;left:1rem;max-width:calc(100% - 2rem);min-height:44px;background:#090e13;color:#d7ff2f;border:1px solid #879b37;padding:.55rem .8rem;font:700 .75rem/1.3 system-ui;cursor:pointer}
+.lc-replay:disabled{color:#c1c8ce;border-color:#53606a;cursor:default}
+@media(prefers-reduced-motion:no-preference){.hero-machine.lc-replay-running{animation:lc-visible-ignition 2.4s ease-in-out both!important}.hero-machine.lc-replay-running .gauge-card{animation:lc-gauge-sweep 2.4s ease-in-out both}
+@keyframes lc-visible-ignition{0%{filter:brightness(.65)}35%{filter:brightness(1.35)}70%{filter:brightness(.92)}100%{filter:brightness(1)}}
+@keyframes lc-gauge-sweep{0%{transform:translateX(-12px);box-shadow:0 0 0 transparent}45%{transform:translateX(0);box-shadow:0 0 32px #d7ff2f88}100%{transform:translateX(0);box-shadow:0 0 0 transparent}}}
