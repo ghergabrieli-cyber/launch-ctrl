@@ -30,6 +30,7 @@
   <nav class="site-tabs" aria-label="Primary navigation">
     <a href="./index.html" data-i18n="nav.home">HOME</a>
     <a href="./builds.html" data-i18n="nav.services" aria-current="page">BUILDS</a>
+    <a href="./dyno.html" data-i18n="nav.dyno">THE DYNO</a>
     <a href="./garage.html" data-i18n="nav.garage">GARAGE</a>
     <a href="./cross-border.html" data-i18n="nav.cross">CROSS-BORDER</a>
     <a href="./rebuild.html" data-i18n="nav.rescue">REBUILD</a>
@@ -64,29 +65,7 @@
   </div>
 </section>
 
-<section class="section setup-section" id="setup">
-  <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">BUILD YOUR SETUP</p><h2 data-i18n="setup.title">Configure a realistic starting spec.</h2></div></div>
-  <div class="configurator">
-    <form class="config-controls" id="configForm">
-      <label class="range-row">PAGES <output id="pagesOut">6</output><input id="pages" type="range" min="1" max="30" value="6"/></label>
-      <label class="range-row">LANGUAGES <output id="langsOut">1</output><input id="langs" type="range" min="1" max="6" value="1"/></label>
-      <div class="toggle-grid">
-        <label><input type="checkbox" id="commerce"/><span>E-COMMERCE</span></label><label><input type="checkbox" id="booking"/><span>BOOKING</span></label>
-        <label><input type="checkbox" id="copywriting"/><span>COPYWRITING</span></label><label><input type="checkbox" id="localization"/><span>LOCALIZATION</span></label>
-        <label><input type="checkbox" id="analytics" checked/><span>ANALYTICS</span></label><label><input type="checkbox" id="seo" checked/><span>SEO FOUNDATIONS</span></label>
-        <label><input type="checkbox" id="accessibility" checked/><span>ACCESSIBILITY</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRATIONS</span></label>
-        <label><input type="checkbox" id="maintenance"/><span>CARE PLAN</span></label>
-      </div>
-    </form>
-    <aside class="spec-sheet" aria-live="polite">
-      <div class="spec-head"><span>DIGITAL SPEC SHEET</span><strong>LC-EST/001</strong></div>
-      <dl><div><dt>PAGES</dt><dd id="specPages">6</dd></div><div><dt>LANGUAGES</dt><dd id="specLangs">1</dd></div><div><dt>BOOKING</dt><dd id="specBooking">OFF</dd></div><div><dt>E-COMMERCE</dt><dd id="specCommerce">OFF</dd></div><div><dt>CARE PLAN</dt><dd id="specCare">OFF</dd></div></dl>
-      <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">BUILD COMPLEXITY</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">MARKET REACH</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">SYSTEM LOAD</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
-      <div class="estimate"><small data-i18n="setup.estimate">ESTIMATED BUILD</small><strong id="estimateValue">€1,650–€2,850</strong></div>
-      <p class="micro-note" data-i18n="setup.note">Planning estimate — not a fixed tariff.</p><a class="button button-primary full" href="./contact.html" data-i18n="setup.cta">REQUEST FINAL QUOTE</a>
-    </aside>
-  </div>
-</section>
+<section class="section setup-section" id="setup"><div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="nav.dyno">THE DYNO</p><h2 data-i18n="dy.title">Configure your project.</h2></div></div><p data-i18n="dy.short">Explore your options and receive an indicative estimate before requesting a quote.</p><a class="button button-primary" href="./dyno.html#setup" data-i18n="dy.open">Open the configurator</a></section>
 
 <section class="section included-section">
   <div class="section-heading"><span class="section-number">SPEC</span><div><p class="kicker" data-i18n="included.kicker">WHAT YOU ACTUALLY GET</p><h2 data-i18n="included.title">Not just pages. A working digital system.</h2></div></div>
@@ -117,4 +96,4 @@
 </main><footer class="site-footer">
 <div class="brand footer-brand"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></div>
 <p>© <span id="year"></span> LAUNCH CTRL · <a href="./privacy.html">Privacy</a></p>
-</footer><script src="./literal-i18n.js?v=20261209h" defer></script><script src="./app.js?v=20261209h" defer></script><script src="./grid-pulse.js" defer></script><script src="./dyno-handoff.js" defer></script></body></html>
+</footer><script src="./literal-i18n.js?v=20261209h" defer></script><script src="./app.js?v=20261210dyno" defer></script><script src="./grid-pulse.js" defer></script><script src="./dyno-handoff.js" defer></script></body></html>

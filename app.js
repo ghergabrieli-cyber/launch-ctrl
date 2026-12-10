@@ -125,6 +125,12 @@ window.launchCtrlTranslateStructured = function(lang) {
   });
 };
 
+Object.assign(copy.en, {"nav.dyno":"THE DYNO","dy.title":"Configure your project.","dy.intro":"Explore pages, languages and features, compare packages and get an indicative estimate before requesting a tailored quote.","dy.open":"Open the configurator","dy.short":"Explore your options and receive an indicative estimate before requesting a quote."});
+Object.assign(copy.ro, {"nav.dyno":"THE DYNO","dy.title":"Configurează-ți proiectul.","dy.intro":"Alege paginile, limbile și funcționalitățile, compară pachetele și obține o estimare orientativă înainte de a solicita o ofertă personalizată.","dy.open":"Deschide configuratorul","dy.short":"Explorează opțiunile și obține o estimare orientativă înainte de a solicita o ofertă."});
+Object.assign(copy.fr, {"nav.dyno":"THE DYNO","dy.title":"Configurez votre projet.","dy.intro":"Choisissez les pages, les langues et les fonctionnalités, comparez les offres et obtenez une estimation indicative avant de demander un devis personnalisé.","dy.open":"Ouvrir le configurateur","dy.short":"Explorez les options et obtenez une estimation indicative avant de demander un devis."});
+Object.assign(copy.de, {"nav.dyno":"THE DYNO","dy.title":"Konfiguriere dein Projekt.","dy.intro":"Wähle Seiten, Sprachen und Funktionen, vergleiche Pakete und erhalte eine erste Kostenschätzung für ein individuelles Angebot.","dy.open":"Konfigurator öffnen","dy.short":"Entdecke die Optionen und erhalte eine erste Kostenschätzung."});
+Object.assign(copy.it, {"nav.dyno":"THE DYNO","dy.title":"Configura il tuo progetto.","dy.intro":"Scegli pagine, lingue e funzionalità, confronta i pacchetti e ottieni una stima indicativa prima di richiedere un preventivo personalizzato.","dy.open":"Apri il configuratore","dy.short":"Esplora le opzioni e ottieni una stima indicativa prima di richiedere un preventivo."});
+Object.assign(copy.ru, {"nav.dyno":"ДИНО","dy.title":"Настройте свой проект.","dy.intro":"Выберите страницы, языки и функции, сравните пакеты и получите предварительную оценку стоимости перед запросом индивидуального предложения.","dy.open":"Открыть конфигуратор","dy.short":"Изучите варианты и получите предварительную оценку стоимости."});
 function applyLanguage(lang) {
   if (typeof window.launchCtrlSetLanguage === 'function') {
     return window.launchCtrlSetLanguage(lang);
