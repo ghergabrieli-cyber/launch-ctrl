@@ -226,9 +226,11 @@ if (configForm) {
 
     $('#pagesOut').value = pages; $('#langsOut').value = langs;
     $('#specPages').textContent = pages; $('#specLangs').textContent = langs;
-    $('#specBooking').textContent = controls.booking.checked ? 'ON' : 'OFF';
-    $('#specCommerce').textContent = controls.commerce.checked ? 'ON' : 'OFF';
-    $('#specCare').textContent = controls.maintenance.checked ? 'ON' : 'OFF';
+    const stateLabels = {en:['OFF','ON'],ro:['NU','DA'],fr:['NON','OUI'],de:['AUS','AN'],it:['NO','SÌ'],ru:['ВЫКЛ.','ВКЛ.']};
+    const states = stateLabels[document.documentElement.lang] || stateLabels.en;
+    $('#specBooking').textContent = states[Number(controls.booking.checked)];
+    $('#specCommerce').textContent = states[Number(controls.commerce.checked)];
+    $('#specCare').textContent = states[Number(controls.maintenance.checked)];
     $('#estimateValue').textContent = `${money(low)}–${money(high)}`;
 
     const featureCount = ['commerce','booking','copywriting','localization','analytics','seo','accessibility','integrations','maintenance']
@@ -245,6 +247,7 @@ if (configForm) {
   };
   Object.values(controls).filter(Boolean).forEach(el => el.addEventListener('input', estimate));
   estimate();
+  new MutationObserver(estimate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
 
 const diagnosisForm = $('#diagnosisForm');
@@ -264,7 +267,7 @@ const leadFeedback = {
  en:{sending:'Sending your request…',success:'Your project request has been received. We will be in touch about the next step.',error:'The request could not be sent. Please try again.'},
  ro:{sending:'Trimitem solicitarea…',success:'Am primit solicitarea pentru proiectul tău. Revenim cu detaliile pasului următor.',error:'Solicitarea nu a putut fi trimisă. Te rugăm să încerci din nou.'},
  fr:{sending:'Envoi de votre demande…',success:'Votre demande a bien été reçue. Nous vous contacterons pour la prochaine étape.',error:'Impossible d’envoyer votre demande. Veuillez réessayer.'},
- de:{sending:'Ihre Anfrage wird gesendet…',success:'Ihre Projektanfrage ist eingegangen. Wir melden uns zu den nächsten Schritten.',error:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.'},
+ de:{sending:'Deine Anfrage wird gesendet…',success:'Deine Projektanfrage ist eingegangen. Wir melden uns zu den nächsten Schritten.',error:'Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.'},
  it:{sending:'Invio della richiesta…',success:'Abbiamo ricevuto la tua richiesta. Ti contatteremo per il prossimo passo.',error:'Impossibile inviare la richiesta. Riprova.'},
  ru:{sending:'Отправляем заявку…',success:'Ваша заявка получена. Мы свяжемся с вами по поводу дальнейших шагов.',error:'Не удалось отправить заявку. Попробуйте еще раз.'}
 };
