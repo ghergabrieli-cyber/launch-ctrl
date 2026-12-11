@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://launch-ctrl-7zdf.vercel.app/sitemap.xml
