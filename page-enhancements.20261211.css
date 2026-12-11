@@ -340,3 +340,14 @@ body[data-page] .page-hero>p{color:#c5cbd1}
 @media(prefers-reduced-motion:no-preference){.hero-machine.lc-replay-running{animation:lc-visible-ignition 2.4s ease-in-out both!important}.hero-machine.lc-replay-running .gauge-card{animation:lc-gauge-sweep 2.4s ease-in-out both}
 @keyframes lc-visible-ignition{0%{filter:brightness(.65)}35%{filter:brightness(1.35)}70%{filter:brightness(.92)}100%{filter:brightness(1)}}
 @keyframes lc-gauge-sweep{0%{transform:translateX(-12px);box-shadow:0 0 0 transparent}45%{transform:translateX(0);box-shadow:0 0 32px #d7ff2f88}100%{transform:translateX(0);box-shadow:0 0 0 transparent}}}
+
+/* Accessibility: readable secondary copy and visible keyboard focus. */
+.lang:not(.is-active),.site-tabs a:not([aria-current="page"]),.hero-languages,.gauge-center small,.gauge-specs small,.micro-note,.build-code,.build-meta,.spec-sheet dt,.estimate small,.diagnosis-form label,.lead-form label,.site-footer,.studio-language-panel span,.studio-language-panel small,.dyno-row>span,.rebuild-range,.impact-disclaimer{color:#a6afb9}
+.lead-form input:not([type="checkbox"]),.lead-form select,.lead-form textarea,.diagnosis-form input,#rebuildAudit input[type="url"]{border-color:#78848f}
+input::placeholder,textarea::placeholder{color:#a6afb9;opacity:1}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #d7ff2f;outline-offset:3px}
+.site-tabs a:focus-visible,.lang:focus-visible,.button:focus-visible{outline:2px solid #d7ff2f;outline-offset:-3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d7ff2f;outline-offset:2px}
+main[tabindex="-1"]:focus{outline:none}
+main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:12rem}
+@media(prefers-reduced-motion:reduce){html,.site-tabs:focus-within{scroll-behavior:auto!important}}

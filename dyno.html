@@ -2,7 +2,7 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#090a0c"/><meta name="description" content="Configure pages, languages and functionality and explore an indicative project estimate."/><meta name="robots" content="index,follow"/>
 <title>Website configurator and project estimate | LAUNCH CTRL</title><link rel="stylesheet" href="/styles.css"/>
-<link rel="stylesheet" href="/page-enhancements.20261211.css"/>
+<link rel="stylesheet" href="/page-enhancements.20261211.css?v=20261211a11y"/>
   <link rel="canonical" href="https://launch-ctrl-7zdf.vercel.app/dyno"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="LAUNCH CTRL"/>
@@ -27,12 +27,12 @@
   <div class="header-top">
     <a href="/" class="brand" aria-label="LAUNCH CTRL home"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></a>
     <div class="lang-switcher" aria-label="Language">
-      <a class="lang is-active" data-lang="en" aria-pressed="true" href="/dyno" aria-current="page">EN</a>
-      <a class="lang" data-lang="ro" aria-pressed="false" href="/ro/dyno" aria-current="false">RO</a>
-      <a class="lang" data-lang="fr" aria-pressed="false" href="/fr/dyno" aria-current="false">FR</a>
-      <a class="lang" data-lang="de" aria-pressed="false" href="/de/dyno" aria-current="false">DE</a>
-      <a class="lang" data-lang="it" aria-pressed="false" href="/it/dyno" aria-current="false">IT</a>
-      <a class="lang" data-lang="ru" aria-pressed="false" href="/ru/dyno" aria-current="false">RU</a>
+      <a class="lang is-active" data-lang="en" href="/dyno" aria-current="page" lang="en" hreflang="en">EN</a>
+      <a class="lang" data-lang="ro" href="/ro/dyno" aria-current="false" lang="ro" hreflang="ro">RO</a>
+      <a class="lang" data-lang="fr" href="/fr/dyno" aria-current="false" lang="fr" hreflang="fr">FR</a>
+      <a class="lang" data-lang="de" href="/de/dyno" aria-current="false" lang="de" hreflang="de">DE</a>
+      <a class="lang" data-lang="it" href="/it/dyno" aria-current="false" lang="it" hreflang="it">IT</a>
+      <a class="lang" data-lang="ru" href="/ru/dyno" aria-current="false" lang="ru" hreflang="ru">RU</a>
     </div>
   </div>
   <nav class="site-tabs" aria-label="Primary navigation">
@@ -47,14 +47,14 @@
     <a href="/contact" data-i18n="nav.contact">Contact</a>
   </nav>
 </header>
-<main id="main" class="page-main">
+<main id="main" class="page-main" tabindex="-1">
 <section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configure your project.</h1><p data-i18n="dy.intro">Explore pages, languages and features, compare packages and get an indicative estimate before requesting a tailored quote.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Open the configurator</a></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">BUILD YOUR SETUP</p><h2 data-i18n="setup.title">Define your initial project requirements.</h2></div></div>
   <div class="configurator">
     <form class="config-controls" id="configForm">
-      <label class="range-row">PAGES <output id="pagesOut">6</output><input id="pages" type="range" min="1" max="30" value="6"/></label>
-      <label class="range-row">LANGUAGES <output id="langsOut">1</output><input id="langs" type="range" min="1" max="6" value="1"/></label>
+      <label class="range-row">PAGES <output id="pagesOut">6</output><input id="pages" aria-label="Pages" type="range" min="1" max="30" value="6"/></label>
+      <label class="range-row">LANGUAGES <output id="langsOut">1</output><input id="langs" aria-label="Languages" type="range" min="1" max="6" value="1"/></label>
       <div class="toggle-grid">
         <label><input type="checkbox" id="commerce"/><span>E-COMMERCE</span></label><label><input type="checkbox" id="booking"/><span>BOOKING</span></label>
         <label><input type="checkbox" id="copywriting"/><span>COPYWRITING</span></label><label><input type="checkbox" id="localization"/><span>LOCALIZATION</span></label>

@@ -2,7 +2,7 @@
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#090a0c"/><meta name="description" content="Choisissez les pages, les langues et les fonctionnalités pour obtenir une estimation indicative."/><meta name="robots" content="index,follow"/>
 <title>Configurateur de site web et estimation | LAUNCH CTRL</title><link rel="stylesheet" href="/styles.css"/>
-<link rel="stylesheet" href="/page-enhancements.20261211.css"/>
+<link rel="stylesheet" href="/page-enhancements.20261211.css?v=20261211a11y"/>
   <link rel="canonical" href="https://launch-ctrl-7zdf.vercel.app/fr/dyno"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="LAUNCH CTRL"/>
@@ -25,17 +25,17 @@
 <body data-page="dyno"><a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header site-header-v2" id="top">
   <div class="header-top">
-    <a href="/fr/" class="brand" aria-label="LAUNCH CTRL home"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></a>
-    <div class="lang-switcher" aria-label="Language">
-      <a class="lang" data-lang="en" aria-pressed="false" href="/dyno" aria-current="false">EN</a>
-      <a class="lang" data-lang="ro" aria-pressed="false" href="/ro/dyno" aria-current="false">RO</a>
-      <a class="lang is-active" data-lang="fr" aria-pressed="true" href="/fr/dyno" aria-current="page">FR</a>
-      <a class="lang" data-lang="de" aria-pressed="false" href="/de/dyno" aria-current="false">DE</a>
-      <a class="lang" data-lang="it" aria-pressed="false" href="/it/dyno" aria-current="false">IT</a>
-      <a class="lang" data-lang="ru" aria-pressed="false" href="/ru/dyno" aria-current="false">RU</a>
+    <a href="/fr/" class="brand" aria-label="LAUNCH CTRL — Accueil"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></a>
+    <div class="lang-switcher" aria-label="Langue">
+      <a class="lang" data-lang="en" href="/dyno" aria-current="false" lang="en" hreflang="en">EN</a>
+      <a class="lang" data-lang="ro" href="/ro/dyno" aria-current="false" lang="ro" hreflang="ro">RO</a>
+      <a class="lang is-active" data-lang="fr" href="/fr/dyno" aria-current="page" lang="fr" hreflang="fr">FR</a>
+      <a class="lang" data-lang="de" href="/de/dyno" aria-current="false" lang="de" hreflang="de">DE</a>
+      <a class="lang" data-lang="it" href="/it/dyno" aria-current="false" lang="it" hreflang="it">IT</a>
+      <a class="lang" data-lang="ru" href="/ru/dyno" aria-current="false" lang="ru" hreflang="ru">RU</a>
     </div>
   </div>
-  <nav class="site-tabs" aria-label="Primary navigation">
+  <nav class="site-tabs" aria-label="Navigation principale">
     <a href="/fr/" data-i18n="nav.home">Accueil</a>
     <a href="/fr/builds" data-i18n="nav.services">BUILDS</a>
     <a href="/fr/dyno" data-i18n="nav.dyno" aria-current="page">THE DYNO</a>
@@ -47,14 +47,14 @@
     <a href="/fr/contact" data-i18n="nav.contact">Contact</a>
   </nav>
 </header>
-<main id="main" class="page-main">
+<main id="main" class="page-main" tabindex="-1">
 <section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configurez votre projet.</h1><p data-i18n="dy.intro">Choisissez les pages, les langues et les fonctionnalités, comparez les offres et obtenez une estimation indicative avant de demander un devis personnalisé.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Ouvrir le configurateur</a></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">CONFIGUREZ VOTRE PROJET</p><h2 data-i18n="setup.title">Définissez les besoins initiaux de votre projet.</h2></div></div>
   <div class="configurator">
     <form class="config-controls" id="configForm">
-      <label class="range-row">PAGES <output id="pagesOut">6</output><input id="pages" type="range" min="1" max="30" value="6"/></label>
-      <label class="range-row">LANGUES <output id="langsOut">1</output><input id="langs" type="range" min="1" max="6" value="1"/></label>
+      <label class="range-row">PAGES <output id="pagesOut">6</output><input id="pages" aria-label="Pages" type="range" min="1" max="30" value="6"/></label>
+      <label class="range-row">LANGUES <output id="langsOut">1</output><input id="langs" aria-label="Langues" type="range" min="1" max="6" value="1"/></label>
       <div class="toggle-grid">
         <label><input type="checkbox" id="commerce"/><span>COMMERCE EN LIGNE</span></label><label><input type="checkbox" id="booking"/><span>RÉSERVATION</span></label>
         <label><input type="checkbox" id="copywriting"/><span>RÉDACTION</span></label><label><input type="checkbox" id="localization"/><span>LOCALISATION</span></label>
