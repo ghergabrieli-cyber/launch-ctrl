@@ -1,6 +1,6 @@
 /* LAUNCH CTRL — ORIGINAL GRID PULSE
- * A procedural, entirely original four-bar electronic loop.
- * User gesture required; sound starts OFF, respects reduced motion and tab visibility.
+ * A procedural, entirely original ambient electronic soundscape.
+ * User gesture required; sound starts OFF and stops when the tab is hidden.
  * No external music, sound files, or third-party tracking.
  */
 (() => {
@@ -19,31 +19,32 @@
 
   let ctx = null, master = null, interval = null, step = 0, on = false, starting=false;
   renderAudio();
-  const bass = [55,55,65.41,55,73.42,55,82.41,49,55,55,65.41,55,82.41,73.42,65.41,49];
-  const lead = [220,null,261.63,null,293.66,null,329.63,null,220,null,349.23,null,329.63,null,261.63,null];
-  const tempo = 116; // original minimal synthwave pulse, 16-step cycle
-  const sec = 60 / tempo / 4;
-
-  function tone(freq, length, kind, volume, start, filterFreq) {
+  // Slow, restrained pit-lane atmosphere: warm pads, soft sub and no hi-hats.
+  const tempo = 84;
+  const sec = 60 / tempo / 2;
+  const chords = [[110,164.81,220],[98,146.83,196],[130.81,196,261.63],[82.41,123.47,164.81]];
+  function tone(freq, length, kind, volume, start, filterFreq, attack) {
     if (!ctx || !master || !freq) return;
     const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
     osc.type = kind;
     osc.frequency.setValueAtTime(freq, start);
     filter.type = 'lowpass'; filter.frequency.value = filterFreq;
+    filter.Q.value = 0.3;
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(volume, start + attack);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
     osc.connect(filter);filter.connect(gain);gain.connect(master);
+    osc.onended=()=>{osc.disconnect();filter.disconnect();gain.disconnect()};
     osc.start(start);osc.stop(start + length + 0.03);
   }
   function tick() {
     if (!on || !ctx) return;
-    const t = ctx.currentTime + 0.025;
-    const i = step % 16;
-    tone(bass[i], sec*1.65, 'sawtooth', .16, t, 340);
-    if(i%4===0) tone(55, sec*2.7,'sine',.22,t,180);
-    if(lead[i]) tone(lead[i],sec*1.45,'triangle',.13,t,980);
-    if(i%2===1) tone(6800, .045,'triangle',.014,t,7500);
+    const t = ctx.currentTime + 0.035;
+    const i = step % 64;
+    const chord = chords[Math.floor(i/16)];
+    if(i%16===0) chord.forEach((f,j)=>tone(f,sec*18,'triangle',.065,t+j*.08,480,1.3));
+    if(i%4===0) tone(chord[0]/2,sec*3.5,'sine',.10,t,170,.15);
+    if(i%16===8) tone(chord[2],sec*5,'sine',.035,t,450,.4);
     step++;
   }
   async function stop() {
@@ -58,7 +59,7 @@
   async function start() {
     if(starting||on)return;starting=true;
     try {
-      if(!ctx){ctx = new AudioContext();master=ctx.createGain();master.gain.value=.18;master.connect(ctx.destination)}
+      if(!ctx){ctx = new AudioContext();master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination)}
       await ctx.resume();
       if(document.hidden){await stop();return;}
       on = true;step=0;
