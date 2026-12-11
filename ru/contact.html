@@ -57,7 +57,7 @@
 <main id="main" class="page-main" tabindex="-1">
 <section class="page-hero"><span class="stage-telemetry" aria-hidden="true">06 // ГОТОВЫ К СТАРТУ</span><span class="page-code">06 / КОНТАКТЫ</span><h1 data-i18n="contact.title">ГОТОВЫ К ЗАПУСКУ?</h1><p data-i18n="contact.body">Расскажите о задачах вашего бизнеса. Вместе определим требования к проекту.</p></section>
 <section class="section contact-page">
-<form class="lead-form" id="leadForm">
+<form class="lead-form" id="leadForm" method="post" action="/api/lead">
   <div class="form-grid">
     <label>ИМЯ<input name="name" autocomplete="name" required/></label><label>БИЗНЕС<input name="business" autocomplete="organization" required/></label>
     <label>ЭЛЕКТРОННАЯ ПОЧТА<input name="email" type="email" autocomplete="email" required/></label><label>СТРАНА<input name="country" autocomplete="country-name"/></label>
