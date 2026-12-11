@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru" data-static-locale="ru"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#090a0c"/><meta name="description" content="Выберите страницы, языки и функции, чтобы получить предварительную оценку."/><meta name="robots" content="index,follow"/>
+<title>Конфигуратор сайта и оценка проекта | LAUNCH CTRL</title><link rel="stylesheet" href="/styles.css"/>
+<link rel="stylesheet" href="/cinematic.css"/>
+<link rel="stylesheet" href="/mobile-pitstop.css?v=20261210motion2"/>
+  <link rel="canonical" href="https://launch-ctrl-7zdf.vercel.app/ru/dyno"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="LAUNCH CTRL"/>
+  <meta property="og:title" content="Конфигуратор сайта и оценка проекта | LAUNCH CTRL"/>
+  <meta property="og:description" content="Выберите страницы, языки и функции, чтобы получить предварительную оценку."/>
+  <meta property="og:url" content="https://launch-ctrl-7zdf.vercel.app/ru/dyno"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Конфигуратор сайта и оценка проекта | LAUNCH CTRL"/>
+  <meta name="twitter:description" content="Выберите страницы, языки и функции, чтобы получить предварительную оценку."/>
+<meta property="og:image" content="https://launch-ctrl-7zdf.vercel.app/assets/hero.webp"/>
+<meta name="twitter:image" content="https://launch-ctrl-7zdf.vercel.app/assets/hero.webp"/>
+<link rel="alternate" hreflang="en" href="https://launch-ctrl-7zdf.vercel.app/dyno"/>
+<link rel="alternate" hreflang="ro" href="https://launch-ctrl-7zdf.vercel.app/ro/dyno"/>
+<link rel="alternate" hreflang="fr" href="https://launch-ctrl-7zdf.vercel.app/fr/dyno"/>
+<link rel="alternate" hreflang="de" href="https://launch-ctrl-7zdf.vercel.app/de/dyno"/>
+<link rel="alternate" hreflang="it" href="https://launch-ctrl-7zdf.vercel.app/it/dyno"/>
+<link rel="alternate" hreflang="ru" href="https://launch-ctrl-7zdf.vercel.app/ru/dyno"/>
+<link rel="alternate" hreflang="x-default" href="https://launch-ctrl-7zdf.vercel.app/dyno"/>
+</head>
+<body data-page="dyno"><a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header site-header-v2" id="top">
+  <div class="header-top">
+    <a href="/ru/" class="brand" aria-label="LAUNCH CTRL home"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></a>
+    <div class="lang-switcher" aria-label="Language">
+      <a class="lang" data-lang="en" aria-pressed="false" href="/dyno" aria-current="false">EN</a>
+      <a class="lang" data-lang="ro" aria-pressed="false" href="/ro/dyno" aria-current="false">RO</a>
+      <a class="lang" data-lang="fr" aria-pressed="false" href="/fr/dyno" aria-current="false">FR</a>
+      <a class="lang" data-lang="de" aria-pressed="false" href="/de/dyno" aria-current="false">DE</a>
+      <a class="lang" data-lang="it" aria-pressed="false" href="/it/dyno" aria-current="false">IT</a>
+      <a class="lang is-active" data-lang="ru" aria-pressed="true" href="/ru/dyno" aria-current="page">RU</a>
+    </div>
+  </div>
+  <nav class="site-tabs" aria-label="Primary navigation">
+    <a href="/ru/" data-i18n="nav.home">Главная</a>
+    <a href="/ru/builds" data-i18n="nav.services">БИЛДС</a>
+    <a href="/ru/dyno" data-i18n="nav.dyno" aria-current="page">ДИНО</a>
+    <a href="/ru/garage" data-i18n="nav.garage">ГАРАЖ</a>
+    <a href="/ru/cross-border" data-i18n="nav.cross">КРОСС-БОРДЕР</a>
+    <a href="/ru/rebuild" data-i18n="nav.rescue">РЕБИЛД</a>
+    <a href="/ru/pit-crew" data-i18n="nav.pit">ПИТ-КРЮ</a>
+    <a href="/ru/paddock" data-i18n="nav.paddock">ПАДДОК</a>
+    <a href="/ru/contact" data-i18n="nav.contact">Контакты</a>
+  </nav>
+</header>
+<main id="main" class="page-main">
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">ДИНО</span><h1 data-i18n="dy.title">Настройте свой проект.</h1><p data-i18n="dy.intro">Выберите страницы, языки и функции, сравните пакеты и получите предварительную оценку стоимости перед запросом индивидуального предложения.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Открыть конфигуратор</a></section>
+<section class="section setup-section" id="setup">
+  <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">НАСТРОЙТЕ ПРОЕКТ</p><h2 data-i18n="setup.title">Определите начальные требования к проекту.</h2></div></div>
+  <div class="configurator">
+    <form class="config-controls" id="configForm">
+      <label class="range-row">СТРАНИЦЫ <output id="pagesOut">6</output><input id="pages" type="range" min="1" max="30" value="6"/></label>
+      <label class="range-row">ЯЗЫКИ <output id="langsOut">1</output><input id="langs" type="range" min="1" max="6" value="1"/></label>
+      <div class="toggle-grid">
+        <label><input type="checkbox" id="commerce"/><span>ИНТЕРНЕТ-МАГАЗИН</span></label><label><input type="checkbox" id="booking"/><span>БРОНИРОВАНИЕ</span></label>
+        <label><input type="checkbox" id="copywriting"/><span>НАПИСАНИЕ ТЕКСТОВ</span></label><label><input type="checkbox" id="localization"/><span>ЛОКАЛИЗАЦИЯ</span></label>
+        <label><input type="checkbox" id="analytics" checked/><span>АНАЛИТИКА</span></label><label><input type="checkbox" id="seo" checked/><span>ОСНОВЫ SEO</span></label>
+        <label><input type="checkbox" id="accessibility" checked/><span>ДОСТУПНОСТЬ</span></label><label><input type="checkbox" id="integrations"/><span>ИНТЕГРАЦИИ</span></label>
+        <label><input type="checkbox" id="maintenance"/><span>ПЛАН ОБСЛУЖИВАНИЯ</span></label>
+      </div>
+    </form>
+    <aside class="spec-sheet" aria-live="polite">
+      <div class="spec-head"><span>ЦИФРОВАЯ СПЕЦИФИКАЦИЯ</span><strong>LC-EST/001</strong></div>
+      <dl><div><dt>СТРАНИЦЫ</dt><dd id="specPages">6</dd></div><div><dt>ЯЗЫКИ</dt><dd id="specLangs">1</dd></div><div><dt>БРОНИРОВАНИЕ</dt><dd id="specBooking">ВЫКЛ.</dd></div><div><dt>ИНТЕРНЕТ-МАГАЗИН</dt><dd id="specCommerce">ВЫКЛ.</dd></div><div><dt>ПЛАН ОБСЛУЖИВАНИЯ</dt><dd id="specCare">ВЫКЛ.</dd></div></dl>
+      <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">СЛОЖНОСТЬ ПРОЕКТА</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">ОХВАТ РЫНКА</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">НАГРУЗКА СИСТЕМЫ</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
+      <div class="estimate"><small data-i18n="setup.estimate">ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ</small><strong id="estimateValue">€1,650–€2,850</strong></div>
+      <p class="micro-note" data-i18n="setup.note">Предварительная оценка, а не фиксированная цена. Окончательный объём работ и стоимость определяются после изучения требований.</p><a class="button button-primary full" href="/ru/contact" data-i18n="setup.cta">ЗАПРОСИТЬ ИНДИВИДУАЛЬНОЕ ПРЕДЛОЖЕНИЕ</a>
+    </aside>
+  </div>
+</section>
+</main><footer class="site-footer">
+<div class="brand footer-brand"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></div>
+<p>© <span id="year"></span> LAUNCH CTRL · <a href="/privacy.html">Конфиденциальность</a></p>
+</footer><script src="/literal-i18n.js?v=20261211transaction" defer></script><script src="/app.js?v=20261211transaction" defer></script><script src="/grid-pulse.js?v=20261210polish" defer></script><script src="/dyno-handoff.js?v=20261211transaction" defer></script><script src="/transaction-locale.js?v=20261211" defer></script></body></html>

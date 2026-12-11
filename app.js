@@ -257,7 +257,7 @@ if (diagnosisForm) {
     const url = $('#diagnosisUrl')?.value.trim() || '';
     const params = new URLSearchParams({need:'Rebuild'});
     if (url) params.set('website', url);
-    window.location.href = './contact.html?' + params.toString();
+    window.location.href = ((document.documentElement.lang==='en'?'':'/'+document.documentElement.lang)+'/contact')+'?'+params.toString();
   });
 }
 
