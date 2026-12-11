@@ -57,7 +57,7 @@
 <main id="main" class="page-main" tabindex="-1">
 <section class="page-hero"><span class="stage-telemetry" aria-hidden="true">06 // PRÊT AU DÉPART</span><span class="page-code">06 / CONTACT</span><h1 data-i18n="contact.title">PRÊT À LANCER ?</h1><p data-i18n="contact.body">Présentez-nous vos besoins. Ensemble, nous définirons le périmètre du projet.</p></section>
 <section class="section contact-page">
-<form class="lead-form" id="leadForm">
+<form class="lead-form" id="leadForm" method="post" action="/api/lead">
   <div class="form-grid">
     <label>NOM<input name="name" autocomplete="name" required/></label><label>ENTREPRISE<input name="business" autocomplete="organization" required/></label>
     <label>E-MAIL<input name="email" type="email" autocomplete="email" required/></label><label>PAYS<input name="country" autocomplete="country-name"/></label>
