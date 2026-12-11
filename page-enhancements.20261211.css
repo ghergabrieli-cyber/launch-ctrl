@@ -351,3 +351,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 main[tabindex="-1"]:focus{outline:none}
 main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:12rem}
 @media(prefers-reduced-motion:reduce){html,.site-tabs:focus-within{scroll-behavior:auto!important}}
+
+/* Final keyboard and touch refinements. */
+.lang{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:24px}
+.site-tabs a:focus-visible{box-shadow:inset 0 0 0 2px #d7ff2f}
+.lead-form :where(input,select,textarea):not([type="checkbox"]){min-height:44px}
+.lead-form .consent,.dyno-options label{min-height:44px}
+@media(forced-colors:active){:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.button,.lc-replay{border:1px solid ButtonText}.site-tabs a[aria-current="page"]{border-bottom:3px solid Highlight}}
