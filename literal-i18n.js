@@ -530,7 +530,7 @@
       if(!original || !/^\.{1,2}\//.test(original)) return;
       const u=new URL(original,location.href);
       const page=u.pathname.replace(/\.html$/,'').replace(/\/index$/,'/');
-      if(page!=='/' && page!=='/cross-border' && page!=='/paddock' && !/^\/paddock-[a-z-]+$/.test(page) && page!=='/garage' && !/^\/builds\/[a-z-]+$/.test(page)) return;
+      if(page!=='/' && page!=='/cross-border' && page!=='/paddock' && !/^\/paddock-[a-z-]+$/.test(page) && page!=='/garage' && !/^\/builds\/[a-z-]+$/.test(page) && !['/builds','/rebuild','/pit-crew'].includes(page)) return;
       a.dataset.lcOriginalHref=original;
       a.href=(active==='en'?'':'/'+active)+page+u.search+u.hash;
     });
