@@ -137,13 +137,22 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if
 document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-article,.cross-spec-grid article,.pit-service-grid article,.run-step').forEach(el=>observer.observe(el));
 })();
 
-/* Replay an optional visible ignition sequence, never override reduced motion. */
+/* Visible gauge ignition: animate the actual needle and RPM, not the entire hero. */
 (()=>{const hero=document.querySelector('body[data-page="home"] .hero-machine');if(!hero)return;
+const gauge=hero.querySelector('.gauge-ring'),needle=hero.querySelector('.gauge-needle'),rpm=hero.querySelector('.gauge-center strong');if(!gauge||!needle||!rpm)return;
 const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.append(button);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const text={en:['Replay ignition','Animations disabled by device'],ro:['Repornește animația','Animații dezactivate pe dispozitiv'],fr:['Relancer l’animation','Animations désactivées sur l’appareil'],de:['Animation wiederholen','Animationen am Gerät deaktiviert'],it:['Riproduci animazione','Animazioni disattivate sul dispositivo'],ru:['Повторить анимацию','Анимации отключены на устройстве']};
-const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;};label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const replay=()=>{if(motion.matches)return;hero.classList.remove('lc-replay-running');void hero.offsetWidth;hero.classList.add('lc-replay-running');};
-button.addEventListener('click',replay);hero.addEventListener('animationend',e=>{if(e.animationName==='lc-visible-ignition')hero.classList.remove('lc-replay-running')});
-if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){obs.disconnect();replay()}},{threshold:.35});obs.observe(hero);}
+let frame=0,observer;const idle=rpm.textContent,oldTransform=needle.style.transform;
+const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;needle.style.transform=oldTransform;rpm.textContent=idle;};
+const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;if(motion.matches)reset();};label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const replay=()=>{if(motion.matches||document.hidden)return;observer?.disconnect();reset();let start=null;
+const render=now=>{if(motion.matches||document.hidden){reset();return;}if(start===null)start=now;const t=Math.min(1,(now-start)/2200);
+const points=[[0,0],[.15,.8],[.72,7.8],[1,7.2]];let i=1;while(i<points.length-1&&t>points[i][0])i++;const [a,x]=points[i-1],[b,y]=points[i];const f=(t-a)/(b-a),ease=f*f*(3-2*f),value=x+(y-x)*ease;
+needle.style.transform='rotate('+(-145+203*value/7.2)+'deg)';rpm.textContent=value.toFixed(1);
+if(t<1)frame=requestAnimationFrame(render);else reset();};frame=requestAnimationFrame(render);};
+button.addEventListener('click',replay);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+window.addEventListener('pagehide',reset);
+if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!motion.matches)replay()},{threshold:.6});observer.observe(gauge);}
 })();
