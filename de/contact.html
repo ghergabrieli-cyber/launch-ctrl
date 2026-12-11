@@ -57,7 +57,7 @@
 <main id="main" class="page-main" tabindex="-1">
 <section class="page-hero"><span class="stage-telemetry" aria-hidden="true">06 // STARTKLAR</span><span class="page-code">06 / KONTAKT</span><h1 data-i18n="contact.title">BEREIT ZUM LAUNCH?</h1><p data-i18n="contact.body">Erzähl uns, was dein Unternehmen braucht. Gemeinsam definieren wir den Projektumfang.</p></section>
 <section class="section contact-page">
-<form class="lead-form" id="leadForm">
+<form class="lead-form" id="leadForm" method="post" action="/api/lead">
   <div class="form-grid">
     <label>NAME<input name="name" autocomplete="name" required/></label><label>UNTERNEHMEN<input name="business" autocomplete="organization" required/></label>
     <label>E-MAIL<input name="email" type="email" autocomplete="email" required/></label><label>LAND<input name="country" autocomplete="country-name"/></label>
