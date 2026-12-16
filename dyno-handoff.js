@@ -16,8 +16,17 @@
   const recommend=()=>byId('integrations')?.checked?'Full Spec':byId('commerce')?.checked?'Shop Build':Number(byId('langs')?.value)>1?'Cross-Border':Number(byId('pages')?.value)<=3&&!byId('booking')?.checked?'Quickstart':'Full Build';
   let chosen=null; window.lcDynoSelection=()=>chosen;
   if(config){
+    const applyPreset=(p)=>{
+      const initial={'Quickstart':[1,1],'Full Build':[6,1],'Cross-Border':[6,2],'Shop Build':[6,1],'Full Spec':[10,1]}[p];
+      if(!initial)return;
+      byId('pages').value=initial[0];byId('langs').value=initial[1];
+      byId('commerce').checked=p==='Shop Build';byId('integrations').checked=p==='Full Spec';
+      if(p==='Quickstart'){for(const id of ['booking','copywriting','localization','analytics','seo','accessibility','maintenance'])byId(id).checked=false;}
+      byId('pages').dispatchEvent(new Event('input',{bubbles:true}));
+      chosen=p;
+    };
     const preset=new URLSearchParams(location.search).get('package');
-    if(packages.includes(preset)){const initial={'Quickstart':[3,1],'Full Build':[6,1],'Cross-Border':[6,2],'Shop Build':[6,1],'Full Spec':[10,1]}[preset];byId('pages').value=initial[0];byId('langs').value=initial[1];if(preset==='Shop Build')byId('commerce').checked=true;if(preset==='Full Spec')byId('integrations').checked=true;config.dispatchEvent(new Event('input',{bubbles:true}));byId('pages').dispatchEvent(new Event('input',{bubbles:true}));chosen=preset;}
+    if(packages.includes(preset))applyPreset(preset);
 
     const panel=document.createElement('section');
     panel.className='dy2';panel.setAttribute('aria-label','THE DYNO 2.0');
@@ -32,7 +41,7 @@
       const fill=(selector,items)=>{const area=q(selector);area.replaceChildren(...items.map(t=>{const el=document.createElement('span');el.textContent=t;return el;}));};
       fill('.dy2-nav',[w[3],...(pages>2?[w[4]]:[]),...(byId('commerce').checked?[w[5]]:[]),...(byId('booking').checked?[w[6]]:[]),...(pages>1?[w[7]]:[])]);
       fill('.dy2-blocks',[w[3],...(pages>2?[w[4]+' × '+(pages-2)]:[]),...(byId('commerce').checked?[w[5]]:[]),...(byId('booking').checked?[w[6]]:[]),...(pages>1?[w[7]]:[])]);
-      q('.dy2-packages').replaceChildren(...packages.map((p,i)=>{const card=document.createElement('article');card.className='dy2-package';card.setAttribute('aria-current',String(p===(chosen||rec)));const name=document.createElement('strong');name.textContent=w[11+i*2];const detail=document.createElement('small');detail.textContent=w[12+i*2];const button=document.createElement('button');button.type='button';button.textContent=p===(chosen||rec)?w[24]:w[10];button.setAttribute('aria-pressed',String(p===(chosen||rec)));button.addEventListener('click',()=>{chosen=p;render();});card.append(name,detail,button);return card;}));
+      q('.dy2-packages').replaceChildren(...packages.map((p,i)=>{const card=document.createElement('article');card.className='dy2-package';card.setAttribute('aria-current',String(p===(chosen||rec)));const name=document.createElement('strong');name.textContent=w[11+i*2];const detail=document.createElement('small');detail.textContent=w[12+i*2];const button=document.createElement('button');button.type='button';button.textContent=p===(chosen||rec)?w[24]:w[10];button.setAttribute('aria-pressed',String(p===(chosen||rec)));button.setAttribute('aria-label',button.textContent+' — '+name.textContent);button.addEventListener('click',()=>{applyPreset(p);render();q('.dy2-packages').children[i]?.querySelector('button')?.focus({preventScroll:true});});card.append(name,detail,button);return card;}));
     }
     window.lcRestoreDynoSelection=(p)=>{chosen=packages.includes(p)?p:null;render();}; config.addEventListener('input',()=>{chosen=null;render();});new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();
   }
@@ -43,7 +52,7 @@
       const selected=Object.entries(fmt).filter(([id])=>byId(id)?.checked).map(([,label])=>label);
       const spec={
         pages:count('pages'),langs:count('langs'),features:selected,
-        estimate:clean(byId('estimateValue')?.textContent),
+        estimate:clean(byId('estimateValue')?.textContent),estimateBounds:window.lcDynoEstimate?.slice(),
         need:chosen||recommend(),fastLane:!!byId('dy2Fast')?.checked
       };
       try{sessionStorage.setItem(storageKey,JSON.stringify(spec))}catch(e){}
@@ -75,7 +84,7 @@
   const featureWords={"en":["E-commerce","Booking engine","Copywriting","Localization","Analytics","SEO foundations","Accessibility","Integrations","PIT CREW care"],"ro":["Comerț electronic","Programări","Redactare texte","Localizare","Analiză trafic","SEO de bază","Accesibilitate","Integrări","Mentenanță PIT CREW"],"fr":["Commerce en ligne","Réservations","Rédaction","Localisation","Analyse","Bases SEO","Accessibilité","Intégrations","Maintenance PIT CREW"],"de":["Onlinehandel","Buchungen","Texterstellung","Lokalisierung","Webanalyse","SEO-Grundlagen","Barrierefreiheit","Integrationen","PIT CREW-Betreuung"],"it":["Commercio online","Prenotazioni","Redazione testi","Localizzazione","Analisi","Basi SEO","Accessibilità","Integrazioni","Manutenzione PIT CREW"],"ru":["Электронная торговля","Запись","Подготовка текстов","Локализация","Аналитика","Основы SEO","Доступность","Интеграции","Обслуживание ПИТ-КРЮ"]};
   let rendered={}, draftActive=true;
   function renderDraft(){if(!draftActive)return;const lang=document.documentElement.lang;const t=transferWords[lang]||transferWords.en;const f=featureWords[lang]||featureWords.en;const selected=draft.features.map(x=>f[featureWords.en.indexOf(x)]||x).join(', ')||t[4];
-    const fields={languages:String(draft.langs),features:selected,notes:'LAUNCH CTRL / '+(lang==='ru'?'ДИНО':'DYNO')+' — '+t[0]+'\n'+t[1]+': '+draft.pages+'\n'+t[2]+': '+draft.langs+'\n'+t[3]+': '+selected+'\n'+t[5]+': '+draft.estimate+(draft.fastLane?'\n'+(lang==='ru'?'ФАСТ-ЛЕЙН':'FAST LANE')+': '+t[6]:'')+'\n\n'+t[7]};
+    const fields={languages:String(draft.langs),features:selected,notes:'LAUNCH CTRL / '+(lang==='ru'?'ДИНО':'DYNO')+' — '+t[0]+'\n'+t[1]+': '+draft.pages+'\n'+t[2]+': '+draft.langs+'\n'+t[3]+': '+selected+'\n'+t[5]+': '+(Array.isArray(draft.estimateBounds)&&draft.estimateBounds.length===2&&draft.estimateBounds.every(Number.isFinite)&&typeof window.lcFormatEuroRange==='function'?window.lcFormatEuroRange(...draft.estimateBounds):draft.estimate)+(draft.fastLane?'\n'+(lang==='ru'?'ФАСТ-ЛЕЙН':'FAST LANE')+': '+t[6]:'')+'\n\n'+t[7]};
     for(const [key,value] of Object.entries(fields)){const el=form.elements[key];if(el&&(!el.value||el.value===rendered[key])){el.value=value;rendered[key]=value;}}
   }
   renderDraft();new MutationObserver(renderDraft).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

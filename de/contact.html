@@ -55,20 +55,20 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="stage-telemetry" aria-hidden="true">06 // STARTKLAR</span><span class="page-code">06 / KONTAKT</span><h1 data-i18n="contact.title">BEREIT ZUM LAUNCH?</h1><p data-i18n="contact.body">Erzähl uns, was dein Unternehmen braucht. Gemeinsam definieren wir den Projektumfang.</p></section>
+<section class="page-hero"><span class="stage-telemetry" aria-hidden="true">06 // STARTKLAR</span><span class="page-code">06 / KONTAKT</span><h1 data-i18n="contact.title">BEREIT FÜR DEN LAUNCH?</h1><p data-i18n="contact.body">Erzähl uns, was dein Unternehmen braucht. Gemeinsam definieren wir den Projektumfang.</p></section>
 <section class="section contact-page">
-<form class="lead-form" id="leadForm">
+<form class="lead-form" id="leadForm" method="post" action="/api/lead">
   <div class="form-grid">
     <label>NAME<input name="name" autocomplete="name" required/></label><label>UNTERNEHMEN<input name="business" autocomplete="organization" required/></label>
     <label>E-MAIL<input name="email" type="email" autocomplete="email" required/></label><label>LAND<input name="country" autocomplete="country-name"/></label>
     <label>BRANCHE<input name="industry"/></label><label>BESTEHENDE WEBSITE<input name="website" type="url" placeholder="https://"/></label>
     <label>WAS BRAUCHST DU?<select name="need" required><option value="">Auswählen</option><option value="Quickstart">Schnellstart</option><option value="Full Build">Komplette Website</option><option value="Cross-Border">International</option><option value="Rebuild">Relaunch</option><option value="Shop Build">Onlineshop</option><option value="Full Spec">Individuallösung</option><option value="Pit Crew">Betreuung</option></select></label>
     <label>CA. SEITEN<input name="pages" type="number" min="1" max="200"/></label>
-    <label>SPRACHEN<input name="languages" placeholder="EN, RO, FR…"/></label><label>FUNKTIONEN<input name="features" placeholder="Booking, shop, integrations…"/></label>
-    <label>DEADLINE<input name="deadline" placeholder="e.g. 6–8 weeks"/></label>
-    <label>BUDGETRAHMEN<select name="budget"><option value="">Auswählen</option><option value="€500–€1,000">€500–€1,000</option><option value="€1,000–€2,500">€1,000–€2,500</option><option value="€2,500–€5,000">€2,500–€5,000</option><option value="€5,000–€10,000">€5,000–€10,000</option><option value="€10,000+">€10,000+</option></select></label>
+    <label>SPRACHEN<input name="languages" placeholder="EN, RO, FR…"/></label><label>FUNKTIONEN<input name="features" placeholder="Buchungen, Onlineshop, Integrationen…"/></label>
+    <label>DEADLINE<input name="deadline" placeholder="z. B. 6–8 Wochen"/></label>
+    <label>BUDGETRAHMEN<select name="budget"><option value="">Auswählen</option><option value="€500–€1,000">500 € – 1.000 €</option><option value="€1,000–€2,500">1.000 € – 2.500 €</option><option value="€2,500–€5,000">2.500 € – 5.000 €</option><option value="€5,000–€10,000">5.000 € – 10.000 €</option><option value="€10,000+">10.000 €+</option></select></label>
   </div>
-  <label>NOTIZEN<textarea name="notes" rows="5" placeholder="Tell us what success looks like for this build."></textarea></label>
+  <label>NOTIZEN<textarea name="notes" rows="5" placeholder="Welche Ergebnisse möchtest du mit diesem Projekt erreichen?"></textarea></label>
   <label class="hp-field" aria-hidden="true">UNTERNEHMENSWEBSITE<input name="company_website" tabindex="-1" autocomplete="off"/></label>
   <label class="consent"><input type="checkbox" name="consent" value="yes" required/><span data-i18n="contact.consent">Ich stimme der Kontaktaufnahme zu meinem Projekt zu und habe die Datenschutzhinweise zur Kenntnis genommen.</span></label>
   <p><a href="/privacy.html" data-i18n="contact.privacy">Datenschutzhinweise</a></p>
@@ -82,9 +82,9 @@
     <details><summary data-i18n="faq.ownership.q">Gehört mir die Website?</summary><p data-i18n="faq.ownership.a">Rechte und Übergabebedingungen werden im endgültigen Angebot geregelt. Ziel ist eine transparente, dokumentierte Lösung.</p></details>
     <details><summary data-i18n="faq.hosting.q">Könnt ihr Hosting und Domains übernehmen?</summary><p data-i18n="faq.hosting.a">Wir können Hosting, Deployment und Domain-Konfiguration passend zum Projekt einrichten oder begleiten. Drittanbieter-Kosten bleiben separat, sofern nicht ausdrücklich enthalten.</p></details>
     <details><summary data-i18n="faq.copy.q">Könnt ihr Texte verfassen oder überarbeiten?</summary><p data-i18n="faq.copy.a">Ja. Texterstellung, Überarbeitung und Lokalisierung können Bestandteil des Projekts sein.</p></details>
-    <details><summary data-i18n="faq.languages.q">In welchen Sprachen könnt ihr bauen?</summary><p data-i18n="faq.languages.a">Wir realisieren Projekte auf Englisch, Rumänisch, Französisch, Deutsch, Italienisch und Russisch. Bei Bedarf werden die Texte vor Veröffentlichung sprachlich geprüft.</p></details>
-    <details><summary data-i18n="faq.revisions.q">Wie funktionieren Revisionen?</summary><p data-i18n="faq.revisions.a">Revisionsrunden und Entscheidungspunkte werden im Angebot definiert, damit Feedback nützlich bleibt und das Projekt nicht endlos driftet.</p></details>
-    <details><summary data-i18n="faq.shop.q">Könnt ihr E-Commerce, Buchungen oder Integrationen bauen?</summary><p data-i18n="faq.shop.a">Ja. Diese Funktionen werden je nach Zahlungsarten, Sortiment, Anbietern, Schnittstellen und betrieblichen Anforderungen gesondert bewertet.</p></details>
+    <details><summary data-i18n="faq.languages.q">In welchen Sprachen entwickelt ihr Websites?</summary><p data-i18n="faq.languages.a">Wir realisieren Projekte auf Englisch, Rumänisch, Französisch, Deutsch, Italienisch und Russisch. Bei Bedarf werden die Texte vor Veröffentlichung sprachlich geprüft.</p></details>
+    <details><summary data-i18n="faq.revisions.q">Wie laufen Korrekturschleifen ab?</summary><p data-i18n="faq.revisions.a">Die Korrekturschleifen und Freigaben werden im Angebot festgelegt, damit Rückmeldungen gezielt eingearbeitet und der vereinbarte Projektumfang eingehalten werden.</p></details>
+    <details><summary data-i18n="faq.shop.q">Könnt ihr Onlineshops, Buchungssysteme oder Integrationen umsetzen?</summary><p data-i18n="faq.shop.a">Ja. Diese Funktionen werden je nach Zahlungsarten, Sortiment, Anbietern, Schnittstellen und betrieblichen Anforderungen gesondert bewertet.</p></details>
     <details><summary data-i18n="faq.care.q">Was passiert nach dem Launch?</summary><p data-i18n="faq.care.a">Du kannst die Website unabhängig weiterführen oder PIT CREW für Änderungen, Ergänzungen, Monitoring und Support nutzen.</p></details>
   </div>
 </section>

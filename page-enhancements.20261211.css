@@ -351,3 +351,23 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 main[tabindex="-1"]:focus{outline:none}
 main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:12rem}
 @media(prefers-reduced-motion:reduce){html,.site-tabs:focus-within{scroll-behavior:auto!important}}
+
+/* Final keyboard and touch refinements. */
+.lang{min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:24px}
+.site-tabs a:focus-visible{box-shadow:inset 0 0 0 2px #d7ff2f}
+.lead-form :where(input,select,textarea):not([type="checkbox"]){min-height:44px}
+.lead-form .consent,.dyno-options label{min-height:44px}
+@media(forced-colors:active){:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.button,.lc-replay{border:1px solid ButtonText}.site-tabs a[aria-current="page"]{border-bottom:3px solid Highlight}}
+
+/* Place ignition controls in the telemetry card, never over the readings. */
+.hero-machine .gauge-card .lc-replay{position:static;display:block;margin-top:.85rem;max-width:100%;text-align:left}
+@media(max-width:760px){.hero-machine .gauge-card{position:relative;inset:auto;width:calc(100% - 1.2rem);margin:.6rem;}.hero-machine{min-height:390px;padding-bottom:.6rem}}
+:lang(ro) .gauge-card::before{content:"TELEMETRIE"}
+:lang(fr) .gauge-card::before{content:"TÉLÉMÉTRIE"}
+:lang(de) .gauge-card::before{content:"TELEMETRIE"}
+:lang(it) .gauge-card::before{content:"TELEMETRIA"}
+:lang(ru) .gauge-card::before{content:"ТЕЛЕМЕТРИЯ"}
+
+/* Supercar ignition: restrained instrument illumination and redline sweep. */
+@media(prefers-reduced-motion:no-preference){.lc-ignition-active .gauge-ring{animation:lc-instrument-start 2.8s ease-in-out both}.lc-ignition-active .gauge-card{border-color:#879b37;transition:border-color .2s ease}.lc-ignition-active .gauge-center strong{color:#d7ff2f}@keyframes lc-instrument-start{0%{filter:brightness(.65)}25%{filter:brightness(1.25) drop-shadow(0 0 8px #d7ff2f55)}48%{filter:brightness(1.45) drop-shadow(0 0 12px #ff3b3066)}100%{filter:brightness(1)}}}
+@media(max-width:380px){.hero-machine .gauge-card{padding:.8rem}.gauge-ring{max-width:100%}.lc-replay{white-space:normal;overflow-wrap:anywhere}.site-header-v2 .header-top .lang-switcher{gap:0}}
