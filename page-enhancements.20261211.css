@@ -358,3 +358,12 @@ main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:
 .lead-form :where(input,select,textarea):not([type="checkbox"]){min-height:44px}
 .lead-form .consent,.dyno-options label{min-height:44px}
 @media(forced-colors:active){:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid Highlight!important;outline-offset:2px}.button,.lc-replay{border:1px solid ButtonText}.site-tabs a[aria-current="page"]{border-bottom:3px solid Highlight}}
+
+/* Place ignition controls in the telemetry card, never over the readings. */
+.hero-machine .gauge-card .lc-replay{position:static;display:block;margin-top:.85rem;max-width:100%;text-align:left}
+@media(max-width:760px){.hero-machine .gauge-card{position:relative;inset:auto;width:calc(100% - 1.2rem);margin:.6rem;}.hero-machine{min-height:390px;padding-bottom:.6rem}}
+:lang(ro) .gauge-card::before{content:"TELEMETRIE"}
+:lang(fr) .gauge-card::before{content:"TÉLÉMÉTRIE"}
+:lang(de) .gauge-card::before{content:"TELEMETRIE"}
+:lang(it) .gauge-card::before{content:"TELEMETRIA"}
+:lang(ru) .gauge-card::before{content:"ТЕЛЕМЕТРИЯ"}
