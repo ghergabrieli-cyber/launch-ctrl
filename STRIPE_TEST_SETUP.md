@@ -35,3 +35,11 @@ Run `npm test` for mock server tests. These do not contact Stripe and are not a 
 Do not change the test endpoint to accept live keys. Implement a separate production checkout with approved final pricing, contract and consumer disclosures, tax/invoicing review, verified provider identity, authenticated or securely bound order/customer ownership, durable order/payment and subscription event storage, signed Stripe webhooks with deduplication and idempotent fulfillment, distributed abuse protection, and authenticated customer portal access. No fulfillment is performed by this test implementation. Returning from checkout does not in itself establish payment. This test page verifies the Checkout Session with Stripe before showing a paid test state.
 
 References: https://docs.stripe.com/api/checkout/sessions/create ; https://docs.stripe.com/checkout/fulfillment ; https://docs.stripe.com/testing ; https://docs.stripe.com/api/customer_portal/sessions/create
+
+## Invoice and webhook sandbox QA
+
+New Checkout sessions require a billing address, offer optional business tax-ID collection and generate a post-payment invoice for Quickstart. Subscriptions continue to use Stripe Billing invoices. Existing test sessions are unchanged. Stripe Tax remains off pending confirmed legal entity and tax configuration; these documents are test invoices, not Romanian fiscal-compliance approval.
+
+Set `STRIPE_TEST_WEBHOOK_SECRET` privately on the authorized deployment from the sandbox event destination for `/api/stripe-test-webhook`. Choose only the event types listed in the handler's EVENTS set. Verify delivery using the Stripe event destination delivery log and Vercel diagnostic logs (event ID and type only). The handler accepts only signed test events with fresh timestamps and performs no fulfillment or outbound email. It is not a production webhook: durable event storage, event-to-order ownership, idempotent fulfillment, retries, and operational handling must be implemented separately before live use.
+
+Review sandbox Billing email settings and authorized tester inbox; an email address on an invoice is not proof of email delivery. Test renewal with a Stripe Billing simulation/test clock and verify an invoice with billing_reason subscription_cycle and status paid; check the corresponding delivery log.

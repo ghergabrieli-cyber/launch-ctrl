@@ -59,7 +59,8 @@ export function createHandler({env=process.env,fetcher=globalThis.fetch}={}) {
         const offer=CATALOG[b.plan],id=env[offer.priceEnv];if(!/^price_[A-Za-z0-9]+$/.test(id||''))return fail(503,'catalog');
         const price=await stripe(c,'prices/'+id,null,fetcher);if(!validPrice(price,offer,id))return fail(503,'catalog');
         const base=c.origin+'/checkout-test?lang='+b.locale;
-        const params={mode:offer.mode,'line_items[0][price]':id,'line_items[0][quantity]':'1','payment_method_types[0]':'card',locale:b.locale,success_url:base+'&session_id={CHECKOUT_SESSION_ID}',cancel_url:base+'&cancelled=1','metadata[lc_environment]':'test','metadata[lc_application]':'launch-ctrl','metadata[lc_plan]':b.plan};
+        const params={mode:offer.mode,'line_items[0][price]':id,'line_items[0][quantity]':'1',locale:b.locale,billing_address_collection:'required','tax_id_collection[enabled]':'true',success_url:base+'&session_id={CHECKOUT_SESSION_ID}',cancel_url:base+'&cancelled=1','metadata[lc_environment]':'test','metadata[lc_application]':'launch-ctrl','metadata[lc_plan]':b.plan};
+        if(offer.mode==='payment'){params.customer_creation='always';params['invoice_creation[enabled]']='true';params['invoice_creation[invoice_data][metadata][lc_environment]']='test';params['invoice_creation[invoice_data][metadata][lc_application]']='launch-ctrl';params['invoice_creation[invoice_data][metadata][lc_plan]']=b.plan;}
         if(offer.mode==='subscription'){params['subscription_data[metadata][lc_environment]']='test';params['subscription_data[metadata][lc_application]']='launch-ctrl';params['subscription_data[metadata][lc_plan]']=b.plan;}
         const session=await stripe(c,'checkout/sessions',params,fetcher,`lc-test-${b.plan}-${b.locale}-${b.requestId}`);
         const url=stripeUrl(session?.url,'checkout.stripe.com');if(session?.livemode!==false||!/^cs_test_[A-Za-z0-9]+$/.test(session?.id||'')||!url)return fail(502,'stripe');
