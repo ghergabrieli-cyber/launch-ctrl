@@ -29,6 +29,7 @@ if (configForm) {
     if (pages > 15) { low += 650; high += 1100; }
 
     $('#pagesOut').value = pages; $('#langsOut').value = langs;
+    for(const [id,value] of [['pagesOut',pages],['langsOut',langs]]){const output=document.getElementById(id);const control=id==='pagesOut'?controls.pages:controls.langs;output.setAttribute('aria-label',(control.getAttribute('aria-label')||control.id)+' '+value);}
     $('#specPages').textContent = pages; $('#specLangs').textContent = langs;
     const stateLabels = {en:['OFF','ON'],ro:['NU','DA'],fr:['NON','OUI'],de:['AUS','AN'],it:['NO','SÌ'],ru:['ВЫКЛ.','ВКЛ.']};
     const states = stateLabels[document.documentElement.lang] || stateLabels.en;
@@ -140,7 +141,7 @@ document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-arti
 /* Visible gauge ignition: animate the actual needle and RPM, not the entire hero. */
 (()=>{const hero=document.querySelector('body[data-page="home"] .hero-machine');if(!hero)return;
 const gauge=hero.querySelector('.gauge-ring'),needle=hero.querySelector('.gauge-needle'),rpm=hero.querySelector('.gauge-center strong');if(!gauge||!needle||!rpm)return;
-const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.append(button);
+const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.querySelector('.gauge-card').append(button);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const text={en:['Replay ignition','Animations disabled by device'],ro:['Repornește animația','Animații dezactivate pe dispozitiv'],fr:['Relancer l’animation','Animations désactivées sur l’appareil'],de:['Animation wiederholen','Animationen am Gerät deaktiviert'],it:['Riproduci animazione','Animazioni disattivate sul dispositivo'],ru:['Повторить анимацию','Анимации отключены на устройстве']};
 let frame=0,observer;const idle=rpm.textContent,oldTransform=needle.style.transform;
