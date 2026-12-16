@@ -367,3 +367,7 @@ main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:
 :lang(de) .gauge-card::before{content:"TELEMETRIE"}
 :lang(it) .gauge-card::before{content:"TELEMETRIA"}
 :lang(ru) .gauge-card::before{content:"ТЕЛЕМЕТРИЯ"}
+
+/* Supercar ignition: restrained instrument illumination and redline sweep. */
+@media(prefers-reduced-motion:no-preference){.lc-ignition-active .gauge-ring{animation:lc-instrument-start 2.8s ease-in-out both}.lc-ignition-active .gauge-card{border-color:#879b37;transition:border-color .2s ease}.lc-ignition-active .gauge-center strong{color:#d7ff2f}@keyframes lc-instrument-start{0%{filter:brightness(.65)}25%{filter:brightness(1.25) drop-shadow(0 0 8px #d7ff2f55)}48%{filter:brightness(1.45) drop-shadow(0 0 12px #ff3b3066)}100%{filter:brightness(1)}}}
+@media(max-width:380px){.hero-machine .gauge-card{padding:.8rem}.gauge-ring{max-width:100%}.lc-replay{white-space:normal;overflow-wrap:anywhere}.site-header-v2 .header-top .lang-switcher{gap:0}}
