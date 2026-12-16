@@ -2,6 +2,13 @@
 const $ = s=>document.querySelector(s);
 const locale=document.documentElement.dataset.staticLocale;
 if(locale){try{localStorage.setItem('launchCtrlLang',locale);}catch(_){}}
+// Localized euro formatting, shared by estimates and the contact handoff.
+const lcEuroLocales={en:'en-IE',ro:'ro-RO',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'ru-RU'};
+window.lcFormatEuroRange=(low,high)=>{const fmt=new Intl.NumberFormat(lcEuroLocales[document.documentElement.lang]||'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});return low===high?fmt.format(low):fmt.format(low)+' – '+fmt.format(high);};
+if(!document.querySelector('link[rel="icon"]')){const icon=document.createElement('link');icon.rel='icon';icon.type='image/svg+xml';icon.href='/favicon.svg';document.head.append(icon);}
+// Display localized prices without changing the form's canonical submitted values.
+for(const el of document.querySelectorAll('.pit-plan-price strong,.build-meta strong')){const m=el.textContent.trim().match(/^(?:€\s*)?(\d+)\s*€?$/);if(m&&el.textContent.includes('€'))el.textContent=window.lcFormatEuroRange(Number(m[1]),Number(m[1]));}
+for(const opt of document.querySelectorAll('select[name="budget"] option')){const values=opt.value.match(/\d[\d,]*/g);if(values&&opt.value.includes('€')){const nums=values.map(v=>Number(v.replaceAll(',','')));opt.textContent=nums.length===2?window.lcFormatEuroRange(...nums):window.lcFormatEuroRange(nums[0],nums[0])+'+';}}
 const configForm = $('#configForm');
 if (configForm) {
   const controls = {
@@ -10,12 +17,15 @@ if (configForm) {
     seo: $('#seo'), accessibility: $('#accessibility'), integrations: $('#integrations'), maintenance: $('#maintenance')
   };
 
-  const money = (n) => new Intl.NumberFormat('en-US', {style:'currency', currency:'EUR', maximumFractionDigits:0}).format(Math.round(n / 50) * 50);
+  const quickNote=document.createElement('p');quickNote.className='micro-note';quickNote.hidden=true;$('#estimateValue').parentElement.after(quickNote);
+  const scopeNotes={en:'Quickstart base: one landing page, one language, responsive design and contact form (€890). Selected upgrades are additional.',ro:'Quickstart de bază: o pagină de prezentare, o limbă, design responsive și formular de contact (890 €). Opțiunile selectate se adaugă la preț.',fr:'Quickstart de base : une landing page, une langue, design adaptatif et formulaire de contact (890 €). Les options sélectionnées s’ajoutent au tarif.',de:'Quickstart-Basis: eine Landingpage, eine Sprache, responsives Design und Kontaktformular (890 €). Gewählte Extras kommen hinzu.',it:'Quickstart di base: una landing page, una lingua, design responsive e modulo di contatto (890 €). Le opzioni selezionate hanno un costo aggiuntivo.',ru:'Базовый пакет Quickstart: одна посадочная страница, один язык, адаптивный дизайн и форма связи (890 €). Дополнительные опции оплачиваются отдельно.'};
   const estimate = () => {
     const pages = Number(controls.pages.value);
     const langs = Number(controls.langs.value);
+    quickNote.hidden=!(pages===1&&langs===1);quickNote.textContent=scopeNotes[document.documentElement.lang]||scopeNotes.en;
     let low = 620 + pages * 105;
     let high = 880 + pages * 165;
+    if(pages===1&&langs===1){low=890;high=890;}
     const add = (on, l, h) => { if (on) { low += l; high += h; } };
     if (langs > 1) { low += (langs - 1) * (240 + pages * 18); high += (langs - 1) * (420 + pages * 30); }
     add(controls.commerce.checked, 850, 1800);
@@ -36,7 +46,9 @@ if (configForm) {
     $('#specBooking').textContent = states[Number(controls.booking.checked)];
     $('#specCommerce').textContent = states[Number(controls.commerce.checked)];
     $('#specCare').textContent = states[Number(controls.maintenance.checked)];
-    $('#estimateValue').textContent = `${money(low)}–${money(high)}`;
+    const rounded=n=>n===890?890:Math.round(n/50)*50;
+    window.lcDynoEstimate=[rounded(low),rounded(high)];
+    $('#estimateValue').textContent=window.lcFormatEuroRange(...window.lcDynoEstimate);
 
     const featureCount = ['commerce','booking','copywriting','localization','analytics','seo','accessibility','integrations','maintenance']
       .filter(key => controls[key].checked).length;
@@ -144,13 +156,15 @@ const gauge=hero.querySelector('.gauge-ring'),needle=hero.querySelector('.gauge-
 const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.querySelector('.gauge-card').append(button);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const text={en:['Replay ignition','Animations disabled by device'],ro:['Repornește animația','Animații dezactivate pe dispozitiv'],fr:['Relancer l’animation','Animations désactivées sur l’appareil'],de:['Animation wiederholen','Animationen am Gerät deaktiviert'],it:['Riproduci animazione','Animazioni disattivate sul dispositivo'],ru:['Повторить анимацию','Анимации отключены на устройстве']};
-let frame=0,observer;const idle=rpm.textContent,oldTransform=needle.style.transform;
-const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;needle.style.transform=oldTransform;rpm.textContent=idle;};
-const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;if(motion.matches)reset();};label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+let frame=0,observer;const idle=.9;
+const draw=value=>{needle.style.transform='rotate('+(-145+203*value/7.2)+'deg)';rpm.textContent=value.toFixed(1);};
+const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;hero.classList.remove('lc-ignition-active');draw(idle);};
+const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;if(motion.matches)reset();};reset();label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const replay=()=>{if(motion.matches||document.hidden)return;observer?.disconnect();reset();let start=null;
-const render=now=>{if(motion.matches||document.hidden){reset();return;}if(start===null)start=now;const t=Math.min(1,(now-start)/2200);
-const points=[[0,0],[.15,.8],[.72,7.8],[1,7.2]];let i=1;while(i<points.length-1&&t>points[i][0])i++;const [a,x]=points[i-1],[b,y]=points[i];const f=(t-a)/(b-a),ease=f*f*(3-2*f),value=x+(y-x)*ease;
-needle.style.transform='rotate('+(-145+203*value/7.2)+'deg)';rpm.textContent=value.toFixed(1);
+hero.classList.add('lc-ignition-active');document.dispatchEvent(new CustomEvent('lc:ignition'));
+const points=[[0,0],[.10,.35],[.24,1.1],[.48,7.8],[.58,6.3],[.77,1.8],[1,idle]];
+const render=now=>{if(motion.matches||document.hidden){reset();return;}if(start===null)start=now;const t=Math.min(1,(now-start)/2800);
+let i=1;while(i<points.length-1&&t>points[i][0])i++;const [a,x]=points[i-1],[b,y]=points[i];const f=(t-a)/(b-a),ease=f*f*(3-2*f);draw(x+(y-x)*ease);
 if(t<1)frame=requestAnimationFrame(render);else reset();};frame=requestAnimationFrame(render);};
 button.addEventListener('click',replay);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
