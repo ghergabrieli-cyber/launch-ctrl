@@ -21,7 +21,7 @@
       if(!initial)return;
       byId('pages').value=initial[0];byId('langs').value=initial[1];
       byId('commerce').checked=p==='Shop Build';byId('integrations').checked=p==='Full Spec';
-      if(p==='Quickstart')byId('booking').checked=false;
+      if(p==='Quickstart'){for(const id of ['booking','copywriting','localization','analytics','seo','accessibility','maintenance'])byId(id).checked=false;}
       byId('pages').dispatchEvent(new Event('input',{bubbles:true}));
       chosen=p;
     };
@@ -52,7 +52,7 @@
       const selected=Object.entries(fmt).filter(([id])=>byId(id)?.checked).map(([,label])=>label);
       const spec={
         pages:count('pages'),langs:count('langs'),features:selected,
-        estimate:clean(byId('estimateValue')?.textContent),
+        estimate:clean(byId('estimateValue')?.textContent),estimateBounds:window.lcDynoEstimate?.slice(),
         need:chosen||recommend(),fastLane:!!byId('dy2Fast')?.checked
       };
       try{sessionStorage.setItem(storageKey,JSON.stringify(spec))}catch(e){}
@@ -84,7 +84,7 @@
   const featureWords={"en":["E-commerce","Booking engine","Copywriting","Localization","Analytics","SEO foundations","Accessibility","Integrations","PIT CREW care"],"ro":["Comerț electronic","Programări","Redactare texte","Localizare","Analiză trafic","SEO de bază","Accesibilitate","Integrări","Mentenanță PIT CREW"],"fr":["Commerce en ligne","Réservations","Rédaction","Localisation","Analyse","Bases SEO","Accessibilité","Intégrations","Maintenance PIT CREW"],"de":["Onlinehandel","Buchungen","Texterstellung","Lokalisierung","Webanalyse","SEO-Grundlagen","Barrierefreiheit","Integrationen","PIT CREW-Betreuung"],"it":["Commercio online","Prenotazioni","Redazione testi","Localizzazione","Analisi","Basi SEO","Accessibilità","Integrazioni","Manutenzione PIT CREW"],"ru":["Электронная торговля","Запись","Подготовка текстов","Локализация","Аналитика","Основы SEO","Доступность","Интеграции","Обслуживание ПИТ-КРЮ"]};
   let rendered={}, draftActive=true;
   function renderDraft(){if(!draftActive)return;const lang=document.documentElement.lang;const t=transferWords[lang]||transferWords.en;const f=featureWords[lang]||featureWords.en;const selected=draft.features.map(x=>f[featureWords.en.indexOf(x)]||x).join(', ')||t[4];
-    const fields={languages:String(draft.langs),features:selected,notes:'LAUNCH CTRL / '+(lang==='ru'?'ДИНО':'DYNO')+' — '+t[0]+'\n'+t[1]+': '+draft.pages+'\n'+t[2]+': '+draft.langs+'\n'+t[3]+': '+selected+'\n'+t[5]+': '+draft.estimate+(draft.fastLane?'\n'+(lang==='ru'?'ФАСТ-ЛЕЙН':'FAST LANE')+': '+t[6]:'')+'\n\n'+t[7]};
+    const fields={languages:String(draft.langs),features:selected,notes:'LAUNCH CTRL / '+(lang==='ru'?'ДИНО':'DYNO')+' — '+t[0]+'\n'+t[1]+': '+draft.pages+'\n'+t[2]+': '+draft.langs+'\n'+t[3]+': '+selected+'\n'+t[5]+': '+(Array.isArray(draft.estimateBounds)&&draft.estimateBounds.length===2&&draft.estimateBounds.every(Number.isFinite)&&typeof window.lcFormatEuroRange==='function'?window.lcFormatEuroRange(...draft.estimateBounds):draft.estimate)+(draft.fastLane?'\n'+(lang==='ru'?'ФАСТ-ЛЕЙН':'FAST LANE')+': '+t[6]:'')+'\n\n'+t[7]};
     for(const [key,value] of Object.entries(fields)){const el=form.elements[key];if(el&&(!el.value||el.value===rendered[key])){el.value=value;rendered[key]=value;}}
   }
   renderDraft();new MutationObserver(renderDraft).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
