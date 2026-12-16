@@ -23,5 +23,19 @@ function renderResult(){const t=w(),area=root.querySelector('.audit-priorities')
 url.addEventListener('input',()=>url.setCustomValidity(''));
 form.addEventListener('submit',e=>{e.preventDefault();const checked=validUrl(url.value.trim());if(!checked){url.setCustomValidity('https://example.com');url.reportValidity();return}const answers=ids.map(id=>new FormData(form).get(id));if(!answers.every(v=>states.includes(v)))return;submitted={url:checked,answers};renderResult();form.hidden=true;result.hidden=false;result.focus()});
 root.querySelector('#auditEdit').addEventListener('click',()=>{result.hidden=true;form.hidden=false;submitted=null;url.focus()});
+
+/* One-time handoff on intentional language navigation; no permanent storage. */
+const handoffKey='lcRebuildLocaleV1';let restored;
+try{restored=JSON.parse(sessionStorage.getItem(handoffKey)||'null');sessionStorage.removeItem(handoffKey);}catch(_){}
+if(restored?.target===document.documentElement.lang&&Date.now()-restored.time<60000){
+ url.value=String(restored.url||'').slice(0,2048);
+ if(Array.isArray(restored.answers)&&restored.answers.length===ids.length)ids.forEach((id,i)=>{const item=[...form.elements].find(e=>e.name===id&&e.value===restored.answers[i]);if(item)item.checked=true;});
+ if(restored.submitted&&validUrl(url.value)&&restored.answers?.every(v=>states.includes(v))&&restored.answers.length===ids.length){submitted={url:validUrl(url.value),answers:restored.answers};renderResult();form.hidden=true;result.hidden=false;}
+}
+for(const link of document.querySelectorAll('a.lang[data-lang]')){
+ link.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||link.dataset.lang===document.documentElement.lang)return;
+ const answers=ids.map(id=>new FormData(form).get(id));try{sessionStorage.setItem(handoffKey,JSON.stringify({target:link.dataset.lang,time:Date.now(),url:url.value,answers,submitted:!!submitted}));}catch(_){}
+ });
+}
 new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});translate();
 })();
