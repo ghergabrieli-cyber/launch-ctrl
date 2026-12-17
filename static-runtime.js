@@ -128,7 +128,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 /* Keep the selected tab visible without moving the document vertically. */
 (()=>{const tabs=document.querySelector('.site-tabs');if(tabs){const show=()=>{const active=tabs.querySelector('[aria-current="page"]');if(!active)return;const a=active.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left||a.right>b.right)tabs.scrollLeft+=a.left-b.left-(b.width-a.width)/2;};requestAnimationFrame(show);new MutationObserver(()=>requestAnimationFrame(show)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
-if(document.body.dataset.page==='home'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(!sessionStorage.getItem('lcIgnitionSeen')){sessionStorage.setItem('lcIgnitionSeen','1');document.body.classList.add('lc-ignition');}}catch(_){}}
+
 })();
 
 /* Entrance motion runs on each navigation, including touch devices. */
@@ -141,26 +141,52 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if
 document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-article,.cross-spec-grid article,.pit-service-grid article,.run-step').forEach(el=>observer.observe(el));
 })();
 
-/* Visible gauge ignition: animate the actual needle and RPM, not the entire hero. */
-(()=>{const hero=document.querySelector('body[data-page="home"] .hero-machine');if(!hero)return;
-const gauge=hero.querySelector('.gauge-ring'),needle=hero.querySelector('.gauge-needle'),rpm=hero.querySelector('.gauge-center strong');if(!gauge||!needle||!rpm)return;
-const button=document.createElement('button');button.type='button';button.className='lc-replay';hero.querySelector('.gauge-card').append(button);
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const text={en:['Replay ignition','Animations disabled by device'],ro:['Repornește animația','Animații dezactivate pe dispozitiv'],fr:['Relancer l’animation','Animations désactivées sur l’appareil'],de:['Animation wiederholen','Animationen am Gerät deaktiviert'],it:['Riproduci animazione','Animazioni disattivate sul dispositivo'],ru:['Повторить анимацию','Анимации отключены на устройстве']};
-let frame=0,observer;const idle=.9;
-const draw=value=>{needle.style.transform='rotate('+(-145+203*value/7.2)+'deg)';rpm.textContent=value.toFixed(1);};
-const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;hero.classList.remove('lc-ignition-active');draw(idle);};
-const label=()=>{button.textContent=(text[document.documentElement.lang]||text.en)[motion.matches?1:0];button.disabled=motion.matches;if(motion.matches)reset();};reset();label();motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const replay=()=>{if(motion.matches||document.hidden)return;observer?.disconnect();reset();let start=null;
-hero.classList.add('lc-ignition-active');document.dispatchEvent(new CustomEvent('lc:ignition'));
-const points=[[0,0],[.10,.35],[.24,1.1],[.48,7.8],[.58,6.3],[.77,1.8],[1,idle]];
-const render=now=>{if(motion.matches||document.hidden){reset();return;}if(start===null)start=now;const t=Math.min(1,(now-start)/2800);
-let i=1;while(i<points.length-1&&t>points[i][0])i++;const [a,x]=points[i-1],[b,y]=points[i];const f=(t-a)/(b-a),ease=f*f*(3-2*f);draw(x+(y-x)*ease);
-if(t<1)frame=requestAnimationFrame(render);else reset();};frame=requestAnimationFrame(render);};
-button.addEventListener('click',replay);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
-window.addEventListener('pagehide',reset);
-if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!motion.matches)replay()},{threshold:.6});observer.observe(gauge);}
+/* A short, cinematic one-time home entrance, with a manual replay afterwards.
+ * Native modal keeps keyboard focus inside; skip, Escape, reduced motion and tab hiding all close it.
+ * No storage beyond a same-tab session flag; no network or audio autoplay. */
+(()=>{
+ const slot=document.querySelector('body[data-page="home"] .lc-hero-ignition');
+ if(!slot)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const words={
+ en:['Replay ignition','Skip intro','Ignition','Animations disabled'],
+ ro:['Repornește animația','Sari peste intro','Pornire','Animații dezactivate'],
+ fr:['Relancer l’animation','Passer l’intro','Démarrage','Animations désactivées'],
+ de:['Animation wiederholen','Intro überspringen','Startsequenz','Animationen deaktiviert'],
+ it:['Riproduci animazione','Salta intro','Accensione','Animazioni disattivate'],
+ ru:['Повторить анимацию','Пропустить вступление','Запуск','Анимации отключены']
+ };
+ const t=()=>words[document.documentElement.lang]||words.en;
+ const button=document.createElement('button');button.type='button';button.className='lc-ignition-replay';slot.append(button);
+ const intro=document.createElement('dialog');
+ intro.className='lc-ignition-intro';intro.setAttribute('aria-labelledby','lc-intro-title');
+ intro.innerHTML='<div class="lc-intro-track" aria-hidden="true"></div><div class="lc-intro-body"><p id="lc-intro-title"></p><div class="lc-intro-dial" aria-hidden="true"><div class="lc-intro-ticks"></div><div class="lc-intro-rim"></div><div class="lc-intro-needle"></div><div class="lc-intro-reading"><strong>0.0</strong><small>RPM × 1000</small></div></div><div class="lc-intro-wordmark" aria-hidden="true">LAUNCH CTRL</div><div class="lc-intro-progress" aria-hidden="true"><i></i></div></div><button type="button" class="lc-intro-skip" autofocus></button>';
+ document.body.append(intro);
+ const skip=intro.querySelector('.lc-intro-skip'), needle=intro.querySelector('.lc-intro-needle'), reading=intro.querySelector('.lc-intro-reading strong'), bar=intro.querySelector('.lc-intro-progress i');
+ let frame=0,timer=0,closeTimer=0,returnFocus=null;
+ const duration=2350;
+ const draw=(value,progress)=>{reading.textContent=value.toFixed(1);needle.style.transform='rotate('+(138+276*value/8)+'deg)';bar.style.transform='scaleX('+progress+')';intro.style.setProperty('--lc-sweep',progress);};
+ const clear=()=>{cancelAnimationFrame(frame);clearTimeout(timer);clearTimeout(closeTimer);frame=0;timer=0;closeTimer=0;};
+ const finish=(immediate=false)=>{clear();if(!intro.open)return;if(immediate){intro.close();return;}intro.classList.add('lc-intro-exit');closeTimer=setTimeout(()=>{if(intro.open)intro.close()},220);};
+ const label=()=>{const w=t();button.textContent=motion.matches?w[3]:w[0];button.disabled=motion.matches;skip.textContent=w[1];intro.querySelector('#lc-intro-title').textContent=w[2];if(motion.matches)finish(true);};
+ function play(manual=false){
+  if(motion.matches||document.hidden||intro.open||typeof intro.showModal!=='function')return;
+  clear();intro.classList.remove('lc-intro-exit');returnFocus=manual?button:document.activeElement;
+  draw(0,0);try{intro.showModal()}catch(_){return;}
+  document.dispatchEvent(new CustomEvent('lc:ignition'));
+  const start=performance.now(),points=[[0,0],[.18,.9],[.43,7.8],[.56,6.6],[.7,7.9],[1,.9]];
+  const animate=now=>{if(!intro.open||motion.matches||document.hidden){finish(true);return;}const f=Math.max(0,Math.min(1,(now-start)/duration));let i=1;while(i<points.length-1&&f>points[i][0])i++;const [a,x]=points[i-1],[b,y]=points[i],v=(f-a)/(b-a),ease=v*v*(3-2*v);draw(x+(y-x)*ease,f);if(f<1)frame=requestAnimationFrame(animate);else finish();};
+  frame=requestAnimationFrame(animate);timer=setTimeout(()=>finish(),duration+150);
+ }
+ intro.addEventListener('close',()=>{clear();intro.classList.remove('lc-intro-exit');if(returnFocus&&returnFocus!==document.body&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;});
+ intro.addEventListener('cancel',e=>{e.preventDefault();finish(true)});
+ skip.addEventListener('click',()=>finish(true));button.addEventListener('click',()=>play(true));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(true)});
+ window.addEventListener('pagehide',()=>finish(true));
+ motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
+ // Deep links and reduced-motion devices never get an automatic interruption.
+ if(motion.matches||location.hash||document.hidden)return;
+ try{const key='lcIgnitionIntroSeenV2';if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');play();}}catch(_){/* Replay is still available when storage is disabled. */}
 })();
 
 /* Native-language accessible names; keep focused navigation visible. */

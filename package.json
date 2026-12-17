@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check api/lead.js && node --check pricing.js && node --check static-runtime.js && node --check dyno-handoff.js && node --check currency-preview.js && node --check api/eur-rates.js",
+    "check": "node --check app.js && node --check api/lead.js && node --check pricing.js && node --check static-runtime.js && node --check dyno-handoff.js && node --check currency-preview.js && node --check api/eur-rates.js && node --check grid-pulse.js",
     "test": "node --test tests/*.test.js"
   }
 }
