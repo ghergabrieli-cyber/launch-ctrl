@@ -13,7 +13,7 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/
 const server=createServer(async(req,res)=>{
   try {
     const u=new URL(req.url,'http://127.0.0.1');
-    if(u.pathname==='/api/eur-rates'){res.setHeader('content-type','application/json');return res.end(JSON.stringify({base:'EUR',rates:{EUR:1,USD:1.15,RON:5,GBP:.85,CHF:.95}}));}
+    if(u.pathname==='/api/eur-rates'){res.setHeader('content-type','application/json');return res.end(JSON.stringify({base:'EUR',date:new Date().toISOString().slice(0,10),rates:{EUR:1,USD:1.15,RON:5,GBP:.85,CHF:.95}}));}
     if(u.pathname.startsWith('/api/')){res.statusCode=503;return res.end('Isolated QA: API disabled');}
     let p=path.resolve(root,'.'+decodeURIComponent(u.pathname));
     if(p!==root&&!p.startsWith(root+path.sep)){res.statusCode=403;return res.end();}
@@ -27,25 +27,28 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port;
-const routes=['','builds','dyno','garage','cross-border','rebuild','pit-crew','paddock','contact','privacy.html'];
-const locales=['','ro/','fr/','de/','it/','ru/'];
+const sitemap=await fs.readFile('sitemap.xml','utf8');
+const mobileRoutes=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat(['/privacy.html','/checkout-test']))];
+const coreRoutes=['','builds','dyno','garage','cross-border','rebuild','pit-crew','paddock','contact'];
+const desktopRoutes=['','ro/','fr/','de/','it/','ru/'].flatMap(l=>coreRoutes.map(r=>'/'+l+r));
 const results=[], scores=[];
 try{
   const browser=await chromium.launch();
-  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
-  await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
-  const page=await context.newPage();
-  for(const locale of locales)for(const route of routes){
-    const target='/'+locale+route;
-    const response=await page.goto(base+target,{waitUntil:'load'});
-    if(response.status()===404&&route==='privacy.html'&&locale)continue;
-    if(!response.ok())throw Error('HTTP '+response.status()+' '+target);
-    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-    const result=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']}}));
-    const violations=result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
-    results.push({route:target,violations,incomplete:result.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
-    console.log('AXE',target,violations.map(v=>v.id+'('+v.nodes.length+')').join(', ')||'PASS');
-    await fs.writeFile(path.join(out,'accessibility.json'),JSON.stringify(results,null,2));
+  for(const [mode,targets,viewport] of [['mobile',mobileRoutes,{width:390,height:844}],['desktop',desktopRoutes,{width:1365,height:900}]]){
+    const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+    await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+    const page=await context.newPage();
+    for(const target of targets){
+      const response=await page.goto(base+target,{waitUntil:'load'});
+      if(!response.ok())throw Error('HTTP '+response.status()+' '+target);
+      await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+      const result=await page.evaluate(()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice']},rules:{'label-content-name-mismatch':{enabled:true}}}));
+      const violations=result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
+      results.push({route:target,mode,violations,incomplete:result.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});
+      console.log('AXE',mode,target,violations.map(v=>v.id+'('+v.nodes.length+')').join(', ')||'PASS');
+      await fs.writeFile(path.join(out,'accessibility.json'),JSON.stringify(results,null,2));
+    }
+    await context.close();
   }
   await browser.close();
   const cases=[['home-mobile','/','mobile'],['home-desktop','/','desktop'],['builds-mobile','/builds','mobile'],['dyno-mobile','/dyno','mobile'],['contact-mobile','/contact','mobile'],['pit-crew-mobile','/pit-crew','mobile']];

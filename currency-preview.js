@@ -13,13 +13,10 @@
     ru:['Валюта отображения','Пересчёт носит справочный характер. Оценки и предложения остаются в евро.','Справочный курс ЕЦБ','Курсы временно недоступны; цены в евро остаются действительными.']
   }[lang]||['Display currency','Currency equivalents are indicative. Estimates and offers remain in EUR.','ECB reference rate','Rates temporarily unavailable; EUR prices remain valid.'];
   const currencies=['EUR','RON','USD','GBP'];
-  const bar=document.createElement('div');bar.className='lc-currency';
-  const label=document.createElement('label');label.htmlFor='lcCurrency';label.textContent=copy[0];
-  const select=document.createElement('select');select.id='lcCurrency';
-  for(const currency of currencies){const opt=document.createElement('option');opt.value=currency;opt.textContent=currency;select.append(opt);}
-  const status=document.createElement('p');status.className='lc-currency-note';status.id='lcCurrencyStatus';status.setAttribute('role','status');status.textContent=copy[1];
-  select.setAttribute('aria-describedby',status.id);
-  bar.append(label,select,status);hero.append(bar);
+  const bar=hero.querySelector('.lc-currency');
+  const select=bar?.querySelector('#lcCurrency'),status=bar?.querySelector('#lcCurrencyStatus');
+  if(!select||!status)return;
+  select.disabled=false;
   const items=anchors.map(el=>{
     const alt=document.createElement('small');alt.className='lc-currency-equivalent';alt.hidden=true;(el.closest('.pit-plan-price')||el).after(alt);return {el,alt};
   });

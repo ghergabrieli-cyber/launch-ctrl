@@ -55,7 +55,7 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configure your project.</h1><p data-i18n="dy.intro">Explore pages, languages and features, compare packages and get an indicative estimate before requesting a tailored quote.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Open the configurator</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configure your project.</h1><p data-i18n="dy.intro">Explore pages, languages and features, compare packages and get an indicative estimate before requesting a tailored quote.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Open the configurator</a><div class="lc-currency"><label for="lcCurrency">Display currency</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Currency equivalents are indicative. Estimates and offers remain in EUR.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">BUILD YOUR SETUP</p><h2 data-i18n="setup.title">Define your initial project requirements.</h2></div></div>
   <div class="configurator">
@@ -69,13 +69,13 @@
         <label><input type="checkbox" id="accessibility" checked/><span>ACCESSIBILITY</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRATIONS</span></label>
         <label><input type="checkbox" id="maintenance"/><span>MAINTENANCE PLAN</span></label>
       </div><p class="lc-commercial-note">Count distinct pages in the base language; translated versions are calculated separately. Maintenance is a separate monthly plan.</p><p class="lc-commercial-note">Optional commercial copy and messaging for a target market (from €650). This is separate from translating content.</p></form>
-    <aside class="spec-sheet" aria-live="polite">
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>DIGITAL SPEC SHEET</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>PAGES</dt><dd id="specPages">6</dd></div><div><dt>LANGUAGES</dt><dd id="specLangs">1</dd></div><div><dt>BOOKING</dt><dd id="specBooking">OFF</dd></div><div><dt>E-COMMERCE</dt><dd id="specCommerce">OFF</dd></div><div><dt>MAINTENANCE PLAN</dt><dd id="specCare">OFF</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">BUILD COMPLEXITY</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">MARKET REACH</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">SYSTEM LOAD</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
       <div class="estimate"><small data-i18n="setup.estimate">ESTIMATED BUILD</small><strong id="estimateValue">2020–2750 €</strong></div>
       <p class="micro-note" data-i18n="setup.note">Indicative range in EUR for the selected scope. Any change in scope or applicable taxes is explained before you approve the final offer.</p><a class="button button-primary full" href="/contact" data-i18n="setup.cta">REQUEST FINAL QUOTE</a>
-    </aside>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">

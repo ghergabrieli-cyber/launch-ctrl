@@ -14,7 +14,7 @@
   btn.innerHTML = '<span class="lc-audio-led" aria-hidden="true"></span><span class="lc-audio-label">SOUND OFF</span>';
   (document.querySelector('.site-header-v2 .header-top')||document.querySelector('.site-footer')||document.body).appendChild(btn);
   const audioLabels={en:['Sound off','Sound on','Enable soundtrack','Mute soundtrack'],ro:['Sunet oprit','Sunet activ','Activează sunetul','Oprește sunetul'],fr:['Son coupé','Son actif','Activer le son','Couper le son'],de:['Ton aus','Ton an','Ton einschalten','Ton ausschalten'],it:['Audio disattivato','Audio attivo','Attiva audio','Disattiva audio'],ru:['Звук выключен','Звук включён','Включить звук','Выключить звук']};
-  function renderAudio(){const t=audioLabels[document.documentElement.lang]||audioLabels.en;btn.querySelector('.lc-audio-label').textContent=t[on?1:0];btn.setAttribute('aria-label',t[on?3:2]);btn.title=t[on?3:2];}
+  function renderAudio(){const t=audioLabels[document.documentElement.lang]||audioLabels.en;btn.querySelector('.lc-audio-label').textContent=t[on?1:0];btn.setAttribute('aria-label',t[on?1:0]+' — '+t[on?3:2]);btn.title=t[on?3:2];}
   new MutationObserver(renderAudio).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
 

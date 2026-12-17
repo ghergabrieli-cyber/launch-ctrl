@@ -55,7 +55,7 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configura il tuo progetto.</h1><p data-i18n="dy.intro">Scegli pagine, lingue e funzionalità, confronta i pacchetti e ottieni una stima indicativa prima di richiedere un preventivo personalizzato.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Apri il configuratore</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configura il tuo progetto.</h1><p data-i18n="dy.intro">Scegli pagine, lingue e funzionalità, confronta i pacchetti e ottieni una stima indicativa prima di richiedere un preventivo personalizzato.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Apri il configuratore</a><div class="lc-currency"><label for="lcCurrency">Valuta di visualizzazione</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Le conversioni sono indicative. Le stime e le offerte restano espresse in EUR.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">CONFIGURA IL PROGETTO</p><h2 data-i18n="setup.title">Definisci i requisiti iniziali del progetto.</h2></div></div>
   <div class="configurator">
@@ -69,13 +69,13 @@
         <label><input type="checkbox" id="accessibility" checked/><span>ACCESSIBILITÀ</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRAZIONI</span></label>
         <label><input type="checkbox" id="maintenance"/><span>PIANO DI MANUTENZIONE</span></label>
       </div><p class="lc-commercial-note">Conta le pagine distinte nella lingua principale; le versioni tradotte sono calcolate a parte. La manutenzione è un abbonamento mensile separato.</p><p class="lc-commercial-note">Adattamento facoltativo di testi e messaggi commerciali al mercato di riferimento (da 650 €), distinto dalla traduzione.</p></form>
-    <aside class="spec-sheet" aria-live="polite">
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>SCHEDA TECNICA DIGITALE</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>PAGINE</dt><dd id="specPages">6</dd></div><div><dt>LINGUE</dt><dd id="specLangs">1</dd></div><div><dt>PRENOTAZIONE</dt><dd id="specBooking">DISATTIVATO</dd></div><div><dt>COMMERCIO ONLINE</dt><dd id="specCommerce">DISATTIVATO</dd></div><div><dt>PIANO DI MANUTENZIONE</dt><dd id="specCare">DISATTIVATO</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">COMPLESSITÀ DEL PROGETTO</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">COPERTURA DI MERCATO</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">CARICO DEL SISTEMA</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
       <div class="estimate"><small data-i18n="setup.estimate">STIMA DEL PROGETTO</small><strong id="estimateValue">2020–2750 €</strong></div>
       <p class="micro-note" data-i18n="setup.note">Intervallo indicativo in EUR per la configurazione selezionata. Ogni modifica dell’ambito o delle imposte applicabili viene spiegata prima dell’accettazione del preventivo finale.</p><a class="button button-primary full" href="/it/contact" data-i18n="setup.cta">RICHIEDI UN PREVENTIVO PERSONALIZZATO</a>
-    </aside>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">

@@ -55,7 +55,7 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configurează-ți proiectul.</h1><p data-i18n="dy.intro">Alege paginile, limbile și funcționalitățile, compară pachetele și obține o estimare orientativă înainte de a solicita o ofertă personalizată.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Deschide configuratorul</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Configurează-ți proiectul.</h1><p data-i18n="dy.intro">Alege paginile, limbile și funcționalitățile, compară pachetele și obține o estimare orientativă înainte de a solicita o ofertă personalizată.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Deschide configuratorul</a><div class="lc-currency"><label for="lcCurrency">Monedă de afișare</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Echivalentele valutare sunt orientative. Estimările și ofertele rămân exprimate în EUR.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">CONFIGUREAZĂ-ȚI PROIECTUL</p><h2 data-i18n="setup.title">Definește cerințele inițiale ale proiectului.</h2></div></div>
   <div class="configurator">
@@ -69,13 +69,13 @@
         <label><input type="checkbox" id="accessibility" checked/><span>ACCESIBILITATE</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRĂRI</span></label>
         <label><input type="checkbox" id="maintenance"/><span>PLAN DE MENTENANȚĂ</span></label>
       </div><p class="lc-commercial-note">Numără paginile distincte din limba de bază; versiunile traduse se calculează separat. Mentenanța este un abonament lunar separat.</p><p class="lc-commercial-note">Texte și mesaje comerciale adaptate unei piețe țintă, opțional (de la 650 €). Traducerea conținutului este distinctă.</p></form>
-    <aside class="spec-sheet" aria-live="polite">
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>FIȘĂ TEHNICĂ DIGITALĂ</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>PAGINI</dt><dd id="specPages">6</dd></div><div><dt>LIMBI</dt><dd id="specLangs">1</dd></div><div><dt>REZERVĂRI</dt><dd id="specBooking">OFF</dd></div><div><dt>MAGAZIN ONLINE</dt><dd id="specCommerce">OFF</dd></div><div><dt>PLAN DE MENTENANȚĂ</dt><dd id="specCare">OFF</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">COMPLEXITATEA PROIECTULUI</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">ACOPERIREA PIEȚEI</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">ÎNCĂRCAREA SISTEMULUI</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
       <div class="estimate"><small data-i18n="setup.estimate">ESTIMARE PROIECT</small><strong id="estimateValue">2020–2750 €</strong></div>
       <p class="micro-note" data-i18n="setup.note">Interval orientativ în EUR pentru configurația selectată. Orice modificare a cerințelor sau a taxelor aplicabile este explicată înainte de acceptarea ofertei finale.</p><a class="button button-primary full" href="/ro/contact" data-i18n="setup.cta">SOLICITĂ O OFERTĂ PERSONALIZATĂ</a>
-    </aside>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">

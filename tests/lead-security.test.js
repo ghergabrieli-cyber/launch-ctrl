@@ -9,7 +9,7 @@ async function run(request){let status,body;const headers={};await handler(reque
 test('lead security, mocked delivery only',async()=>{
  const originalFetch=globalThis.fetch,env={...process.env};let deliveries=[];
  delete process.env.VERCEL;process.env.RESEND_API_KEY='mock';process.env.LEAD_TO_EMAIL='qa@example.com';process.env.LEAD_FROM_EMAIL='mock@example.com';
- globalThis.fetch=async(url,options)=>{deliveries.push(JSON.parse(options.body));return {ok:true,status:200}};
+ globalThis.fetch=async(url,options)=>{deliveries.push(JSON.parse(options.body));return {ok:true,status:200,json:async()=>({id:'mock-delivery-id'})}};
  try{
   let r=await run(req());assert.equal(r.status,200);assert.equal(r.headers['Cache-Control'],'no-store');assert.equal(deliveries.length,1);assert.match(deliveries[0].html,/&lt;script&gt;/);assert.match(deliveries[0].html,/A &amp; B/);assert.equal(deliveries[0].reply_to,valid.email);
   const cases=[
@@ -19,6 +19,7 @@ test('lead security, mocked delivery only',async()=>{
   assert.equal(deliveries.length,1);
   const address='198.51.100.1';for(let i=0;i<10;i++)assert.equal((await run(req({...valid,company_website:'spam'}, {},'POST',address))).status,200);
   const limited=await run(req(valid,{},'POST',address));assert.equal(limited.status,429);assert.equal(limited.headers['Retry-After'],'60');assert.equal(deliveries.length,1);
+  globalThis.fetch=async()=>({ok:true,status:200,json:async()=>({})});assert.equal((await run(req())).status,502);
   globalThis.fetch=async()=>({ok:false,status:500});assert.equal((await run(req())).status,502);
   globalThis.fetch=async()=>{throw Error('offline')};assert.equal((await run(req())).status,502);
   delete process.env.RESEND_API_KEY;assert.equal((await run(req())).status,503);

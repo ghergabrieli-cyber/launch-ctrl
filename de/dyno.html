@@ -55,7 +55,7 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Konfiguriere dein Projekt.</h1><p data-i18n="dy.intro">Wähle Seiten, Sprachen und Funktionen, vergleiche Pakete und erhalte eine erste Kostenschätzung für ein individuelles Angebot.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Konfigurator öffnen</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Konfiguriere dein Projekt.</h1><p data-i18n="dy.intro">Wähle Seiten, Sprachen und Funktionen, vergleiche Pakete und erhalte eine erste Kostenschätzung für ein individuelles Angebot.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Konfigurator öffnen</a><div class="lc-currency"><label for="lcCurrency">Anzeigewährung</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Währungsumrechnungen sind unverbindlich. Schätzungen und Angebote bleiben in EUR.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">PROJEKT KONFIGURIEREN</p><h2 data-i18n="setup.title">Lege die ersten Anforderungen für dein Projekt fest.</h2></div></div>
   <div class="configurator">
@@ -69,13 +69,13 @@
         <label><input type="checkbox" id="accessibility" checked/><span>BARRIEREFREIHEIT</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRATIONEN</span></label>
         <label><input type="checkbox" id="maintenance"/><span>WARTUNGSPLAN</span></label>
       </div><p class="lc-commercial-note">Zähle unterschiedliche Seiten in der Hauptsprache; Sprachversionen werden getrennt berechnet. Wartung ist ein separates Monatsabonnement.</p><p class="lc-commercial-note">Optionale Anpassung von Werbetexten und Botschaften an einen Zielmarkt (ab 650 €), zusätzlich zur Übersetzung.</p></form>
-    <aside class="spec-sheet" aria-live="polite">
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>DIGITALES SPEZIFIKATIONSBLATT</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>SEITEN</dt><dd id="specPages">6</dd></div><div><dt>SPRACHEN</dt><dd id="specLangs">1</dd></div><div><dt>BUCHUNG</dt><dd id="specBooking">AUS</dd></div><div><dt>ONLINEHANDEL</dt><dd id="specCommerce">AUS</dd></div><div><dt>WARTUNGSPLAN</dt><dd id="specCare">AUS</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">PROJEKTKOMPLEXITÄT</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">MARKTREICHWEITE</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">SYSTEMLAST</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
       <div class="estimate"><small data-i18n="setup.estimate">KOSTENSCHÄTZUNG</small><strong id="estimateValue">2020–2750 €</strong></div>
       <p class="micro-note" data-i18n="setup.note">Unverbindliche Preisspanne in EUR für die gewählte Konfiguration. Änderungen am Umfang oder an anfallenden Steuern werden vor Annahme des endgültigen Angebots erläutert.</p><a class="button button-primary full" href="/de/contact" data-i18n="setup.cta">INDIVIDUELLES ANGEBOT ANFRAGEN</a>
-    </aside>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">
