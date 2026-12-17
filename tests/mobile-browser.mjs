@@ -1,6 +1,6 @@
 /* Browser QA against the checked-out site, not Vercel production.
  * Network is isolated to localhost, rates mocked and all other API calls blocked.
- * Run with: npm install --no-save --package-lock=false playwright@1.51.1
+ * Run with: npm install --no-save --package-lock=false playwright@1.62.1
  *           npx playwright install chromium && node tests/mobile-browser.mjs
  */
 import { chromium } from 'playwright';
