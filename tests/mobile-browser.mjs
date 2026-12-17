@@ -200,6 +200,58 @@ try {
     assert.equal(await page.locator('[name=website]').inputValue(),'https://example.com/');
     assert.match(await page.locator('[name=notes]').inputValue(),/Self-assessment summary/);
   });
+  // Privacy language navigation and Contact server-response copy are tested with synthetic data.
+  // Intercept the request inside Playwright; this never reaches Vercel, Resend or Stripe.
+  const privacyTitles={en:'Privacy',ro:'Confidențialitate',fr:'Confidentialité',de:'Datenschutz',it:'Informativa sulla privacy',ru:'Конфиденциальность'};
+  const contactFeedback={
+    en:['The request could not be sent. Please try again.','Your project request has been received.'],
+    ro:['Solicitarea nu a putut fi trimisă. Te rugăm să încerci din nou.','Am primit solicitarea'],
+    fr:['Impossible d’envoyer votre demande. Veuillez réessayer.','Votre demande a bien été reçue.'],
+    de:['Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.','Deine Projektanfrage ist eingegangen.'],
+    it:['Impossibile inviare la richiesta. Riprova.','Abbiamo ricevuto la tua richiesta.'],
+    ru:['Не удалось отправить заявку. Попробуйте ещё раз.','Ваша заявка получена.']
+  };
+  for(const lang of langs){
+    const locale=lang||'en';
+    await flow('locale-contact-privacy-'+locale,sizes[1],async page=>{
+      await page.goto(url(lang,'contact'));
+      await page.locator('#leadForm a[href*="privacy.html"]').click();
+      await page.waitForURL('**/privacy.html?lang='+locale);
+      assert.equal(await page.locator('html').getAttribute('lang'),locale);
+      assert.equal(await page.locator('#privacyTitle').textContent(),privacyTitles[locale]);
+      assert.equal(await page.title(),privacyTitles[locale]+' | LAUNCH CTRL');
+      assert.equal(await page.locator('[data-privacy-paragraph]').count(),3);
+      assert.equal(await page.locator('.lang[aria-pressed=true]').getAttribute('data-lang'),locale);
+      for(const [code,title] of Object.entries(privacyTitles)){
+        await page.locator('.lang[data-lang="'+code+'"]').click();
+        assert.equal(await page.locator('html').getAttribute('lang'),code);
+        assert.equal(await page.locator('#privacyTitle').textContent(),title);
+        const area=await layout(page);
+        assert(area.documentWidth<=area.width+2&&area.outside.length===0,'Privacy overflow '+code);
+      }
+      await page.locator('.lang[data-lang="'+locale+'"]').click();
+      await page.locator('.site-tabs a').last().click();
+      await page.waitForURL(url(lang,'contact'));
+      let attempts=0;
+      await page.route(origin+'/api/lead',async route=>{
+        attempts++;
+        const body=route.request().postDataJSON();assert.equal(body.need,'Full Build');assert.equal(body.consent,'yes');
+        await route.fulfill({status:attempts===1?503:200,contentType:'application/json',body:JSON.stringify({ok:attempts>1})});
+      });
+      await page.locator('[name=name]').fill('Synthetic QA');
+      await page.locator('[name=business]').fill('Example');
+      await page.locator('[name=email]').fill('qa@example.com');
+      await page.locator('[name=need]').selectOption('Full Build');
+      await page.locator('[name=consent]').check();
+      await page.locator('#leadForm button[type=submit]').click();
+      await page.waitForFunction(msg=>document.querySelector('#leadStatus').textContent===msg,contactFeedback[locale][0]);
+      assert.equal(await page.locator('[name=email]').inputValue(),'qa@example.com');
+      await page.locator('#leadForm button[type=submit]').click();
+      await page.waitForFunction(msg=>document.querySelector('#leadStatus').textContent.includes(msg),contactFeedback[locale][1]);
+      assert.equal(await page.locator('[name=email]').inputValue(),'');
+      assert.equal(attempts,2);
+    });
+  }
   await flow('touch-navigation',sizes[0],async page=>{
     await page.goto(url('','builds'));
     const link=page.locator('.site-tabs a[href="/contact"]');

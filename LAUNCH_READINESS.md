@@ -10,6 +10,11 @@ Status recorded 2026-12-17. This is an internal engineering checklist, not a lau
 - [x] Contact: actual synthetic request on protected preview accepted by Resend and reported Delivered; mailbox arrival confirmed by owner. API key and temporary recipient configured as branch-scoped Vercel secrets; no production variables created.
 - [x] Stripe sandbox has a separate test branch and webhook deployment. Owner previously verified cancellation return; test receipt and invoice received. Do not mix live and sandbox credentials.
 
+## Language audit — commercial preview only
+- Reviewed the 165 HTML source files for locale/route consistency, including 162 matching public language variants, plus isolated legacy/sandbox/legal pages. Reviewed shared dynamic UI copy and corrected selected phrasing, count grammar, privacy navigation and localized home structured data.
+- Preliminary privacy notice remains explicitly unapproved and noindex; its existing body statements are unchanged. Final language review by humans and final legal review remain required.
+- Clarify the commercial distinction between the Cross-Border starting price for existing content and optional localization in the DYNO quote before accepting commercial orders; no prices or calculation rules changed during this audit.
+
 ## QA regression gates
 - Lighthouse minimums: performance 95, accessibility 100, best practices 95, SEO 95, on the six representative checks. These are engineering thresholds, not a guarantee of accessibility compliance or every user's device speed.
 - Responsive browser QA exercises the candidate CSP from vercel.json in enforcement mode on localhost only. Deployment headers are unchanged; verify real Preview behavior before promoting the candidate header to enforcement.

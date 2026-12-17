@@ -85,3 +85,15 @@ test('home intro opens once per tab, can be skipped, and respects reduced motion
  const reduced=setup(true);assert.equal(reduced.dialog.open,false);assert.equal(reduced.button.handlers.click,undefined);
  storage.clear();const deep=setup(false,'#main');assert.equal(deep.dialog.open,false);
 });
+
+test('DYNO uses grammatical singular and plural counts in all six languages',()=>{
+ const samples={en:['1 page · 1 language','2 pages · 2 languages','21 pages · 5 languages'],ro:['1 pagină · 1 limbă','2 pagini · 2 limbi','21 de pagini · 5 limbi'],fr:['1 page · 1 langue','2 pages · 2 langues','21 pages · 5 langues'],de:['1 Seite · 1 Sprache','2 Seiten · 2 Sprachen','21 Seiten · 5 Sprachen'],it:['1 pagina · 1 lingua','2 pagine · 2 lingue','21 pagine · 5 lingue'],ru:['1 страница · 1 язык','2 страницы · 2 языка','21 страница · 5 языков']};
+ for(const [lang,expected] of Object.entries(samples)){
+  const {els,config,areas}=dyno(lang);
+  for(const [i,[p,l]] of [[1,1],[2,2],[21,5]].entries()){
+   els.pages.value=p;els.langs.value=l;config.dispatchEvent(new Event('input'));
+   assert.equal(areas.get('.dy2-summary').textContent,expected[i],lang);
+  }
+  if(lang==='ru'){els.pages.value=11;els.langs.value=4;config.dispatchEvent(new Event('input'));assert.equal(areas.get('.dy2-summary').textContent,'11 страниц · 4 языка');}
+ }
+});

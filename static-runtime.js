@@ -1,7 +1,7 @@
 /* LAUNCH CTRL — lightweight runtime for prelocalized static pages. */
 const $ = s=>document.querySelector(s);
 const locale=document.documentElement.dataset.staticLocale;
-if(locale){try{localStorage.setItem('launchCtrlLang',locale);}catch(_){}}
+if(locale){try{localStorage.setItem('launchCtrlLang',locale);}catch(_){}for(const link of document.querySelectorAll('a[href="/privacy.html"]'))link.href='/privacy.html?lang='+encodeURIComponent(locale);}
 // Localized euro formatting, shared by estimates and the contact handoff.
 const lcEuroLocales={en:'en-IE',ro:'ro-RO',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'ru-RU'};
 window.lcFormatEuroRange=(low,high)=>{const fmt=new Intl.NumberFormat(lcEuroLocales[document.documentElement.lang]||'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});return low===high?fmt.format(low):fmt.format(low)+' – '+fmt.format(high);};
@@ -77,7 +77,7 @@ const leadFeedback = {
  fr:{sending:'Envoi de votre demande…',success:'Votre demande a bien été reçue. Nous vous contacterons pour la prochaine étape.',error:'Impossible d’envoyer votre demande. Veuillez réessayer.'},
  de:{sending:'Deine Anfrage wird gesendet…',success:'Deine Projektanfrage ist eingegangen. Wir melden uns zu den nächsten Schritten.',error:'Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.'},
  it:{sending:'Invio della richiesta…',success:'Abbiamo ricevuto la tua richiesta. Ti contatteremo per il prossimo passo.',error:'Impossibile inviare la richiesta. Riprova.'},
- ru:{sending:'Отправляем заявку…',success:'Ваша заявка получена. Мы свяжемся с вами по поводу дальнейших шагов.',error:'Не удалось отправить заявку. Попробуйте еще раз.'}
+ ru:{sending:'Отправляем заявку…',success:'Ваша заявка получена. Мы свяжемся с вами по поводу дальнейших шагов.',error:'Не удалось отправить заявку. Попробуйте ещё раз.'}
 };
 
 const leadForm = $('#leadForm');
@@ -149,10 +149,10 @@ document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-arti
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const words={
  en:['Skip intro','Ignition'],
- ro:['Sari peste intro','Pornire'],
+ ro:['Omite introducerea','Pornire'],
  fr:['Passer l’intro','Démarrage'],
  de:['Intro überspringen','Startsequenz'],
- it:['Salta intro','Accensione'],
+ it:['Salta l’introduzione','Accensione'],
  ru:['Пропустить вступление','Запуск']
  };
  const t=()=>words[document.documentElement.lang]||words.en;

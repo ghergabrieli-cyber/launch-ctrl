@@ -75,3 +75,18 @@ test('all six navigation menus preserve the current route across localized equiv
   }
  }
 });
+
+test('studio SEO descriptions in structured data follow the selected language',()=>{
+ for(const lang of languages.slice(1)){
+  const page=lang+'/index.html',s=html[page];
+  const schema=JSON.parse(s.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(schema.description,tags(s,'meta').find(m=>m.name==='description').content,page);
+  assert.notEqual(schema.description,JSON.parse(html['index.html'].match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]).description,page);
+ }
+});
+test('unfinished privacy information is explicitly not indexable',()=>{
+ assert.ok(noindex(html['privacy.html']));
+ assert.doesNotMatch(html['privacy.html'],/literal-i18n\.js|app\.js/);
+ assert.equal((html['privacy.html'].match(/data-privacy-paragraph=/g)||[]).length,3);
+ assert.match(html['privacy.html'],/Preliminary privacy information/);
+});
