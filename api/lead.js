@@ -68,6 +68,9 @@ export default async function handler(req,res) {
       body:JSON.stringify({from,to:[to],reply_to:data.email,subject:`LAUNCH CTRL lead — ${data.business} / ${data.need}`,html:`<div style="font-family:Arial,sans-serif"><h1>New LAUNCH CTRL build request</h1><table>${rows}</table></div>`})
     });
     if(!response.ok){console.error('Lead delivery failed',response.status);return fail(502,'The brief could not be delivered. Please try again.');}
+    // A successful HTTP status alone does not establish that the provider accepted the message.
+    const receipt=await response.json();
+    if(typeof receipt?.id!=='string'||!receipt.id.trim())return fail(502,'Delivery acknowledgement unavailable. Please try again.');
   }catch{return fail(502,'Delivery unavailable. Please try again.');}
   return res.status(200).json({ok:true});
 }

@@ -371,3 +371,76 @@ main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:
 /* Supercar ignition: restrained instrument illumination and redline sweep. */
 @media(prefers-reduced-motion:no-preference){.lc-ignition-active .gauge-ring{animation:lc-instrument-start 2.8s ease-in-out both}.lc-ignition-active .gauge-card{border-color:#879b37;transition:border-color .2s ease}.lc-ignition-active .gauge-center strong{color:#d7ff2f}@keyframes lc-instrument-start{0%{filter:brightness(.65)}25%{filter:brightness(1.25) drop-shadow(0 0 8px #d7ff2f55)}48%{filter:brightness(1.45) drop-shadow(0 0 12px #ff3b3066)}100%{filter:brightness(1)}}}
 @media(max-width:380px){.hero-machine .gauge-card{padding:.8rem}.gauge-ring{max-width:100%}.lc-replay{white-space:normal;overflow-wrap:anywhere}.site-header-v2 .header-top .lang-switcher{gap:0}}
+
+/* Home: one useful language-service card, unobstructed artwork, fullscreen ignition. */
+body[data-page="home"] .studio-language-panel{grid-template-columns:minmax(0,1fr);max-width:560px}
+body[data-page="home"] .studio-language-panel>div{padding:.85rem 1rem}
+body[data-page="home"] .hero-machine{background:linear-gradient(0deg,#06090db3,transparent 24%),url("/assets/hero-grid-v2.webp") center/cover no-repeat,#10161b;position:relative;display:grid;align-items:end;min-height:clamp(360px,43vw,650px)}
+body[data-page="home"] .hero-machine::before,body[data-page="home"] .hero-machine::after,body[data-page="home"] .hero-machine .asphalt-noise{display:none}
+.lc-intro-skip{border:1px solid #879b37;color:#d7ff2f;background:#0a0e12e8;padding:.75rem 1rem;font:700 .8rem/1.3 system-ui;min-height:44px;cursor:pointer}
+.lc-ignition-intro{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:radial-gradient(ellipse at 50% 47%,#182126 0%,#090d10 38%,#030405 82%);color:#f5f6f7;text-align:center;isolation:isolate}
+.lc-ignition-intro:not([open]){display:none}
+.lc-ignition-intro[open]{display:grid;place-items:center}
+.lc-ignition-intro::backdrop{background:#030405}
+.lc-intro-track{position:absolute;inset:-40%;pointer-events:none;opacity:.35;background:repeating-linear-gradient(117deg,transparent 0 7%,#d7ff2f14 7.1% 7.4%,transparent 7.5% 13%);transform:translateX(calc(var(--lc-sweep,0)*-15%))}
+.lc-intro-track::after{content:"";position:absolute;inset:0;background:linear-gradient(117deg,transparent 45%,#d7ff2f44 49%,transparent 53%);transform:translateX(calc(var(--lc-sweep,0)*70% - 35%))}
+.lc-intro-body{z-index:1;display:grid;justify-items:center;gap:clamp(.65rem,2.4vh,1.4rem);width:min(90vw,670px);padding:1rem}
+#lc-intro-title{font:800 .78rem/1.3 system-ui;text-transform:uppercase;letter-spacing:.24em;color:#d7ff2f;margin:0}
+.lc-intro-dial{position:relative;width:min(56vw,40vh,330px);aspect-ratio:1;border-radius:50%;border:1px solid #4a555e;background:radial-gradient(circle,#11181d 0 58%,#07090b 60%);box-shadow:0 0 64px #d7ff2f0f,0 0 0 7px #141a1e}
+.lc-intro-ticks{position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(from 228deg,#aeb7bd 0 1.4deg,transparent 1.4deg 10deg);mask-image:radial-gradient(circle closest-side,transparent 0 79%,#000 80%);clip-path:polygon(0 0,100% 0,100% 100%,50% 67%,0 100%)}
+.lc-intro-rim{position:absolute;inset:11%;border-radius:50%;background:conic-gradient(from 228deg,#d7ff2f 0 214deg,#ff4b3b 214deg 274deg,transparent 274deg);mask-image:radial-gradient(circle closest-side,transparent 0 84%,#000 85%);}
+.lc-intro-needle{position:absolute;left:50%;top:50%;width:43%;height:4px;transform-origin:0 50%;background:linear-gradient(90deg,#ff4b3b,#fff0cc);box-shadow:0 0 14px #ff4b3b80;border-radius:3px;z-index:2}
+.lc-intro-reading{position:absolute;inset:26%;z-index:3;display:grid;align-content:center;justify-items:center;text-shadow:0 2px 6px #000;background:radial-gradient(circle,#0b1014 0 48%,transparent 72%)}
+.lc-intro-reading strong{font:italic 900 clamp(2.5rem,10vw,6.5rem)/.95 Impact,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#f5f6f7}
+.lc-intro-reading small{color:#b4bdc4;font:800 clamp(.5rem,1.2vw,.72rem)/1.4 system-ui;letter-spacing:.1em}
+.lc-intro-wordmark{font:italic 900 clamp(2.2rem,8vw,5.5rem)/.98 Impact,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap;transform:skewX(-4deg);text-shadow:4px 4px #d7ff2f18}
+.lc-intro-progress{width:min(66vw,340px);height:3px;background:#344048;overflow:hidden}
+.lc-intro-progress i{display:block;width:100%;height:100%;background:#d7ff2f;transform-origin:left center;transform:scaleX(0)}
+.lc-intro-skip{position:absolute;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:4}
+.lc-ignition-intro.lc-intro-exit{opacity:0;transition:opacity .22s ease-out}
+@media(max-width:760px){body[data-page="home"] .hero-machine{min-height:340px}}
+@media(max-height:460px){.lc-intro-body{gap:.4rem}.lc-intro-dial{width:min(36vw,37vh)}.lc-intro-wordmark{font-size:clamp(1.7rem,5vw,3rem)}}
+@media(prefers-reduced-motion:reduce){.lc-ignition-intro,.lc-intro-track{transition:none!important;animation:none!important}}
+
+/* Responsive QA: keep decorative artwork inside the viewport and out of the hit area. */
+body[data-page="home"] .hero::after,body[data-page="home"] .hero::before{pointer-events:none}
+@media(max-width:1100px){
+  body[data-page="home"] .hero::after{right:0}
+  body[data-page="home"] .hero::before{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+.spec-sheet::after{pointer-events:none}
+@media(max-width:680px){
+  .pit-cta{grid-template-columns:minmax(0,1fr)}
+  .pit-cta .big-copy,.pit-membership,.pit-memberships,.lc-credit-guide{min-width:0;overflow-wrap:anywhere}
+  .lc-credit-guide dl div{grid-template-columns:minmax(0,1fr) auto}
+  .lc-credit-guide dt,.lc-credit-guide dd{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+  .lc-credit-guide dl div{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .lc-credit-guide dd{white-space:normal}
+}
+/* Larger language touch targets; retain the compact six-language header. */
+@media(max-width:760px){
+  .site-header-v2 .lang-switcher .lang{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:36px;font-size:.72rem;padding:.2rem}
+}
+@media(max-width:380px){
+  .dy2 .dy2-counts{grid-template-columns:minmax(0,1fr)}
+  .dy2 .dy2-counts>div{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+/* The instrument uses the short screen dimension in landscape. */
+@media(max-height:460px){
+  .lc-intro-reading strong{font-size:clamp(1.65rem,9vh,3rem)}
+  .lc-intro-reading small{font-size:.48rem;letter-spacing:.04em}
+}
+
+/* Final accessibility audit: high-contrast section markers and semantic headings. */
+.section-number,.cross-spec-grid article>span,.pit-service-grid article>span{color:#818b96}
+.lc-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.lc-visually-hidden::after{display:none!important}
+/* Reserve the sound control's slot before the deferred audio script runs. */
+body[data-page] .site-header-v2 .header-top:not(:has(.lc-audio-toggle))::after{content:"";flex:0 0 112px;min-height:44px}
+@media(max-width:760px){body[data-page] .site-header-v2 .header-top:not(:has(.lc-audio-toggle))::after{flex-basis:44px}}
+
+@media(max-width:680px){
+  .header-top a.brand>span:last-child{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

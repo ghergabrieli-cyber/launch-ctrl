@@ -1,0 +1,16 @@
+/* Commercial pages — small, readable additions to the existing LAUNCH CTRL design. */
+.lc-currency{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem;max-width:48rem;margin-top:1.15rem;font-size:.82rem;color:#c5cbd2}
+.lc-currency label{font-weight:700}
+.lc-currency select{background:#15191e;color:#f7f8fa;border:1px solid #6b747e;padding:.4rem .8rem;border-radius:4px;min-width:5.5rem;font:inherit}
+.lc-currency-note{flex-basis:100%;margin:0!important;font-size:.8rem!important;line-height:1.45;color:#c5cbd2!important}
+.lc-currency-equivalent{display:block;font-size:.8rem;font-weight:600;line-height:1.45;color:#c5cbd2;letter-spacing:normal}
+.lc-currency-equivalent[hidden]{display:none}
+.lc-credit-guide{margin:1.5rem 0 0;padding:clamp(1rem,3vw,2rem);background:#101419;border:1px solid #3c4651;color:#e8ebee}
+.lc-credit-guide h3{margin:0 0 .75rem;font-size:1.2rem}
+.lc-credit-guide dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.5rem 1rem;margin:1rem 0}
+.lc-credit-guide dl div{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:start;border-bottom:1px solid #3b444c;padding:.55rem 0}
+.lc-credit-guide dt{line-height:1.45}
+.lc-credit-guide dd{margin:0;font-weight:800;color:#d7ff2f;white-space:nowrap}
+.lc-credit-guide ul{margin:.8rem 0;padding-inline-start:1.2rem;line-height:1.6}
+.lc-credit-guide p{line-height:1.55}
+.lc-commercial-note{font-size:.84rem;line-height:1.5;color:#c5cbd2}

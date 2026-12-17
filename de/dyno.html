@@ -27,6 +27,7 @@
 <meta property="og:locale:alternate" content="fr_FR"/>
 <meta property="og:locale:alternate" content="it_IT"/>
 <meta property="og:locale:alternate" content="ru_RU"/>
+<link rel="stylesheet" href="/commercial.css?v=20261217commercial1"/>
 </head>
 <body data-page="dyno"><a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site-header site-header-v2" id="top">
@@ -54,31 +55,30 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Konfiguriere dein Projekt.</h1><p data-i18n="dy.intro">Wähle Seiten, Sprachen und Funktionen, vergleiche Pakete und erhalte eine erste Kostenschätzung für ein individuelles Angebot.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Konfigurator öffnen</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">THE DYNO</span><h1 data-i18n="dy.title">Konfiguriere dein Projekt.</h1><p data-i18n="dy.intro">Wähle Seiten, Sprachen und Funktionen, vergleiche Pakete und erhalte eine erste Kostenschätzung für ein individuelles Angebot.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Konfigurator öffnen</a><div class="lc-currency"><label for="lcCurrency">Anzeigewährung</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Währungsumrechnungen sind unverbindlich. Schätzungen und Angebote bleiben in EUR.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">PROJEKT KONFIGURIEREN</p><h2 data-i18n="setup.title">Lege die ersten Anforderungen für dein Projekt fest.</h2></div></div>
   <div class="configurator">
     <form class="config-controls" id="configForm">
-      <label class="range-row">SEITEN <output id="pagesOut">6</output><input id="pages" aria-label="Seiten" type="range" min="1" max="30" value="6"/></label>
+      <label class="range-row">SEITEN (EINE SPRACHE) <output id="pagesOut">6</output><input id="pages" aria-label="Seiten" type="range" min="1" max="30" value="6"/></label>
       <label class="range-row">SPRACHEN <output id="langsOut">1</output><input id="langs" aria-label="Sprachen" type="range" min="1" max="6" value="1"/></label>
       <div class="toggle-grid">
         <label><input type="checkbox" id="commerce"/><span>ONLINEHANDEL</span></label><label><input type="checkbox" id="booking"/><span>BUCHUNG</span></label>
-        <label><input type="checkbox" id="copywriting"/><span>TEXTERSTELLUNG</span></label><label><input type="checkbox" id="localization"/><span>LOKALISIERUNG</span></label>
+        <label><input type="checkbox" id="copywriting"/><span>TEXTERSTELLUNG</span></label><label><input type="checkbox" id="localization"/><span>LOKALISIERUNG</span></label><label><input type="checkbox" id="marketAdaptation"/><span>MARKTANPASSUNG</span></label>
         <label><input type="checkbox" id="analytics" checked/><span>ANALYSE</span></label><label><input type="checkbox" id="seo" checked/><span>SEO-GRUNDLAGEN</span></label>
         <label><input type="checkbox" id="accessibility" checked/><span>BARRIEREFREIHEIT</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRATIONEN</span></label>
         <label><input type="checkbox" id="maintenance"/><span>WARTUNGSPLAN</span></label>
-      </div>
-    </form>
-    <aside class="spec-sheet" aria-live="polite">
+      </div><p class="lc-commercial-note">Zähle unterschiedliche Seiten in der Hauptsprache; Sprachversionen werden getrennt berechnet. Wartung ist ein separates Monatsabonnement.</p><p class="lc-commercial-note">Optionale Anpassung von Werbetexten und Botschaften an einen Zielmarkt (ab 650 €), zusätzlich zur Übersetzung.</p></form>
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>DIGITALES SPEZIFIKATIONSBLATT</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>SEITEN</dt><dd id="specPages">6</dd></div><div><dt>SPRACHEN</dt><dd id="specLangs">1</dd></div><div><dt>BUCHUNG</dt><dd id="specBooking">AUS</dd></div><div><dt>ONLINEHANDEL</dt><dd id="specCommerce">AUS</dd></div><div><dt>WARTUNGSPLAN</dt><dd id="specCare">AUS</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">PROJEKTKOMPLEXITÄT</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">MARKTREICHWEITE</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">SYSTEMLAST</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
-      <div class="estimate"><small data-i18n="setup.estimate">KOSTENSCHÄTZUNG</small><strong id="estimateValue">€1,650–€2,850</strong></div>
-      <p class="micro-note" data-i18n="setup.note">Unverbindliche Schätzung, kein Festpreis. Leistungsumfang und Angebot werden nach Prüfung des Projekts festgelegt.</p><a class="button button-primary full" href="/de/contact" data-i18n="setup.cta">INDIVIDUELLES ANGEBOT ANFRAGEN</a>
-    </aside>
+      <div class="estimate"><small data-i18n="setup.estimate">KOSTENSCHÄTZUNG</small><strong id="estimateValue">2020–2750 €</strong></div>
+      <p class="micro-note" data-i18n="setup.note">Unverbindliche Preisspanne in EUR für die gewählte Konfiguration. Änderungen am Umfang oder an anfallenden Steuern werden vor Annahme des endgültigen Angebots erläutert.</p><a class="button button-primary full" href="/de/contact" data-i18n="setup.cta">INDIVIDUELLES ANGEBOT ANFRAGEN</a>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">
 <div class="brand footer-brand"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></div>
 <p>© <span id="year"></span> LAUNCH CTRL · <a href="/privacy.html">Datenschutz</a></p>
-</footer><script src="/static-runtime.js?v=20261211perf1" defer></script><script src="/grid-pulse.js?v=20261210polish" defer></script><script src="/dyno-handoff.js?v=20261211transaction" defer></script><script src="/transaction-locale.js?v=20261211" defer></script></body></html>
+</footer><script src="/pricing.js?v=20261217commercial1" defer></script><script src="/static-runtime.js?v=20261217commercial1" defer></script><script src="/grid-pulse.js?v=20261217pulse" defer></script><script src="/dyno-handoff.js?v=20261217scope" defer></script><script src="/transaction-locale.js?v=20261217commercial1" defer></script><script src="/currency-preview.js?v=20261217commercial1" defer></script></body></html>

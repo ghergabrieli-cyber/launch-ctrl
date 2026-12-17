@@ -27,6 +27,7 @@
 <meta property="og:locale:alternate" content="fr_FR"/>
 <meta property="og:locale:alternate" content="de_DE"/>
 <meta property="og:locale:alternate" content="it_IT"/>
+<link rel="stylesheet" href="/commercial.css?v=20261217commercial1"/>
 </head>
 <body data-page="dyno"><a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="site-header site-header-v2" id="top">
@@ -54,31 +55,30 @@
   </nav>
 </header>
 <main id="main" class="page-main" tabindex="-1">
-<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">ДИНО</span><h1 data-i18n="dy.title">Настройте свой проект.</h1><p data-i18n="dy.intro">Выберите страницы, языки и функции, сравните пакеты и получите предварительную оценку стоимости перед запросом индивидуального предложения.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Открыть конфигуратор</a></section>
+<section class="page-hero"><span class="page-code" data-i18n="nav.dyno">ДИНО</span><h1 data-i18n="dy.title">Настройте свой проект.</h1><p data-i18n="dy.intro">Выберите страницы, языки и функции, сравните пакеты и получите предварительную оценку стоимости перед запросом индивидуального предложения.</p><a class="button button-primary" href="#setup" data-i18n="dy.open">Открыть конфигуратор</a><div class="lc-currency"><label for="lcCurrency">Валюта отображения</label><select id="lcCurrency" aria-describedby="lcCurrencyStatus" disabled><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select><p class="lc-currency-note" id="lcCurrencyStatus" role="status">Пересчёт носит справочный характер. Оценки и предложения остаются в евро.</p></div></section>
 <section class="section setup-section" id="setup">
   <div class="section-heading"><span class="section-number">DYNO</span><div><p class="kicker" data-i18n="setup.kicker">НАСТРОЙТЕ ПРОЕКТ</p><h2 data-i18n="setup.title">Определите начальные требования к проекту.</h2></div></div>
   <div class="configurator">
     <form class="config-controls" id="configForm">
-      <label class="range-row">СТРАНИЦЫ <output id="pagesOut">6</output><input id="pages" aria-label="Страницы" type="range" min="1" max="30" value="6"/></label>
+      <label class="range-row">СТРАНИЦЫ (ОДИН ЯЗЫК) <output id="pagesOut">6</output><input id="pages" aria-label="Страницы" type="range" min="1" max="30" value="6"/></label>
       <label class="range-row">ЯЗЫКИ <output id="langsOut">1</output><input id="langs" aria-label="Языки" type="range" min="1" max="6" value="1"/></label>
       <div class="toggle-grid">
         <label><input type="checkbox" id="commerce"/><span>ИНТЕРНЕТ-МАГАЗИН</span></label><label><input type="checkbox" id="booking"/><span>БРОНИРОВАНИЕ</span></label>
-        <label><input type="checkbox" id="copywriting"/><span>НАПИСАНИЕ ТЕКСТОВ</span></label><label><input type="checkbox" id="localization"/><span>ЛОКАЛИЗАЦИЯ</span></label>
+        <label><input type="checkbox" id="copywriting"/><span>НАПИСАНИЕ ТЕКСТОВ</span></label><label><input type="checkbox" id="localization"/><span>ЛОКАЛИЗАЦИЯ</span></label><label><input type="checkbox" id="marketAdaptation"/><span>АДАПТАЦИЯ ДЛЯ РЫНКА</span></label>
         <label><input type="checkbox" id="analytics" checked/><span>АНАЛИТИКА</span></label><label><input type="checkbox" id="seo" checked/><span>ОСНОВЫ SEO</span></label>
         <label><input type="checkbox" id="accessibility" checked/><span>ДОСТУПНОСТЬ</span></label><label><input type="checkbox" id="integrations"/><span>ИНТЕГРАЦИИ</span></label>
         <label><input type="checkbox" id="maintenance"/><span>ПЛАН ОБСЛУЖИВАНИЯ</span></label>
-      </div>
-    </form>
-    <aside class="spec-sheet" aria-live="polite">
+      </div><p class="lc-commercial-note">Укажите уникальные страницы на основном языке; переводы рассчитываются отдельно. Обслуживание — отдельная ежемесячная подписка.</p><p class="lc-commercial-note">Дополнительная адаптация коммерческих текстов и сообщений для целевого рынка (от 650 €), отдельно от перевода.</p></form>
+    <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>ЦИФРОВАЯ СПЕЦИФИКАЦИЯ</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>СТРАНИЦЫ</dt><dd id="specPages">6</dd></div><div><dt>ЯЗЫКИ</dt><dd id="specLangs">1</dd></div><div><dt>БРОНИРОВАНИЕ</dt><dd id="specBooking">ВЫКЛ.</dd></div><div><dt>ИНТЕРНЕТ-МАГАЗИН</dt><dd id="specCommerce">ВЫКЛ.</dd></div><div><dt>ПЛАН ОБСЛУЖИВАНИЯ</dt><dd id="specCare">ВЫКЛ.</dd></div></dl>
       <div class="dyno"><div class="dyno-row"><span data-i18n="dyno.complexity">СЛОЖНОСТЬ ПРОЕКТА</span><div class="dyno-bar"><i id="complexityBar"></i></div><strong id="complexityOut">32</strong></div><div class="dyno-row"><span data-i18n="dyno.reach">ОХВАТ РЫНКА</span><div class="dyno-bar"><i id="reachBar"></i></div><strong id="reachOut">17</strong></div><div class="dyno-row"><span data-i18n="dyno.load">НАГРУЗКА СИСТЕМЫ</span><div class="dyno-bar"><i id="loadBar"></i></div><strong id="loadOut">24</strong></div></div>
-      <div class="estimate"><small data-i18n="setup.estimate">ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ</small><strong id="estimateValue">€1,650–€2,850</strong></div>
-      <p class="micro-note" data-i18n="setup.note">Предварительная оценка, а не фиксированная цена. Окончательный объём работ и стоимость определяются после изучения требований.</p><a class="button button-primary full" href="/ru/contact" data-i18n="setup.cta">ЗАПРОСИТЬ ИНДИВИДУАЛЬНОЕ ПРЕДЛОЖЕНИЕ</a>
-    </aside>
+      <div class="estimate"><small data-i18n="setup.estimate">ПРЕДВАРИТЕЛЬНАЯ СТОИМОСТЬ</small><strong id="estimateValue">2020–2750 €</strong></div>
+      <p class="micro-note" data-i18n="setup.note">Предварительный диапазон в евро для выбранной конфигурации. Изменения объёма работ или применимых налогов объясняются до принятия окончательного предложения.</p><a class="button button-primary full" href="/ru/contact" data-i18n="setup.cta">ЗАПРОСИТЬ ИНДИВИДУАЛЬНОЕ ПРЕДЛОЖЕНИЕ</a>
+    </div>
   </div>
 </section>
 </main><footer class="site-footer">
 <div class="brand footer-brand"><span class="brand-mark">LC</span><span>LAUNCH CTRL</span></div>
 <p>© <span id="year"></span> LAUNCH CTRL · <a href="/privacy.html">Конфиденциальность</a></p>
-</footer><script src="/static-runtime.js?v=20261211perf1" defer></script><script src="/grid-pulse.js?v=20261210polish" defer></script><script src="/dyno-handoff.js?v=20261211transaction" defer></script><script src="/transaction-locale.js?v=20261211" defer></script></body></html>
+</footer><script src="/pricing.js?v=20261217commercial1" defer></script><script src="/static-runtime.js?v=20261217commercial1" defer></script><script src="/grid-pulse.js?v=20261217pulse" defer></script><script src="/dyno-handoff.js?v=20261217scope" defer></script><script src="/transaction-locale.js?v=20261217commercial1" defer></script><script src="/currency-preview.js?v=20261217commercial1" defer></script></body></html>
