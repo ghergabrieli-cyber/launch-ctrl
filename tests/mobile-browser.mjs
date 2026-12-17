@@ -80,7 +80,16 @@ async function inspect(page, viewport, lang, route) {
     const record={viewport:viewport.width,lang:lang||'en',route:route||'home',...measurement,errors};
     results.push(record);
     assert(Math.abs(measurement.width-viewport.width)<=2,'Unexpected CSS viewport width');
-    assert(measurement.documentWidth<=measurement.width+2 && measurement.bodyWidth<=measurement.width+2,'Horizontal page overflow');
+    if(measurement.documentWidth>measurement.width+2 || measurement.bodyWidth>measurement.width+2) {
+      const details=await page.evaluate(()=>{
+        const width=document.documentElement.clientWidth;
+        return [...document.querySelectorAll('body *')].map(e=>{
+          const r=e.getBoundingClientRect();
+          return {tag:e.tagName,cls:typeof e.className==='string'?e.className:'',id:e.id,left:Math.round(r.left),right:Math.round(r.right),scroll:e.scrollWidth,client:e.clientWidth};
+        }).filter(e=>e.client>0&&(e.right>width+2||e.scroll>e.client+2)).filter(e=>!['.site-tabs','.site-tabs a'].includes(e.cls)).slice(0,20);
+      });
+      throw Error('Horizontal page overflow: '+JSON.stringify(measurement)+'; diagnostics: '+JSON.stringify(details));
+    }
     assert.equal(measurement.outside.length,0,'Controls or headings outside viewport: '+JSON.stringify(measurement.outside));
     assert.equal(errors.length,0,'JavaScript exceptions: '+errors.join('; '));
     if((viewport.width===390||viewport.width===768)&&['','dyno','contact','pit-crew'].includes(route)&&(!lang||lang==='ro')) {
