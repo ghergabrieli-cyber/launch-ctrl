@@ -15,6 +15,10 @@ jobs:
   audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        audit: [axe, lighthouse]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,11 +28,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.62.1 axe-core@4.10.3 lighthouse@12.8.2
       - run: npx playwright install --with-deps chromium
-      - run: node tests/final-qa.mjs
+      - run: node tests/final-qa.mjs --${{ matrix.audit }}-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: final-qa-reports
+          name: final-qa-${{ matrix.audit }}
           path: final-qa-output/
           if-no-files-found: warn
           retention-days: 7

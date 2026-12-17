@@ -32,7 +32,9 @@ const mobileRoutes=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m
 const coreRoutes=['','builds','dyno','garage','cross-border','rebuild','pit-crew','paddock','contact'];
 const desktopRoutes=['','ro/','fr/','de/','it/','ru/'].flatMap(l=>coreRoutes.map(r=>'/'+l+r));
 const results=[], scores=[];
+const doAxe=!process.argv.includes('--lighthouse-only'),doLighthouse=!process.argv.includes('--axe-only');
 try{
+  if(doAxe){
   const browser=await chromium.launch();
   for(const [mode,targets,viewport] of [['mobile',mobileRoutes,{width:390,height:844}],['desktop',desktopRoutes,{width:1365,height:900}]]){
     const context=await browser.newContext({viewport,reducedMotion:'reduce'});
@@ -51,8 +53,9 @@ try{
     await context.close();
   }
   await browser.close();
+  }
   const cases=[['home-mobile','/','mobile'],['home-desktop','/','desktop'],['builds-mobile','/builds','mobile'],['dyno-mobile','/dyno','mobile'],['contact-mobile','/contact','mobile'],['pit-crew-mobile','/pit-crew','mobile']];
-  for(const [name,route,mode] of cases){
+  if(doLighthouse)for(const [name,route,mode] of cases){
     const dest=path.join(out,name+'.json');
     const args=['node_modules/lighthouse/cli/index.js',base+route,'--quiet','--output=json','--output-path='+dest,'--only-categories=performance,accessibility,best-practices,seo','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--max-wait-for-load=45000',...(mode==='desktop'?['--preset=desktop']:[])];
     const code=await new Promise((resolve,reject)=>{const child=spawn(process.execPath,args,{stdio:'inherit',env:{...process.env,CHROME_PATH:chromium.executablePath()}});child.on('error',reject);child.on('exit',resolve);});
@@ -62,5 +65,5 @@ try{
     scores.push(record);console.log('LIGHTHOUSE',JSON.stringify(record));await fs.writeFile(path.join(out,'lighthouse-summary.json'),JSON.stringify(scores,null,2));
   }
   console.log('FINAL QA',JSON.stringify({axePages:results.length,axePagesWithViolations:results.filter(r=>r.violations.length).length, lighthouse:scores}));
-  if(results.some(r=>r.violations.length)||scores.some(r=>r.error)||scores.length!==6)process.exitCode=1;
+  if((doAxe&&(results.some(r=>r.violations.length)||results.length!==mobileRoutes.length+desktopRoutes.length))||(doLighthouse&&(scores.some(r=>r.error)||scores.length!==6)))process.exitCode=1;
 }finally{await new Promise(r=>server.close(r));}
