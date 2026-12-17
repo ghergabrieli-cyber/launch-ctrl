@@ -141,23 +141,21 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if
 document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-article,.cross-spec-grid article,.pit-service-grid article,.run-step').forEach(el=>observer.observe(el));
 })();
 
-/* A short, cinematic one-time home entrance, with a manual replay afterwards.
+/* A short, cinematic one-time home entrance.
  * Native modal keeps keyboard focus inside; skip, Escape, reduced motion and tab hiding all close it.
  * No storage beyond a same-tab session flag; no network or audio autoplay. */
 (()=>{
- const slot=document.querySelector('body[data-page="home"] .lc-hero-ignition');
- if(!slot)return;
+ if(!document.querySelector('body[data-page="home"] .hero-machine'))return;
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const words={
- en:['Replay ignition','Skip intro','Ignition','Animations disabled'],
- ro:['Repornește animația','Sari peste intro','Pornire','Animații dezactivate'],
- fr:['Relancer l’animation','Passer l’intro','Démarrage','Animations désactivées'],
- de:['Animation wiederholen','Intro überspringen','Startsequenz','Animationen deaktiviert'],
- it:['Riproduci animazione','Salta intro','Accensione','Animazioni disattivate'],
- ru:['Повторить анимацию','Пропустить вступление','Запуск','Анимации отключены']
+ en:['Skip intro','Ignition'],
+ ro:['Sari peste intro','Pornire'],
+ fr:['Passer l’intro','Démarrage'],
+ de:['Intro überspringen','Startsequenz'],
+ it:['Salta intro','Accensione'],
+ ru:['Пропустить вступление','Запуск']
  };
  const t=()=>words[document.documentElement.lang]||words.en;
- const button=document.createElement('button');button.type='button';button.className='lc-ignition-replay';slot.append(button);
  const intro=document.createElement('dialog');
  intro.className='lc-ignition-intro';intro.setAttribute('aria-labelledby','lc-intro-title');
  intro.innerHTML='<div class="lc-intro-track" aria-hidden="true"></div><div class="lc-intro-body"><p id="lc-intro-title"></p><div class="lc-intro-dial" aria-hidden="true"><div class="lc-intro-ticks"></div><div class="lc-intro-rim"></div><div class="lc-intro-needle"></div><div class="lc-intro-reading"><strong>0.0</strong><small>RPM × 1000</small></div></div><div class="lc-intro-wordmark" aria-hidden="true">LAUNCH CTRL</div><div class="lc-intro-progress" aria-hidden="true"><i></i></div></div><button type="button" class="lc-intro-skip" autofocus></button>';
@@ -168,10 +166,10 @@ document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-arti
  const draw=(value,progress)=>{reading.textContent=value.toFixed(1);needle.style.transform='rotate('+(138+276*value/8)+'deg)';bar.style.transform='scaleX('+progress+')';intro.style.setProperty('--lc-sweep',progress);};
  const clear=()=>{cancelAnimationFrame(frame);clearTimeout(timer);clearTimeout(closeTimer);frame=0;timer=0;closeTimer=0;};
  const finish=(immediate=false)=>{clear();if(!intro.open)return;if(immediate){intro.close();return;}intro.classList.add('lc-intro-exit');closeTimer=setTimeout(()=>{if(intro.open)intro.close()},220);};
- const label=()=>{const w=t();button.textContent=motion.matches?w[3]:w[0];button.disabled=motion.matches;skip.textContent=w[1];intro.querySelector('#lc-intro-title').textContent=w[2];if(motion.matches)finish(true);};
- function play(manual=false){
+ const label=()=>{const w=t();skip.textContent=w[0];intro.querySelector('#lc-intro-title').textContent=w[1];if(motion.matches)finish(true);};
+ function play(){
   if(motion.matches||document.hidden||intro.open||typeof intro.showModal!=='function')return;
-  clear();intro.classList.remove('lc-intro-exit');returnFocus=manual?button:document.activeElement;
+  clear();intro.classList.remove('lc-intro-exit');returnFocus=document.activeElement;
   draw(0,0);try{intro.showModal()}catch(_){return;}
   document.dispatchEvent(new CustomEvent('lc:ignition'));
   const start=performance.now(),points=[[0,0],[.18,.9],[.43,7.8],[.56,6.6],[.7,7.9],[1,.9]];
@@ -180,13 +178,13 @@ document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-arti
  }
  intro.addEventListener('close',()=>{clear();intro.classList.remove('lc-intro-exit');if(returnFocus&&returnFocus!==document.body&&returnFocus.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;});
  intro.addEventListener('cancel',e=>{e.preventDefault();finish(true)});
- skip.addEventListener('click',()=>finish(true));button.addEventListener('click',()=>play(true));
+ skip.addEventListener('click',()=>finish(true));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)finish(true)});
  window.addEventListener('pagehide',()=>finish(true));
  motion.addEventListener?.('change',label);new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});label();
  // Deep links and reduced-motion devices never get an automatic interruption.
  if(motion.matches||location.hash||document.hidden)return;
- try{const key='lcIgnitionIntroSeenV2';if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');play();}}catch(_){/* Replay is still available when storage is disabled. */}
+ try{const key='lcIgnitionIntroSeenV2';if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,'1');play();}}catch(_){/* Do not force a repeat intro when storage is disabled. */}
 })();
 
 /* Native-language accessible names; keep focused navigation visible. */

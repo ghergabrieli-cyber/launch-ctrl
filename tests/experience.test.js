@@ -9,7 +9,8 @@ test('all six homepages contain one language-service panel and no static gauge',
   const html=source(lang+'index.html');
   assert.equal((html.match(/data-i18n="langs.buildLabel"/g)||[]).length,1);
   assert.doesNotMatch(html,/data-i18n="langs.interfaceLabel"|class="gauge-card"/);
-  assert.match(html,/class="lc-hero-ignition"/);
+  assert.doesNotMatch(html,/lc-hero-ignition|Replay ignition/);
+  assert.match(html,/class="hero-machine" aria-hidden="true"/);
  }
 });
 
@@ -63,7 +64,7 @@ test('original sound is opt-in and shuts down on tab departure',()=>{
  assert.match(script,/pagehide.*stop\(true\)/);
 });
 
-test('home intro opens once per tab, offers replay, and skips reduced motion',()=>{
+test('home intro opens once per tab, can be skipped, and respects reduced motion',()=>{
  // Exercise the standalone intro controller without the unrelated page runtime.
  const script=source('static-runtime.js').split('/* A short, cinematic one-time home entrance')[1].split('/* Native-language accessible names')[0];
  const code=script.slice(script.indexOf('(()=>{'));
@@ -80,7 +81,7 @@ test('home intro opens once per tab, offers replay, and skips reduced motion',()
  const first=setup();assert.equal(first.dialog.open,true);
  first.parts.get('.lc-intro-skip').dispatchEvent(new Event('click'));assert.equal(first.dialog.open,false);
  const again=setup();assert.equal(again.dialog.open,false);
- again.button.dispatchEvent(new Event('click'));assert.equal(again.dialog.open,true);
- const reduced=setup(true);assert.equal(reduced.dialog.open,false);assert.equal(reduced.button.disabled,true);
+ assert.equal(again.button.handlers.click,undefined);
+ const reduced=setup(true);assert.equal(reduced.dialog.open,false);assert.equal(reduced.button.handlers.click,undefined);
  storage.clear();const deep=setup(false,'#main');assert.equal(deep.dialog.open,false);
 });
