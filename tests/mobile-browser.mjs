@@ -10,6 +10,15 @@ import { resolve, extname, sep } from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = process.cwd();
+const deploymentConfig=JSON.parse(await readFile(resolve(root,'vercel.json'),'utf8'));
+const securityHeaders=(deploymentConfig.headers||[]).filter(rule=>rule.source==='/(.*)'||rule.source==='/:path*').flatMap(rule=>rule.headers);
+const candidateCsp=securityHeaders.find(h=>h.key.toLowerCase()==='content-security-policy-report-only')?.value;
+assert(candidateCsp,'Missing CSP candidate in deployment configuration');
+function applySecurityHeaders(res){
+  // Exercise the stricter candidate on localhost only. Production headers are unchanged.
+  for(const h of securityHeaders)if(!['content-security-policy','content-security-policy-report-only','strict-transport-security'].includes(h.key.toLowerCase()))res.setHeader(h.key,h.value);
+  res.setHeader('Content-Security-Policy',candidateCsp);
+}
 const output = resolve(root, 'qa-output');
 await mkdir(output, { recursive: true });
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
@@ -28,6 +37,7 @@ const server = createServer(async (req, res) => {
     if(candidate !== root && !candidate.startsWith(root + sep)) { res.writeHead(403); return res.end(); }
     for(const file of [candidate, candidate + '.html', resolve(candidate, 'index.html')]) {
       if((await stat(file).catch(()=>null))?.isFile()) {
+        applySecurityHeaders(res);
         res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream'});
         return res.end(req.method === 'HEAD' ? undefined : await readFile(file));
       }
@@ -46,6 +56,12 @@ const sizes = [{width:320,height:568},{width:390,height:844},{width:430,height:9
 const url = (lang, route) => origin + '/' + [lang,route].filter(Boolean).join('/') + (route ? '' : lang ? '/' : '');
 const context = async (viewport, motion='reduce') => {
   const c = await browser.newContext({ viewport, deviceScaleFactor:1, isMobile:true, hasTouch:true, reducedMotion:motion });
+  await c.addInitScript(()=>{
+    window.__lcPolicyViolations=[];
+    document.addEventListener('securitypolicyviolation',e=>{
+      window.__lcPolicyViolations.push({directive:e.violatedDirective,blocked:e.blockedURI});
+    });
+  });
   await c.route('**/*', route => {
     const u = new URL(route.request().url());
     return u.origin === origin && (!u.pathname.startsWith('/api/') || u.pathname === '/api/eur-rates') ? route.continue() : route.abort();
@@ -92,6 +108,8 @@ async function inspect(page, viewport, lang, route) {
     }
     assert.equal(measurement.outside.length,0,'Controls or headings outside viewport: '+JSON.stringify(measurement.outside));
     assert.equal(errors.length,0,'JavaScript exceptions: '+errors.join('; '));
+    const violations=await page.evaluate(()=>window.__lcPolicyViolations||[]);
+    assert.equal(violations.length,0,'Candidate CSP blocked page resources: '+JSON.stringify(violations));
     if((viewport.width===390||viewport.width===768)&&['','dyno','contact','pit-crew'].includes(route)&&(!lang||lang==='ro')) {
       await page.screenshot({path:resolve(output,viewport.width+'-'+(lang||'en')+'-'+(route||'home')+'.png'),fullPage:true,animations:'disabled'});
     }
@@ -104,6 +122,8 @@ async function flow(label, viewport, test) {
   const p=await c.newPage();
   try {
     await test(p);
+    const violations=await p.evaluate(()=>window.__lcPolicyViolations||[]);
+    assert.equal(violations.length,0,'Candidate CSP blocked interaction resources: '+JSON.stringify(violations));
     console.log('PASS',label);
   } catch(e) {
     failures.push({flow:label,error:e.message});

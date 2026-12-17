@@ -32,6 +32,11 @@ const mobileRoutes=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m
 const coreRoutes=['','builds','dyno','garage','cross-border','rebuild','pit-crew','paddock','contact'];
 const desktopRoutes=['','ro/','fr/','de/','it/','ru/'].flatMap(l=>coreRoutes.map(r=>'/'+l+r));
 const results=[], scores=[];
+const minScores={performance:95,accessibility:100,'best-practices':95,seo:95};
+function belowThreshold(record){
+  if(record.error||!record.scores)return true;
+  return Object.entries(minScores).some(([category,min])=>!Number.isFinite(record.scores[category])||record.scores[category]<min);
+}
 const doAxe=!process.argv.includes('--lighthouse-only'),doLighthouse=!process.argv.includes('--axe-only');
 try{
   if(doAxe){
@@ -64,6 +69,6 @@ try{
     const record={name,route,mode,version:r.lighthouseVersion,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])),metrics:Object.fromEntries(['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,r.audits[k]?.displayValue])),failed:Object.values(r.audits).filter(a=>a.score!==null&&a.score<.9&&a.scoreDisplayMode!=='informative').map(a=>a.id)};
     scores.push(record);console.log('LIGHTHOUSE',JSON.stringify(record));await fs.writeFile(path.join(out,'lighthouse-summary.json'),JSON.stringify(scores,null,2));
   }
-  console.log('FINAL QA',JSON.stringify({axePages:results.length,axePagesWithViolations:results.filter(r=>r.violations.length).length, lighthouse:scores}));
-  if((doAxe&&(results.some(r=>r.violations.length)||results.length!==mobileRoutes.length+desktopRoutes.length))||(doLighthouse&&(scores.some(r=>r.error)||scores.length!==6)))process.exitCode=1;
+  console.log('FINAL QA',JSON.stringify({axePages:results.length,axePagesWithViolations:results.filter(r=>r.violations.length).length, lighthouse:scores,lighthouseMinimums:minScores,lighthouseBelowMinimum:scores.filter(belowThreshold).map(r=>r.name)}));
+  if((doAxe&&(results.some(r=>r.violations.length)||results.length!==mobileRoutes.length+desktopRoutes.length))||(doLighthouse&&(scores.some(belowThreshold)||scores.length!==6)))process.exitCode=1;
 }finally{await new Promise(r=>server.close(r));}
