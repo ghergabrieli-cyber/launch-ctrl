@@ -189,7 +189,12 @@ document.querySelectorAll('.build-card,.portfolio-tile,.mini-build,.paddock-arti
 
 /* Native-language accessible names; keep focused navigation visible. */
 (()=>{const names={en:'English',ro:'Română',fr:'Français',de:'Deutsch',it:'Italiano',ru:'Русский'};for(const link of document.querySelectorAll('.lang[data-lang]')){const name=names[link.dataset.lang];if(name)link.setAttribute('aria-label',link.textContent.trim()+' — '+name);}
-const brand=document.querySelector('.header-top a.brand[aria-label]');if(brand&&!brand.getAttribute('aria-label').startsWith('LC '))brand.setAttribute('aria-label','LC '+brand.getAttribute('aria-label'));
+const brand=document.querySelector('.header-top a.brand');if(brand){
+  // Let the link's actual visible text provide its accessible name; retain the full name on mobile.
+  const label=brand.getAttribute('aria-label');if(label)brand.title=label;
+  brand.removeAttribute('aria-label');
+  const mark=brand.querySelector('.brand-mark');if(mark)mark.after(document.createTextNode(' '));
+}
 const tabs=document.querySelector('.site-tabs');if(tabs)tabs.addEventListener('focusin',e=>{const link=e.target.closest('a');if(!link)return;const a=link.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left)tabs.scrollLeft+=a.left-b.left;else if(a.right>b.right)tabs.scrollLeft+=a.right-b.right;});
 const main=document.getElementById('main');if(main){main.setAttribute('tabindex','-1');document.querySelector('.skip-link')?.addEventListener('click',()=>{requestAnimationFrame(()=>main.focus({preventScroll:true}));});}
 })();
