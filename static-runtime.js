@@ -7,14 +7,14 @@ const lcEuroLocales={en:'en-IE',ro:'ro-RO',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'
 window.lcFormatEuroRange=(low,high)=>{const fmt=new Intl.NumberFormat(lcEuroLocales[document.documentElement.lang]||'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});return low===high?fmt.format(low):fmt.format(low)+' – '+fmt.format(high);};
 if(!document.querySelector('link[rel="icon"]')){const icon=document.createElement('link');icon.rel='icon';icon.type='image/svg+xml';icon.href='/favicon.svg';document.head.append(icon);}
 // Display localized prices without changing the form's canonical submitted values.
-for(const el of document.querySelectorAll('.pit-plan-price strong,.build-meta strong')){const m=el.textContent.trim().match(/^(?:€\s*)?(\d+)\s*€?$/);if(m&&el.textContent.includes('€'))el.textContent=window.lcFormatEuroRange(Number(m[1]),Number(m[1]));}
+for(const el of document.querySelectorAll('[data-eur-price],.pit-plan-price strong,.build-meta strong')){const m=el.textContent.trim().match(/^(?:€\s*)?(\d+)\s*€?$/);const amount=el.dataset.eurPrice?Number(el.dataset.eurPrice):m&&el.textContent.includes('€')?Number(m[1]):NaN;if(Number.isFinite(amount)&&amount>0)el.textContent=window.lcFormatEuroRange(amount,amount);}
 for(const opt of document.querySelectorAll('select[name="budget"] option')){const values=opt.value.match(/\d[\d,]*/g);if(values&&opt.value.includes('€')){const nums=values.map(v=>Number(v.replaceAll(',','')));opt.textContent=nums.length===2?window.lcFormatEuroRange(...nums):window.lcFormatEuroRange(nums[0],nums[0])+'+';}}
 const configForm = $('#configForm');
 if (configForm) {
   const controls = {
     pages: $('#pages'), langs: $('#langs'), commerce: $('#commerce'), booking: $('#booking'),
     copywriting: $('#copywriting'), localization: $('#localization'), analytics: $('#analytics'),
-    seo: $('#seo'), accessibility: $('#accessibility'), integrations: $('#integrations'), maintenance: $('#maintenance')
+    seo: $('#seo'), accessibility: $('#accessibility'), integrations: $('#integrations'), maintenance: $('#maintenance'), marketAdaptation: $('#marketAdaptation')
   };
 
   const quickNote=document.createElement('p');quickNote.className='micro-note';quickNote.hidden=true;$('#estimateValue').parentElement.after(quickNote);
@@ -23,20 +23,11 @@ if (configForm) {
     const pages = Number(controls.pages.value);
     const langs = Number(controls.langs.value);
     quickNote.hidden=!(pages===1&&langs===1);quickNote.textContent=scopeNotes[document.documentElement.lang]||scopeNotes.en;
-    let low = 620 + pages * 105;
-    let high = 880 + pages * 165;
-    if(pages===1&&langs===1){low=890;high=890;}
-    const add = (on, l, h) => { if (on) { low += l; high += h; } };
-    if (langs > 1) { low += (langs - 1) * (240 + pages * 18); high += (langs - 1) * (420 + pages * 30); }
-    add(controls.commerce.checked, 850, 1800);
-    add(controls.booking.checked, 280, 650);
-    add(controls.copywriting.checked, 350, 950);
-    add(controls.localization.checked, Math.max(0, langs - 1) * 190, Math.max(0, langs - 1) * 460);
-    add(controls.analytics.checked, 80, 180);
-    add(controls.seo.checked, 160, 420);
-    add(controls.accessibility.checked, 140, 380);
-    add(controls.integrations.checked, 420, 1400);
-    if (pages > 15) { low += 650; high += 1100; }
+    controls.localization.disabled=langs===1;
+    if(langs===1)controls.localization.checked=false;
+    const spec={pages,langs};
+    for(const [key,control] of Object.entries(controls))if(control.type==='checkbox')spec[key]=control.checked;
+    const {low,high}=window.lcPricing.estimate(spec);
 
     $('#pagesOut').value = pages; $('#langsOut').value = langs;
     for(const [id,value] of [['pagesOut',pages],['langsOut',langs]]){const output=document.getElementById(id);const control=id==='pagesOut'?controls.pages:controls.langs;output.setAttribute('aria-label',(control.getAttribute('aria-label')||control.id)+' '+value);}
@@ -46,14 +37,14 @@ if (configForm) {
     $('#specBooking').textContent = states[Number(controls.booking.checked)];
     $('#specCommerce').textContent = states[Number(controls.commerce.checked)];
     $('#specCare').textContent = states[Number(controls.maintenance.checked)];
-    const rounded=n=>n===890?890:Math.round(n/50)*50;
-    window.lcDynoEstimate=[rounded(low),rounded(high)];
-    $('#estimateValue').textContent=window.lcFormatEuroRange(...window.lcDynoEstimate);
+    window.lcDynoEstimate=[low,high];
+    $('#estimateValue').textContent=window.lcFormatEuroRange(low,high);
+    window.dispatchEvent(new Event('lc:estimate'));
 
-    const featureCount = ['commerce','booking','copywriting','localization','analytics','seo','accessibility','integrations','maintenance']
+    const featureCount = ['commerce','booking','copywriting','localization','analytics','seo','accessibility','integrations','maintenance','marketAdaptation']
       .filter(key => controls[key].checked).length;
     const complexity = Math.min(100, Math.round(12 + pages * 1.6 + featureCount * 5 + Math.max(0, langs - 1) * 3));
-    const reach = Math.min(100, Math.round(8 + langs * 13 + (controls.localization.checked ? 12 : 0) + (controls.commerce.checked ? 5 : 0)));
+    const reach = Math.min(100, Math.round(8 + langs * 13 + (controls.localization.checked ? 12 : 0) + (controls.commerce.checked ? 5 : 0) + (controls.marketAdaptation.checked ? 12 : 0)));
     const load = Math.min(100, Math.round(10 + pages * 1.1 + featureCount * 4 + (controls.commerce.checked ? 12 : 0) + (controls.integrations.checked ? 16 : 0)));
     [['complexity',complexity],['reach',reach],['load',load]].forEach(([name,value]) => {
       const out = $('#' + name + 'Out');
@@ -177,3 +168,4 @@ if('IntersectionObserver' in window){observer=new IntersectionObserver(es=>{if(e
 const tabs=document.querySelector('.site-tabs');if(tabs)tabs.addEventListener('focusin',e=>{const link=e.target.closest('a');if(!link)return;const a=link.getBoundingClientRect(),b=tabs.getBoundingClientRect();if(a.left<b.left)tabs.scrollLeft+=a.left-b.left;else if(a.right>b.right)tabs.scrollLeft+=a.right-b.right;});
 const main=document.getElementById('main');if(main){main.setAttribute('tabindex','-1');document.querySelector('.skip-link')?.addEventListener('click',()=>{requestAnimationFrame(()=>main.focus({preventScroll:true}));});}
 })();
+
