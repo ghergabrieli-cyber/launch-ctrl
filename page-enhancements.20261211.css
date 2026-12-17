@@ -375,8 +375,8 @@ main [id],main :where(a,button,input,select,textarea,summary){scroll-margin-top:
 /* Home: one useful language-service card, unobstructed artwork, fullscreen ignition. */
 body[data-page="home"] .studio-language-panel{grid-template-columns:minmax(0,1fr);max-width:560px}
 body[data-page="home"] .studio-language-panel>div{padding:.85rem 1rem}
-body[data-page="home"] .hero-machine{background-position:center;position:relative;display:grid;align-items:end;min-height:clamp(360px,43vw,650px)}
-body[data-page="home"] .hero-machine::after{display:none}
+body[data-page="home"] .hero-machine{background:linear-gradient(0deg,#06090db3,transparent 24%),url("/assets/hero-grid-v2.webp") center/cover no-repeat,#10161b;position:relative;display:grid;align-items:end;min-height:clamp(360px,43vw,650px)}
+body[data-page="home"] .hero-machine::before,body[data-page="home"] .hero-machine::after,body[data-page="home"] .hero-machine .asphalt-noise{display:none}
 .lc-hero-ignition{position:relative;z-index:7;justify-self:start;margin:1.2rem;max-width:calc(100% - 2.4rem)}
 .lc-ignition-replay,.lc-intro-skip{border:1px solid #879b37;color:#d7ff2f;background:#0a0e12e8;padding:.75rem 1rem;font:700 .8rem/1.3 system-ui;min-height:44px;cursor:pointer}
 .lc-ignition-replay:disabled{display:none}
