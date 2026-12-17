@@ -419,3 +419,16 @@ body[data-page="home"] .hero::after,body[data-page="home"] .hero::before{pointer
   .lc-credit-guide dl div{grid-template-columns:minmax(0,1fr);gap:.25rem}
   .lc-credit-guide dd{white-space:normal}
 }
+/* Larger language touch targets; retain the compact six-language header. */
+@media(max-width:760px){
+  .site-header-v2 .lang-switcher .lang{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:36px;font-size:.72rem;padding:.2rem}
+}
+@media(max-width:380px){
+  .dy2 .dy2-counts{grid-template-columns:minmax(0,1fr)}
+  .dy2 .dy2-counts>div{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+}
+/* The instrument uses the short screen dimension in landscape. */
+@media(max-height:460px){
+  .lc-intro-reading strong{font-size:clamp(1.65rem,9vh,3rem)}
+  .lc-intro-reading small{font-size:.48rem;letter-spacing:.04em}
+}

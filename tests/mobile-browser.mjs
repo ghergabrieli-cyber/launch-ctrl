@@ -125,6 +125,9 @@ try {
       await page.goto(url('',''),{waitUntil:'domcontentloaded'});
       const dialog=page.locator('.lc-ignition-intro[open]');
       await dialog.waitFor({state:'visible',timeout:2000});
+      const dial=await dialog.locator('.lc-intro-dial').boundingBox();
+      const digits=await dialog.locator('.lc-intro-reading strong').boundingBox();
+      assert(dial&&digits&&digits.x>=dial.x-1&&digits.x+digits.width<=dial.x+dial.width+1,'Ignition reading extends outside dial');
       const skip=dialog.locator('.lc-intro-skip');
       const b=await skip.boundingBox();
       assert(b && b.x>=0&&b.y>=0&&b.x+b.width<=viewport.width+1&&b.y+b.height<=viewport.height+1,'Skip button outside screen');
