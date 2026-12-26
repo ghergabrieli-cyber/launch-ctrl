@@ -46,3 +46,24 @@ test('static fallback and approved prices align in every language',()=>{
 test('invalid configurations are rejected',()=>{
  for(const spec of [{pages:0,langs:1},{pages:31},{langs:7},{pages:1.5}])assert.throws(()=>estimate(spec),RangeError);
 });
+
+test('standalone localization and multilingual builds have distinct routes and prices',()=>{
+ const base=estimate({pages:1,langs:1});
+ const bilingual=estimate({pages:1,langs:2});
+ assert.equal(bilingual.low-base.low,390);
+ assert.equal(estimate({pages:1,langs:2,localization:true}).low-bilingual.low,190);
+ assert.equal(estimate({pages:1,langs:3,localization:true}).low-estimate({pages:1,langs:3}).low,380);
+ assert.deepEqual(estimate({pages:1,langs:1,localization:true}),base);
+ for(const locale of ['','ro/','fr/','de/','it/','ru/']){
+  const read=name=>fs.readFileSync(new URL('../'+locale+name+'.html',import.meta.url),'utf8');
+  const dyno=read('dyno'),cross=read('cross-border');
+  assert.ok(read('builds').split('data-eur-price="390"')[1].split('</a>')[0].includes('href="/'+locale+'cross-border"'));
+  assert.ok(cross.includes('href="/'+locale+'dyno?package=Cross-Border#setup"'));
+  assert.ok(cross.includes('data-eur-price="390"'));
+  for(const price of [190,390,650])assert.ok(dyno.includes('data-eur-price="'+price+'"'));
+  for(const id of ['scope-0','scope-1','scope-2']){
+   assert.ok(dyno.includes('aria-describedby="'+id+'"'));
+   assert.ok(dyno.includes('id="'+id+'"'));
+  }
+ }
+});

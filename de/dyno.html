@@ -61,14 +61,14 @@
   <div class="configurator">
     <form class="config-controls" id="configForm">
       <label class="range-row">SEITEN (EINE SPRACHE) <output id="pagesOut">6</output><input id="pages" aria-label="Seiten" type="range" min="1" max="30" value="6"/></label>
-      <label class="range-row">SPRACHEN <output id="langsOut">1</output><input id="langs" aria-label="Sprachen" type="range" min="1" max="6" value="1"/></label>
+      <label class="range-row">SPRACHEN <output id="langsOut">1</output><input id="langs" aria-describedby="scope-0" aria-label="Sprachen" type="range" min="1" max="6" value="1"/></label>
       <div class="toggle-grid">
         <label><input type="checkbox" id="commerce"/><span>ONLINEHANDEL</span></label><label><input type="checkbox" id="booking"/><span>BUCHUNG</span></label>
-        <label><input type="checkbox" id="copywriting"/><span>TEXTERSTELLUNG</span></label><label><input type="checkbox" id="localization"/><span>LOKALISIERUNG</span></label><label><input type="checkbox" id="marketAdaptation"/><span>MARKTANPASSUNG</span></label>
+        <label><input type="checkbox" id="copywriting"/><span>TEXTERSTELLUNG</span></label><label><input type="checkbox" id="localization" aria-describedby="scope-1"/><span>LOKALISIERUNG</span></label><label><input type="checkbox" id="marketAdaptation" aria-describedby="scope-2"/><span>MARKTANPASSUNG</span></label>
         <label><input type="checkbox" id="analytics" checked/><span>ANALYSE</span></label><label><input type="checkbox" id="seo" checked/><span>SEO-GRUNDLAGEN</span></label>
         <label><input type="checkbox" id="accessibility" checked/><span>BARRIEREFREIHEIT</span></label><label><input type="checkbox" id="integrations"/><span>INTEGRATIONEN</span></label>
         <label><input type="checkbox" id="maintenance"/><span>WARTUNGSPLAN</span></label>
-      </div><p class="lc-commercial-note">Zähle unterschiedliche Seiten in der Hauptsprache; Sprachversionen werden getrennt berechnet. Wartung ist ein separates Monatsabonnement.</p><p class="lc-commercial-note">Optionale Anpassung von Werbetexten und Botschaften an einen Zielmarkt (ab 650 €), zusätzlich zur Übersetzung.</p></form>
+      </div><p class="lc-commercial-note" id="scope-0">Zähle die Seiten nur einmal in der Hauptsprache. Jede weitere Sprache umfasst die technische Einrichtung und den Einbau deiner fertigen Übersetzungen. Die Wartung wird monatlich separat abgerechnet.</p><p class="lc-commercial-note" id="scope-1">Lokalisierung (ab <span data-eur-price="190">190 €</span> je weiterer Sprache) – wir passen deine Texte an eine andere Sprache an. Wähle mindestens zwei Sprachen, um diese Option zu aktivieren.</p><p class="lc-commercial-note" id="scope-2">Marktanpassung (ab <span data-eur-price="650">650 €</span>) – wir stimmen deine Werbebotschaft auf den Zielmarkt ab, auch bei einer einsprachigen Website.</p><p class="lc-commercial-note">Du hast schon Texte? <a href="/de/cross-border"><u>Cross-Border</u></a> · ab <span data-eur-price="390">390 €</span></p></form>
     <div class="spec-sheet" aria-live="polite">
       <div class="spec-head"><span>DIGITALES SPEZIFIKATIONSBLATT</span><strong>LC-EST/001</strong></div>
       <dl><div><dt>SEITEN</dt><dd id="specPages">6</dd></div><div><dt>SPRACHEN</dt><dd id="specLangs">1</dd></div><div><dt>BUCHUNG</dt><dd id="specBooking">AUS</dd></div><div><dt>ONLINEHANDEL</dt><dd id="specCommerce">AUS</dd></div><div><dt>WARTUNGSPLAN</dt><dd id="specCare">AUS</dd></div></dl>

@@ -13,7 +13,7 @@ Status recorded 2026-12-17. This is an internal engineering checklist, not a lau
 ## Language audit — commercial preview only
 - Reviewed the 165 HTML source files for locale/route consistency, including 162 matching public language variants, plus isolated legacy/sandbox/legal pages. Reviewed shared dynamic UI copy and corrected selected phrasing, count grammar, privacy navigation and localized home structured data.
 - Preliminary privacy notice remains explicitly unapproved and noindex; its existing body statements are unchanged. Final language review by humans and final legal review remain required.
-- Clarify the commercial distinction between the Cross-Border starting price for existing content and optional localization in the DYNO quote before accepting commercial orders; no prices or calculation rules changed during this audit.
+- [x] 2026-12-26 — Builds now directs standalone localization requests to Cross-Border (existing copy, from €390). For new builds, DYNO separates setup with supplied translations, optional localization (from €190 per extra language), and market adaptation (from €650). Rates and calculation rules are unchanged.
 
 ## QA regression gates
 - Lighthouse minimums: performance 95, accessibility 100, best practices 95, SEO 95, on the six representative checks. These are engineering thresholds, not a guarantee of accessibility compliance or every user's device speed.
