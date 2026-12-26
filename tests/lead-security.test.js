@@ -25,3 +25,46 @@ test('lead security, mocked delivery only',async()=>{
   delete process.env.RESEND_API_KEY;assert.equal((await run(req())).status,503);
  }finally{globalThis.fetch=originalFetch;for(const k of Object.keys(process.env))if(!(k in env))delete process.env[k];Object.assign(process.env,env);}
 });
+
+test('edge identity, retry keys across instances and provider backoff (no network)',async t=>{
+ const env={...process.env}, original=globalThis.fetch;
+ t.after(()=>{
+  globalThis.fetch=original;
+  for(const key of Object.keys(process.env))if(!(key in env))delete process.env[key];
+  Object.assign(process.env,env);
+ });
+ Object.assign(process.env,{VERCEL:'1',VERCEL_ENV:'preview',RESEND_API_KEY:'mock',LEAD_TO_EMAIL:'qa@example.com',LEAD_FROM_EMAIL:'mock@example.com'});
+ const calls=[];
+ let providerStatus=200;
+ globalThis.fetch=async(url,options)=>{
+  assert.equal(url,'https://api.resend.com/emails');
+  assert.equal(options.redirect,'error');
+  calls.push(options.headers['Idempotency-Key']);
+  return {ok:providerStatus===200,status:providerStatus,json:async()=>({id:'mock-id'})};
+ };
+ const edge={'x-vercel-forwarded-for':'203.0.113.1'};
+ assert.equal((await run(req())).status,503);
+ assert.equal((await run(req(valid,{'x-forwarded-for':'invalid'}))).status,503);
+ assert.equal(calls.length,0);
+ assert.equal((await run(req(valid,edge))).status,200);
+ const other=(await import('../api/lead.js?second-instance')).default;
+ let status;
+ await other(req(valid,{'x-forwarded-for':'2001:db8::1'}),{setHeader(){},status(s){status=s;return this},json(){}});
+ assert.equal(status,200);
+ assert.match(calls[0],/^lead\/[a-f0-9]{64}$/);
+ assert.equal(calls[1],calls[0]);
+ assert.equal((await run(req({...valid,notes:'New scope'},edge))).status,200);
+ assert.notEqual(calls[2],calls[0]);
+ process.env.VERCEL_ENV='production';
+ assert.equal((await run(req(valid,edge))).status,200);
+ assert.notEqual(calls[3],calls[0]);
+ for(const code of [409,429]){
+  providerStatus=code;
+  const r=await run(req(valid,edge));
+  assert.equal(r.status,503);
+  assert.equal(r.headers['Retry-After'],'60');
+ }
+ for(let i=0;i<5;i++)assert.equal((await run(req({...valid,company_website:'bot'},edge))).status,200);
+ assert.equal((await run(req(valid,edge))).status,429);
+ assert.equal(calls.length,6);
+});

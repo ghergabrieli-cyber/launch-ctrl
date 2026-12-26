@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
+
 // Server-side validation and abuse controls. No customer data is written to logs.
 const fields = {name:120,business:180,email:254,country:100,industry:160,website:2048,need:40,pages:3,languages:160,features:1500,deadline:160,budget:40,notes:4000};
 const services = new Set(['Quickstart','Full Build','Cross-Border','Rebuild','Shop Build','Full Spec','Pit Crew']);
@@ -48,9 +51,12 @@ export default async function handler(req,res) {
   if(header(req,'content-type').split(';')[0].trim().toLowerCase()!=='application/json')return fail(415,'Unsupported content type.');
   const length=header(req,'content-length');
   if(length && (!/^\d+$/.test(length)||Number(length)>25000))return fail(413,'Payload too large.');
-  // Vercel overwrites X-Forwarded-For at its edge; use only on Vercel.
-  const ip=process.env.VERCEL?header(req,'x-forwarded-for').split(',')[0].trim():req.socket?.remoteAddress;
-  if(ip && ip.length<=64 && limited(ip)){res.setHeader('Retry-After','60');return fail(429,'Too many requests. Please try again later.');}
+  // Only trust platform headers behind the Vercel edge.
+  const ip=process.env.VERCEL
+    ? (header(req,'x-vercel-forwarded-for') || header(req,'x-forwarded-for')).split(',')[0].trim()
+    : req.socket?.remoteAddress;
+  if(!ip || !isIP(ip))return fail(503,'Request verification unavailable.');
+  if(limited(ip)){res.setHeader('Retry-After','60');return fail(429,'Too many requests. Please try again later.');}
   let body=req.body;
   if(typeof body==='string'){if(Buffer.byteLength(body,'utf8')>25000)return fail(413,'Payload too large.');try{body=JSON.parse(body);}catch{return fail(400,'Invalid JSON payload.');}}
   if(!body||typeof body!=='object'||Array.isArray(body))return fail(400,'Invalid payload.');
@@ -62,11 +68,19 @@ export default async function handler(req,res) {
   if(!apiKey||!to)return fail(503,'Lead intake is being configured. Please try again shortly.');
   const rows=Object.keys(fields).map(key=>`<tr><td style="padding:6px 12px 6px 0;color:#777;text-transform:uppercase;font-size:12px">${key}</td><td style="padding:6px 0;white-space:pre-wrap">${escapeHtml(data[key]||'—')}</td></tr>`).join('');
   try{
+    const payload=JSON.stringify({from,to:[to],reply_to:data.email,subject:`LAUNCH CTRL lead — ${data.business} / ${data.need}`,html:`<div style="font-family:Arial,sans-serif"><h1>New LAUNCH CTRL build request</h1><table>${rows}</table></div>`});
+    // Resend deduplicates identical retries across instances for 24 hours.
+    // Scope to the deployment environment and never send raw form fields as a key.
+    const digest=createHash('sha256').update(process.env.VERCEL_ENV || 'local').update('\0').update(payload).digest('hex');
     const response=await fetch('https://api.resend.com/emails',{
-      method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},
+      method:'POST',redirect:'error',headers:{'Idempotency-Key':`lead/${digest}`,Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json'},
       signal:AbortSignal.timeout(10000),
-      body:JSON.stringify({from,to:[to],reply_to:data.email,subject:`LAUNCH CTRL lead — ${data.business} / ${data.need}`,html:`<div style="font-family:Arial,sans-serif"><h1>New LAUNCH CTRL build request</h1><table>${rows}</table></div>`})
+      body:payload
     });
+    if(response.status===429 || response.status===409){
+      res.setHeader('Retry-After','60');
+      return fail(503,'Delivery temporarily unavailable. Please try again later.');
+    }
     if(!response.ok){console.error('Lead delivery failed',response.status);return fail(502,'The brief could not be delivered. Please try again.');}
     // A successful HTTP status alone does not establish that the provider accepted the message.
     const receipt=await response.json();

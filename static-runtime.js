@@ -80,6 +80,15 @@ const leadFeedback = {
  ru:{sending:'Отправляем заявку…',success:'Ваша заявка получена. Мы свяжемся с вами по поводу дальнейших шагов.',error:'Не удалось отправить заявку. Попробуйте ещё раз.'}
 };
 
+const leadWait = {
+  en:'Please wait a minute before trying again. Your entries are still in the form.',
+  ro:'Așteaptă un minut înainte să încerci din nou. Datele tale au rămas în formular.',
+  fr:'Patientez une minute avant de réessayer. Vos réponses restent dans le formulaire.',
+  de:'Bitte warte eine Minute und versuche es erneut. Deine Angaben bleiben im Formular.',
+  it:'Attendi un minuto prima di riprovare. I dati inseriti restano nel modulo.',
+  ru:'Подождите минуту и попробуйте ещё раз. Введённые данные остались в форме.'
+};
+
 const leadForm = $('#leadForm');
 if (leadForm) {
   const params = new URLSearchParams(window.location.search);
@@ -98,6 +107,10 @@ if (leadForm) {
     const data = Object.fromEntries(new FormData(submittedForm).entries());
     try {
       const res = await fetch('/api/lead', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+      if (res.status === 429 || (res.status === 503 && res.headers?.get('Retry-After') === '60')) {
+        status.textContent = leadWait[document.documentElement.lang] || leadWait.en;
+        return;
+      }
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.ok !== true) throw new Error('Could not send the project brief.');
       status.textContent = (leadFeedback[document.documentElement.lang] || leadFeedback.en).success;
