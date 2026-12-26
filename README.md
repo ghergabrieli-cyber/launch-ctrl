@@ -21,7 +21,7 @@ The public form POSTs to `/api/lead`.
 - EN: commercial copy included
 - RO: commercial copy included
 - FR: commercial copy included
-- DE / IT / RU: architecture present; production copy intentionally held behind native/human QA
+- DE / IT / RU: localized commercial copy included; human-language review still advised before launch
 
 ## Performance principles
 - No third-party fonts
@@ -36,3 +36,4 @@ Designed for Vercel. `vercel.json` includes baseline security headers.
 ## Launch-readiness additions
 - Privacy baseline page (must be completed with final controller/contact details before commercial launch)
 - robots.txt
+- See [release readiness](LAUNCH_READINESS.md) for evidence, remaining gates and deployment separation.
